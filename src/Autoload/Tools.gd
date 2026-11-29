@@ -872,16 +872,19 @@ func handle_draw(position: Vector2i, event: InputEvent) -> void:
 		if event.device == InputEvent.DEVICE_ID_EMULATION:
 			return
 
-	var draw_pos := position
-	if Global.mirror_view:
-		draw_pos.x = Global.current_project.size.x - position.x - 1
-	if event is InputEventGesture:
+	# Cancel the tool if a gesture is detected,
+	# or if we switched from a finger to a pen.
+	if event is InputEventGesture or (event is InputEventMouseButton and event.canceled):
 		if active_button == MOUSE_BUTTON_LEFT:
 			_slots[active_button].tool_node.cancel_tool()
 			active_button = -1
 		elif active_button == MOUSE_BUTTON_RIGHT:
 			_slots[active_button].tool_node.cancel_tool()
 			active_button = -1
+
+	var draw_pos := position
+	if Global.mirror_view:
+		draw_pos.x = Global.current_project.size.x - position.x - 1
 	if Input.is_action_pressed(&"change_layer_automatically", true):
 		if event.is_action(&"activate_left_tool"):
 			if _slots[MOUSE_BUTTON_LEFT].tool_node is not BaseSelectionTool:
