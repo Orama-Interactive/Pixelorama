@@ -1015,7 +1015,7 @@ func set_layout(id: int) -> void:
 		panels_submenu.set_item_checked(index, !is_hidden)
 
 	if zen_mode:  # Turn zen mode off
-		main.find_child("TabsContainer").visible = true
+		main.find_child("TabBar").visible = true
 		zen_mode = false
 		window_menu.set_item_checked(Global.WindowMenu.ZEN_MODE, false)
 
@@ -1144,7 +1144,7 @@ func _toggle_zen_mode() -> void:
 		if !panels_submenu.is_item_checked(index):
 			continue
 		main_ui.set_control_hidden(ui_elements[i], !zen_mode)
-	main.find_child("TabsContainer").visible = zen_mode
+	main.find_child("TabBar").visible = zen_mode
 	zen_mode = !zen_mode
 	window_menu.set_item_checked(Global.WindowMenu.ZEN_MODE, zen_mode)
 
