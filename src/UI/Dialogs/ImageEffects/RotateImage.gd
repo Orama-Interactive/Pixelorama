@@ -6,8 +6,7 @@ enum Animate { ANGLE, INIT_ANGLE }
 var pivot := Vector2.INF
 var drag_pivot := false
 
-@onready
-var type_option_button: OptionButton = $HSplitContainer/VBoxContainer/HBoxContainer2/TypeOptionButton
+@onready var type_option_button: OptionButton = %TypeOptionButton
 @onready var pivot_indicator: Control = $HSplitContainer/AspectRatioContainer/Indicator
 @onready var pivot_sliders := $HSplitContainer/VBoxContainer/PivotOptions/Pivot as ValueSliderV2
 @onready var angle_slider: ValueSlider = $HSplitContainer/VBoxContainer/AngleSlider

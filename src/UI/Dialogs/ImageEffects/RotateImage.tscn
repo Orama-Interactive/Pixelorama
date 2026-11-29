@@ -26,6 +26,7 @@ layout_mode = 2
 text = "Type:"
 
 [node name="TypeOptionButton" type="OptionButton" parent="HSplitContainer/VBoxContainer/HBoxContainer2" index="1" unique_id=602054086]
+unique_name_in_owner = true
 custom_minimum_size = Vector2(160, 0)
 layout_mode = 2
 size_flags_horizontal = 10
