@@ -287,8 +287,8 @@ var content_list := PackedStringArray([])
 var selected_item := 0
 
 @onready var search_line_edit: LineEdit = %SearchLineEdit
-@onready var list: ItemList = $HSplitContainer/SearchandList/List
-@onready var right_side: VBoxContainer = $"%RightSide"
+@onready var list: ItemList = %List
+@onready var right_side: VBoxContainer = %RightSide
 @onready var language: VBoxContainer = %Language
 @onready var system_language := language.get_node(^"System Language") as CheckBox
 @onready var theme_preset_option_button: OptionButton = %ThemePresetOptionButton
@@ -338,10 +338,6 @@ func _ready() -> void:
 	Themes.theme_added.connect(_update_themes)
 	Themes.theme_removed.connect(_update_themes)
 	Themes.theme_switched.connect(_on_theme_switched)
-	# Replace OK since preference changes are being applied immediately, not after OK confirmation
-	get_ok_button().text = "Close"
-	get_ok_button().size_flags_horizontal = Control.SIZE_EXPAND_FILL
-
 	shortcuts.profile_option_button.item_selected.connect(func(_i): Tools.update_hint_tooltips())
 	if shortcuts.profile_option_button.selected != 0:
 		# Manually update tooltips if the shortcut profile is not the default
