@@ -8,6 +8,8 @@ signal offset_changed
 enum Cameras { MAIN, SECOND, SMALL }
 
 const CAMERA_SPEED_RATE := 15.0
+const RIGHT_ANGLE := PI / 2.0
+const ROTATION_SNAP := deg_to_rad(5.0)
 
 @export var index := 0
 
@@ -43,12 +45,15 @@ var zoom_slider: ValueSlider
 var should_tween := true
 var auto_release_gui_focus := true
 
+var _finger_angle := 0.0
+
 @onready var viewport := get_viewport()
 
 
 func _ready() -> void:
 	viewport.size_changed.connect(_update_viewport_transform)
 	Global.project_switched.connect(_project_switched)
+	TouchGestures.twist.connect(_on_twist)
 	if not DisplayServer.is_touchscreen_available():
 		set_process_input(false)
 	if index == Cameras.MAIN:
@@ -87,7 +92,7 @@ func _input(event: InputEvent) -> void:
 		var scale_factor := (event as InputEventMagnifyGesture).factor
 		var zoom_strength := log(scale_factor) * 8.0
 		zoom_camera(zoom_strength, event.position)
-	elif event is InputEventPanGesture and Global.move_canvas_with_two_finger_swipe:
+	elif event is InputEventPanGesture and Global.move_canvas_with_swipe:
 		# Pan gesture on touchscreens
 		offset = offset + event.delta.rotated(camera_angle) * 2.0 / zoom
 	elif event is InputEventMouseMotion:
@@ -228,6 +233,18 @@ func _rotation_changed() -> void:
 	if index == Cameras.MAIN:
 		# Negative to make going up in value clockwise, and match the spinbox which does the same
 		rotation_slider.value = -camera_angle_degrees
+
+
+func _on_twist(angle: float, _center: Vector2) -> void:
+	if not Global.rotate_canvas_with_twist:
+		return
+	_finger_angle -= angle
+	camera_angle = _snapped_angle(_finger_angle)
+
+
+func _snapped_angle(angle: float) -> float:
+	var nearest_right_angle := roundf(angle / RIGHT_ANGLE) * RIGHT_ANGLE
+	return nearest_right_angle if absf(angle - nearest_right_angle) < ROTATION_SNAP else angle
 
 
 func _zoom_slider_value_changed(value: float) -> void:

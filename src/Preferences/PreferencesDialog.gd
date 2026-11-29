@@ -108,11 +108,14 @@ var preferences: Array[Preference] = [
 		"right_tool_color", "Tools/ToolOptions/RightToolColorButton", "color", Color("fd6d14")
 	),
 	Preference.new("draw_with_finger", "Touch/TouchOptions/DrawWithFinger", "button_pressed", true),
+	Preference.new("undo_with_tap", "Touch/TouchOptions/UndoWithTap", "button_pressed", true),
+	Preference.new("redo_with_tap", "Touch/TouchOptions/RedoWithTap", "button_pressed", true),
+	Preference.new("zen_with_tap", "Touch/TouchOptions/ZenWithTap", "button_pressed", true),
 	Preference.new(
-		"move_canvas_with_two_finger_swipe",
-		"Touch/TouchOptions/MoveCanvasSwipe",
-		"button_pressed",
-		true
+		"move_canvas_with_swipe", "Touch/TouchOptions/MoveCanvasSwipe", "button_pressed", true
+	),
+	Preference.new(
+		"rotate_canvas_with_twist", "Touch/TouchOptions/RotateCanvasTwist", "button_pressed", false
 	),
 	Preference.new(
 		"global_palettes_readonly",

@@ -1107,6 +1107,51 @@ mouse_default_cursor_shape = 2
 button_pressed = true
 text = "On"
 
+[node name="UndoWithTapLabel" type="Label" parent="HSplitContainer/VBoxContainer/ScrollContainer/RightSide/Touch/TouchOptions" unique_id=1544472483]
+layout_mode = 2
+size_flags_horizontal = 3
+tooltip_text = "If this is enabled, global palettes will be readonly and changes to them will be applied on a project wide copy instead."
+mouse_filter = 1
+text = "Undo with a two-finger tap"
+
+[node name="UndoWithTap" type="CheckBox" parent="HSplitContainer/VBoxContainer/ScrollContainer/RightSide/Touch/TouchOptions" unique_id=468939178]
+layout_mode = 2
+size_flags_horizontal = 3
+tooltip_text = "If this is enabled, global palettes will be readonly and changes to them will be applied on a project wide copy instead."
+mouse_default_cursor_shape = 2
+button_pressed = true
+text = "On"
+
+[node name="RedoWithTapLabel" type="Label" parent="HSplitContainer/VBoxContainer/ScrollContainer/RightSide/Touch/TouchOptions" unique_id=62394529]
+layout_mode = 2
+size_flags_horizontal = 3
+tooltip_text = "If this is enabled, global palettes will be readonly and changes to them will be applied on a project wide copy instead."
+mouse_filter = 1
+text = "Redo with a three-finger tap"
+
+[node name="RedoWithTap" type="CheckBox" parent="HSplitContainer/VBoxContainer/ScrollContainer/RightSide/Touch/TouchOptions" unique_id=419804658]
+layout_mode = 2
+size_flags_horizontal = 3
+tooltip_text = "If this is enabled, global palettes will be readonly and changes to them will be applied on a project wide copy instead."
+mouse_default_cursor_shape = 2
+button_pressed = true
+text = "On"
+
+[node name="ZenWithTapLabel" type="Label" parent="HSplitContainer/VBoxContainer/ScrollContainer/RightSide/Touch/TouchOptions" unique_id=1978628743]
+layout_mode = 2
+size_flags_horizontal = 3
+tooltip_text = "If this is enabled, global palettes will be readonly and changes to them will be applied on a project wide copy instead."
+mouse_filter = 1
+text = "Toggle zen-mode with a four-finger tap"
+
+[node name="ZenWithTap" type="CheckBox" parent="HSplitContainer/VBoxContainer/ScrollContainer/RightSide/Touch/TouchOptions" unique_id=145865210]
+layout_mode = 2
+size_flags_horizontal = 3
+tooltip_text = "If this is enabled, global palettes will be readonly and changes to them will be applied on a project wide copy instead."
+mouse_default_cursor_shape = 2
+button_pressed = true
+text = "On"
+
 [node name="MoveCanvasSwipeLabel" type="Label" parent="HSplitContainer/VBoxContainer/ScrollContainer/RightSide/Touch/TouchOptions" unique_id=1659857317]
 layout_mode = 2
 size_flags_horizontal = 3
@@ -1120,6 +1165,20 @@ size_flags_horizontal = 3
 tooltip_text = "If this is enabled, global palettes will be readonly and changes to them will be applied on a project wide copy instead."
 mouse_default_cursor_shape = 2
 button_pressed = true
+text = "On"
+
+[node name="RotateCanvasTwistLabel" type="Label" parent="HSplitContainer/VBoxContainer/ScrollContainer/RightSide/Touch/TouchOptions" unique_id=859569245]
+layout_mode = 2
+size_flags_horizontal = 3
+tooltip_text = "If this is enabled, global palettes will be readonly and changes to them will be applied on a project wide copy instead."
+mouse_filter = 1
+text = "Rotate canvas with two-finger twist"
+
+[node name="RotateCanvasTwist" type="CheckBox" parent="HSplitContainer/VBoxContainer/ScrollContainer/RightSide/Touch/TouchOptions" unique_id=1747975548]
+layout_mode = 2
+size_flags_horizontal = 3
+tooltip_text = "If this is enabled, global palettes will be readonly and changes to them will be applied on a project wide copy instead."
+mouse_default_cursor_shape = 2
 text = "On"
 
 [node name="Palettes" type="VBoxContainer" parent="HSplitContainer/VBoxContainer/ScrollContainer/RightSide" unique_id=1780868494]

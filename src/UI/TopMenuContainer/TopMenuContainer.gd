@@ -118,6 +118,7 @@ func _ready() -> void:
 	Global.project_switched.connect(_on_project_switched)
 	Global.cel_switched.connect(_update_current_frame_mark)
 	Global.on_cursor_position_text_changed.connect(_on_cursor_position_text_changed)
+	Global.zen_mode_toggled.connect(_toggle_zen_mode)
 	OpenSave.shader_copied.connect(_load_shader_file)
 	_setup_file_menu()
 	_setup_edit_menu()

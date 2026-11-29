@@ -37,6 +37,8 @@ signal selection_properties_updated
 signal on_cursor_position_text_changed(text: String)
 @warning_ignore("unused_signal")
 signal dynamics_changed
+@warning_ignore("unused_signal")
+signal zen_mode_toggled
 #endregion
 
 enum LayerTypes { PIXEL, GROUP, THREE_D, TILEMAP, AUDIO }
@@ -388,11 +390,19 @@ var right_tool_color := Color("fd6d14"):
 ## Found in Preferences. If true, allows drawing using fingers.
 ## Otherwise, you can only use mice and tablet pens.
 var draw_with_finger := true
+## Found in Preferences. If true, allows undoing with a two-finger tap.
+var undo_with_tap := true
+## Found in Preferences. If true, allows redoing with a three-finger tap.
+var redo_with_tap := true
+## Found in Preferences. If true, allows toggling zen mode with a four-finger tap.
+var zen_with_tap := true
 ## Found in Preferences. If true, allows moving the canvas with a two finger swipe gesture.
-var move_canvas_with_two_finger_swipe := true
+var move_canvas_with_swipe := true
+## Found in Preferences. If true, allows rotating the canvas with a two finger twist gesture.
+var rotate_canvas_with_twist := false
+
 ## Found in Preferences. Controls the readonly mode of global palettes.
 var global_palettes_readonly := true
-
 var default_width := 64  ## Found in Preferences. The default width of startup project.
 var default_height := 64  ## Found in Preferences. The default height of startup project.
 ## Found in Preferences. The fill color of startup project.

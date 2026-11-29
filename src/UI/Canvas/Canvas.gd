@@ -40,6 +40,7 @@ func _ready() -> void:
 	Global.project_about_to_switch.connect(_on_project_about_to_switch)
 	Global.project_switched.connect(_on_project_switched)
 	Global.cel_switched.connect(queue_redraw_all_layers)
+	TouchGestures.multi_tap.connect(_on_multi_tap)
 	onion_past.type = onion_past.PAST
 	onion_past.blue_red_color = Global.onion_skinning_past_color
 	onion_future.type = onion_future.FUTURE
@@ -260,3 +261,14 @@ func _on_project_switched() -> void:
 	var project := Global.current_project
 	if not project.resized.is_connected(camera_zoom):
 		project.resized.connect(camera_zoom.bind(project))
+
+
+func _on_multi_tap(fingers: int, event_pos: Vector2):
+	if not get_viewport_rect().has_point(event_pos):
+		return
+	if fingers == 2 and Global.undo_with_tap:
+		Global.current_project.commit_undo()
+	elif fingers == 3 and Global.redo_with_tap:
+		Global.current_project.commit_redo()
+	elif fingers == 4 and Global.zen_with_tap:
+		Global.zen_mode_toggled.emit()

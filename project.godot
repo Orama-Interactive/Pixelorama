@@ -44,6 +44,7 @@ Keychain="*uid://dgiia2xg7fsud"
 ExtensionsApi="*res://src/Autoload/ExtensionsApi.gd"
 Themes="*res://src/Autoload/Themes.gd"
 Applinks="*uid://bwxc40knpboql"
+TouchGestures="*uid://sgt3jikt4mdr"
 
 [debug]
 
