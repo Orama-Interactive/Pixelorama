@@ -132,8 +132,10 @@ func _ready() -> void:
 	drag_highlight.visibility_changed.connect(clear_highlight)
 	await get_tree().process_frame
 	var layer := Global.current_project.layers[Global.current_project.current_layer]
-	layer.keyframe_set.connect(_on_layer_keyframe_changed)
-	layer.keyframe_unset.connect(_on_layer_keyframe_changed)
+	if not layer.keyframe_set.is_connected(_on_layer_keyframe_changed):
+		layer.keyframe_set.connect(_on_layer_keyframe_changed)
+	if not layer.keyframe_unset.is_connected(_on_layer_keyframe_changed):
+		layer.keyframe_unset.connect(_on_layer_keyframe_changed)
 
 
 func _notification(what: int) -> void:
