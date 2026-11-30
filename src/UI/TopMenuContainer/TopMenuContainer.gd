@@ -1145,7 +1145,7 @@ func _toggle_zen_mode() -> void:
 	for i in ui_elements.size():
 		var index := panels_submenu.get_item_index(i)
 		var panel_name := ui_elements[i].name
-		if panel_name == "Main Canvas" or panel_name == "Tiles":
+		if panel_name == "Main Canvas" or index == -1:
 			continue
 		if !panels_submenu.is_item_checked(index):
 			continue
