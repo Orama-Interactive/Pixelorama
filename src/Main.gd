@@ -506,7 +506,7 @@ func _handle_cmdline_arguments() -> void:
 				get_tree().quit()
 				break
 	if should_export:
-		Export.external_export(project)
+		Export.external_export.call_deferred(project)
 
 
 func _on_applinks_data_received(uri: String) -> void:
