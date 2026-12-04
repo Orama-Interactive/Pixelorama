@@ -10,7 +10,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Language-Team: Chinese Simplified\n"
 "Language: zh_CN\n"
-"PO-Revision-Date: 2026-10-23 02:14\n"
+"PO-Revision-Date: 2026-12-04 03:04\n"
 
 msgid "OK"
 msgstr "确定"
@@ -378,7 +378,7 @@ msgstr "可移动面板"
 
 #. Button found in the three vertical dots menu of any panel, when Moveable Panels is enabled in the Window menu. It "detaches" the panel, making it a floating window.
 msgid "Make Floating"
-msgstr "制作浮动"
+msgstr "设为浮动"
 
 msgid "Manage Layouts"
 msgstr "管理布局"
@@ -888,6 +888,10 @@ msgstr "画布"
 msgid "Timeline"
 msgstr "时间轴"
 
+#. A category in the Preferences, containing options that have to do with touch screen & gestures.
+msgid "Touch"
+msgstr "触摸"
+
 msgid "Selection"
 msgstr "选区"
 
@@ -1093,6 +1097,30 @@ msgstr "左侧工具颜色："
 
 msgid "Right tool color:"
 msgstr "左侧工具颜色："
+
+#. Found in the preferences, under the Touch category. When it is enabled, it allows drawing in the canvas on a touch screen using fingers.
+msgid "Draw with finger"
+msgstr "用手指绘画"
+
+#. Found in the preferences, under the Touch category. When it is enabled, it allows undoing with a two-finger tap.
+msgid "Undo with a two-finger tap"
+msgstr "使用双指点击取消"
+
+#. Found in the preferences, under the Touch category. When it is enabled, it allows redoing with a three-finger tap.
+msgid "Redo with a three-finger tap"
+msgstr "使用三指点击重做"
+
+#. Found in the preferences, under the Touch category. When it is enabled, it allows toggling zen mode with a four-finger tap.
+msgid "Toggle zen-mode with a four-finger tap"
+msgstr "使用四指轻点切换禅意模式"
+
+#. Found in the preferences, under the Touch category. When it is enabled, it allows moving the canvas with a two finger swipe gesture.
+msgid "Move canvas with two-finger swipe"
+msgstr "使用双指滑动移动画布"
+
+#. Found in the preferences, under the Touch category. When it is enabled, it allows rotating the canvas with a two finger twist gesture.
+msgid "Rotate canvas with two-finger twist"
+msgstr "使用双指旋转画布"
 
 #. Found in the preferences, under the Palettes category. When it is enabled, making a change to a global palette automatically creates a project palette copy with that change. If it is disabled, the change gets applied to the global palette, without creating a project palette copy.
 msgid "Make global palettes read-only"
@@ -4051,7 +4079,7 @@ msgstr "移动选中的参考图像"
 
 #. Rotates the reference on the canvas
 msgid "Rotate the selected reference image"
-msgstr "移动选中的参考图像"
+msgstr "旋转选中的参考图像"
 
 #. Rotates the reference on the canvas
 msgid "Scale the selected reference image"

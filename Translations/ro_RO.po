@@ -10,7 +10,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Language-Team: Romanian\n"
 "Language: ro_RO\n"
-"PO-Revision-Date: 2026-10-12 10:58\n"
+"PO-Revision-Date: 2026-11-29 20:19\n"
 
 msgid "OK"
 msgstr "OK"
@@ -886,6 +886,10 @@ msgstr "Pânză"
 msgid "Timeline"
 msgstr "Cronologie"
 
+#. A category in the Preferences, containing options that have to do with touch screen & gestures.
+msgid "Touch"
+msgstr "Tactil"
+
 msgid "Selection"
 msgstr "Selecție"
 
@@ -1091,6 +1095,30 @@ msgstr "Culoarea instrumentului din stânga:"
 
 msgid "Right tool color:"
 msgstr "Culoarea instrumentului din dreapta:"
+
+#. Found in the preferences, under the Touch category. When it is enabled, it allows drawing in the canvas on a touch screen using fingers.
+msgid "Draw with finger"
+msgstr "Desenare cu degetele"
+
+#. Found in the preferences, under the Touch category. When it is enabled, it allows undoing with a two-finger tap.
+msgid "Undo with a two-finger tap"
+msgstr "Anulare cu o atingere de două degete"
+
+#. Found in the preferences, under the Touch category. When it is enabled, it allows redoing with a three-finger tap.
+msgid "Redo with a three-finger tap"
+msgstr "Refacere cu o atingere de trei degete"
+
+#. Found in the preferences, under the Touch category. When it is enabled, it allows toggling zen mode with a four-finger tap.
+msgid "Toggle zen-mode with a four-finger tap"
+msgstr "Comutare mod zen cu o atingere de patru degete"
+
+#. Found in the preferences, under the Touch category. When it is enabled, it allows moving the canvas with a two finger swipe gesture.
+msgid "Move canvas with two-finger swipe"
+msgstr "Mutare pânză prin glisare cu două degete"
+
+#. Found in the preferences, under the Touch category. When it is enabled, it allows rotating the canvas with a two finger twist gesture.
+msgid "Rotate canvas with two-finger twist"
+msgstr "Rotire pânză prin răsucire cu două degete"
 
 #. Found in the preferences, under the Palettes category. When it is enabled, making a change to a global palette automatically creates a project palette copy with that change. If it is disabled, the change gets applied to the global palette, without creating a project palette copy.
 msgid "Make global palettes read-only"
