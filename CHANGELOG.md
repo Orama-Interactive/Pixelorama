@@ -4,6 +4,40 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/). All the dates are in YYYY-MM-DD format.
 <br><br>
 
+## [v1.2.5] - Unreleased
+This update has been brought to you by the contributions of:
+Fayez Akhtar ([@Variable-ind](https://github.com/Variable-ind)), [@zibetnu](https://github.com/zibetnu), [@vibrant-reindeer](https://github.com/vibrant-reindeer), [@Fran02X](https://github.com/Fran02X).
+
+Built using Godot 4.7.1.
+
+### Added
+- A "Touch" category has been added in the Preferences, allowing users to disable drawing with fingers and toggling certain touch gestures.
+- Added touch gestures for undo, redo, zen mode toggling and canvas rotation.
+- You can now hide tools from the Preferences.
+- Added CLI arguments to specify which tag and layer to export. [#1667](https://github.com/Orama-Interactive/Pixelorama/pull/1667)
+- Diagonal guides are now being saved in the pxo files. [#1676](https://github.com/Orama-Interactive/Pixelorama/pull/1676)
+- Added Unicode symbols next to the cursor position text. [#1657](https://github.com/Orama-Interactive/Pixelorama/pull/1657)
+
+### Changed
+- The offset of linked cels is now synced between them.
+- On Android drawing tablets, switching for a finger to a pen cancels the stroke.
+
+### Fixed
+- The text tool is now working properly again. [#1661](https://github.com/Orama-Interactive/Pixelorama/pull/1661)
+- Fixed a crash when exporting once and then changing to a different tag to export again. [#1666](https://github.com/Orama-Interactive/Pixelorama/pull/1666)
+- Fixed offset related bugs with linked cels. [#1664](https://github.com/Orama-Interactive/Pixelorama/pull/1664)
+- Fixed vertical and horizontal guide having incorrect value on project load. [#1673](https://github.com/Orama-Interactive/Pixelorama/pull/1673)
+- Fixed creating new project from clipboard.
+- Fixed not being able to export pxo files with tilemap layers from the CLI.
+- Fixed Gaussian blur sampling pixels outside the selection. [#1669](https://github.com/Orama-Interactive/Pixelorama/pull/1669)
+- Fixed export dialog showing the wrong value when switching between files. [#1655](https://github.com/Orama-Interactive/Pixelorama/pull/1655)
+- Fixed non-JSON palette files not being imported. [#1682](https://github.com/Orama-Interactive/Pixelorama/pull/1682)
+- Panels introduced by extensions no longer break when resetting layout to default. [#1678](https://github.com/Orama-Interactive/Pixelorama/pull/1678)
+- Fixed DawnBringer 32 colors being slightly off. [#1680](https://github.com/Orama-Interactive/Pixelorama/pull/1680) 
+- The alpha channel of the vanishing point colors is now shown correctly in preview. [#1677](https://github.com/Orama-Interactive/Pixelorama/pull/1677)
+- Fixed attribution label tooltips. [#1654](https://github.com/Orama-Interactive/Pixelorama/pull/1654)
+
+
 ## [v1.2.4] - 2026-11-03
 This update has been brought to you by the contributions of:
 Fayez Akhtar ([@Variable-ind](https://github.com/Variable-ind)), [@vibrant-reindeer](https://github.com/vibrant-reindeer), [@williamchange](https://github.com/williamchange).
