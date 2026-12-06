@@ -66,6 +66,7 @@ func _ready() -> void:
 	var picker_vbox_container := picker_margin_container.get_child(0, true) as VBoxContainer
 
 	shapes_container = picker_vbox_container.get_child(0, true)
+	shapes_container.custom_minimum_size.y = 160
 	shapes_container.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	shapes_container.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	hsv_rectangle = shapes_container.get_child(0, true) as Control
@@ -291,9 +292,11 @@ func _on_copy_average_gui_input(event: InputEvent) -> void:
 func _on_hide_picker_button_toggled(toggled_on: bool) -> void:
 	if toggled_on:
 		custom_minimum_size.y = 220
+		Global.change_button_texturerect(hide_picker_button.get_child(0), "value_arrow_right.svg")
 	else:
 		custom_minimum_size.y = 50
 		expand_button.button_pressed = false
+		Global.change_button_texturerect(hide_picker_button.get_child(0), "value_arrow.svg")
 	shapes_container.visible = toggled_on
 	expand_button.visible = toggled_on
 
