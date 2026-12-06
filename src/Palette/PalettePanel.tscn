@@ -133,9 +133,8 @@ texture = ExtResource("5_unk2t")
 
 [node name="PaletteSelect" type="OptionButton" parent="PaletteVBoxContainer/PaletteButtons" unique_id=837684490]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(24, 24)
+custom_minimum_size = Vector2(130, 24)
 layout_mode = 2
-size_flags_horizontal = 3
 tooltip_text = "Choose a palette"
 mouse_default_cursor_shape = 2
 alignment = 1
