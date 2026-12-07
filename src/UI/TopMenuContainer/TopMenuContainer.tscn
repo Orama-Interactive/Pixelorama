@@ -59,59 +59,6 @@ flat = true
 
 [node name="Help" type="PopupMenu" parent="MarginContainer/HBoxContainer/MenuBar" unique_id=2064979441]
 
-[node name="TopLabels" type="HBoxContainer" parent="MarginContainer/HBoxContainer" unique_id=1935929971]
-layout_mode = 2
-size_flags_horizontal = 8
-size_flags_vertical = 4
-theme_override_constants/separation = 20
-
-[node name="RotationSlider" type="TextureProgressBar" parent="MarginContainer/HBoxContainer/TopLabels" unique_id=204642904]
-unique_name_in_owner = true
-custom_minimum_size = Vector2(70, 22)
-layout_mode = 2
-size_flags_vertical = 4
-mouse_default_cursor_shape = 2
-theme_type_variation = &"ValueSlider"
-min_value = -180.0
-max_value = 180.0
-step = 0.1
-allow_greater = true
-allow_lesser = true
-nine_patch_stretch = true
-stretch_margin_left = 3
-stretch_margin_top = 3
-stretch_margin_right = 3
-stretch_margin_bottom = 3
-script = ExtResource("1")
-suffix = "°"
-snap_step = 45.0
-
-[node name="ZoomSlider" type="TextureProgressBar" parent="MarginContainer/HBoxContainer/TopLabels" unique_id=1489184637]
-unique_name_in_owner = true
-custom_minimum_size = Vector2(90, 22)
-layout_mode = 2
-size_flags_vertical = 4
-mouse_default_cursor_shape = 2
-theme_type_variation = &"ValueSlider"
-min_value = 1.0
-max_value = 5000.0
-value = 50.0
-allow_greater = true
-nine_patch_stretch = true
-stretch_margin_left = 3
-stretch_margin_top = 3
-stretch_margin_right = 3
-stretch_margin_bottom = 3
-script = ExtResource("1")
-suffix = "%"
-snap_step = 100.0
-
-[node name="CursorPosition" type="Label" parent="MarginContainer/HBoxContainer/TopLabels" unique_id=669818577]
-unique_name_in_owner = true
-custom_minimum_size = Vector2(160, 0)
-layout_mode = 2
-text = "⛶ 64×64"
-
 [node name="QuickAccessButtons" type="VFlowContainer" parent="MarginContainer/HBoxContainer" unique_id=1032869178]
 visible = false
 layout_mode = 2
@@ -286,6 +233,59 @@ focus_mode = 0
 mouse_default_cursor_shape = 2
 toggle_mode = true
 text = "Alt"
+
+[node name="TopLabels" type="HBoxContainer" parent="MarginContainer/HBoxContainer" unique_id=1935929971]
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 4
+theme_override_constants/separation = 20
+
+[node name="RotationSlider" type="TextureProgressBar" parent="MarginContainer/HBoxContainer/TopLabels" unique_id=204642904]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(70, 22)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_default_cursor_shape = 2
+theme_type_variation = &"ValueSlider"
+min_value = -180.0
+max_value = 180.0
+step = 0.1
+allow_greater = true
+allow_lesser = true
+nine_patch_stretch = true
+stretch_margin_left = 3
+stretch_margin_top = 3
+stretch_margin_right = 3
+stretch_margin_bottom = 3
+script = ExtResource("1")
+suffix = "°"
+snap_step = 45.0
+
+[node name="ZoomSlider" type="TextureProgressBar" parent="MarginContainer/HBoxContainer/TopLabels" unique_id=1489184637]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(90, 22)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_default_cursor_shape = 2
+theme_type_variation = &"ValueSlider"
+min_value = 1.0
+max_value = 5000.0
+value = 50.0
+allow_greater = true
+nine_patch_stretch = true
+stretch_margin_left = 3
+stretch_margin_top = 3
+stretch_margin_right = 3
+stretch_margin_bottom = 3
+script = ExtResource("1")
+suffix = "%"
+snap_step = 100.0
+
+[node name="CursorPosition" type="Label" parent="MarginContainer/HBoxContainer/TopLabels" unique_id=669818577]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(160, 0)
+layout_mode = 2
+text = "⛶ 64×64"
 
 [node name="UndoHistoryDialog" type="AcceptDialog" parent="." unique_id=935198027]
 oversampling_override = 1.0
