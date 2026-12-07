@@ -1687,7 +1687,7 @@ func project_layer_added(layer_index: int) -> void:
 
 	if needs_default_name:
 		var default_number := layer_index + 1
-		var default_name := "Layer " + str(default_number)
+		var default_name := layer.get_default_name(default_number)
 		var default_name_exists := true
 
 		while default_name_exists:
@@ -1696,7 +1696,7 @@ func project_layer_added(layer_index: int) -> void:
 				if existing_layer != layer and existing_layer.name.strip_edges() == default_name:
 					default_name_exists = true
 					default_number += 1
-					default_name = "Layer " + str(default_number)
+					default_name = layer.get_default_name(default_number)
 					break
 
 		layer.name = default_name
