@@ -194,8 +194,8 @@ func new_empty_cel() -> BaseCel:
 	return GroupCel.new()
 
 
-func set_name_to_default(number: int) -> void:
-	name = tr("Group") + " %s" % number
+func get_default_name(number: int) -> String:
+	return tr("Group") + " %s" % number
 
 
 func accepts_child(_layer: BaseLayer) -> bool:

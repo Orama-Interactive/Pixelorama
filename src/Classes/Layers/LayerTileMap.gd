@@ -105,5 +105,5 @@ func new_cel_from_image(image: Image) -> PixelCel:
 	return cel_tilemap
 
 
-func set_name_to_default(number: int) -> void:
-	name = tr("Tilemap") + " %s" % number
+func get_default_name(number: int) -> String:
+	return tr("Tilemap") + " %s" % number

@@ -65,5 +65,5 @@ func new_empty_cel() -> AudioCel:
 	return AudioCel.new()
 
 
-func set_name_to_default(number: int) -> void:
-	name = tr("Audio") + " %s" % number
+func get_default_name(number: int) -> String:
+	return tr("Audio") + " %s" % number

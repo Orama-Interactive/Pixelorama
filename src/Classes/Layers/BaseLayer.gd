@@ -452,8 +452,8 @@ func new_empty_cel() -> BaseCel:
 
 
 ## Sets layer name to the default name followed by [param number].
-func set_name_to_default(number: int) -> void:
-	name = tr("Layer") + " %s" % text_server.format_number(str(number))
+func get_default_name(number: int) -> String:
+	return tr("Layer") + " %s" % text_server.format_number(str(number))
 
 
 ## Tells if the user is allowed to draw on current layer ([code]true[/code])
