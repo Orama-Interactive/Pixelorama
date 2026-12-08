@@ -108,7 +108,7 @@ func _build_index() -> bool:
 	var eocd_pos := -1
 	for i in range(tail_size - EOCD_SIZE, -1, -1):
 		if (
-			tail.decode_u32(i) == EOCD_SIGNATURE 
+			tail.decode_u32(i) == EOCD_SIGNATURE
 			and i + EOCD_SIZE + tail.decode_u16(i + 20) == tail_size
 		):
 			eocd_pos = i
