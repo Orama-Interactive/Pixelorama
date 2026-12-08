@@ -364,7 +364,9 @@ func serialize() -> Dictionary:
 	return project_data
 
 
-func deserialize(dict: Dictionary, zip_reader: IndexedZIPReader = null, file: FileAccess = null) -> void:
+func deserialize(
+	dict: Dictionary, zip_reader: IndexedZIPReader = null, file: FileAccess = null
+) -> void:
 	about_to_deserialize.emit(dict)
 	var pxo_version = dict.get("pxo_version", 1)
 	if dict.has("size_x") and dict.has("size_y"):
