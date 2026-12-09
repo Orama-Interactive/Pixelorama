@@ -682,7 +682,7 @@ func _load_image_from_pxo(
 	pixelorama_image.is_indexed = is_indexed()
 	if not indices_data.is_empty() and is_indexed():
 		pixelorama_image.indices_image = Image.create_from_data(
-			size.x, size.y, false, Image.FORMAT_R8, indices_data
+			image_size.x, image_size.y, false, Image.FORMAT_R8, indices_data
 		)
 	pixelorama_image.copy_from(image)
 	pixelorama_image.select_palette("", true)
