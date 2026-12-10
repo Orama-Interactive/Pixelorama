@@ -80,7 +80,7 @@ var backup_dialog := Dialog.new("res://src/UI/Dialogs/BackupRestoreDialog.tscn")
 @onready var delete_layout_confirmation := $DeleteLayoutConfirmation as ConfirmationDialog
 @onready var layout_name_line_edit := %LayoutName as LineEdit
 @onready var layout_from_option_button := %LayoutFrom as OptionButton
-@onready var cursor_position_label := %CursorPosition as RichTextLabel
+@onready var cursor_position_label := %CursorPosition as Label
 @onready var current_frame_mark := %CurrentFrameMark as Label
 
 
