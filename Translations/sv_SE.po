@@ -10,7 +10,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Language-Team: Swedish\n"
 "Language: sv_SE\n"
-"PO-Revision-Date: 2026-11-29 17:52\n"
+"PO-Revision-Date: 2026-12-11 14:55\n"
 
 msgid "OK"
 msgstr "Okej"
@@ -2545,9 +2545,6 @@ msgstr "Flytta till dukens mitt"
 #. Found in the global tool options, in the menu that appears next to each mirror button. It affects the position of a symmetry guide.
 msgid "Move to view center"
 msgstr ""
-
-msgid "Current frame:"
-msgstr "Nuvarande bildruta:"
 
 msgid "Animation mode:"
 msgstr "Animeringsläge:"
