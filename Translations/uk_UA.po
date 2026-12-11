@@ -10,7 +10,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Language-Team: Ukrainian\n"
 "Language: uk_UA\n"
-"PO-Revision-Date: 2026-11-29 17:52\n"
+"PO-Revision-Date: 2026-12-11 14:55\n"
 
 msgid "OK"
 msgstr "Гаразд"
@@ -2596,9 +2596,6 @@ msgstr "Перемістити в центр полотна"
 #. Found in the global tool options, in the menu that appears next to each mirror button. It affects the position of a symmetry guide.
 msgid "Move to view center"
 msgstr "Перемістити в центр перегляду"
-
-msgid "Current frame:"
-msgstr "Поточний кадр:"
 
 msgid "Animation mode:"
 msgstr "Режим анімації:"
