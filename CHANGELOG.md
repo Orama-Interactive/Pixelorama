@@ -8,7 +8,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 This update has been brought to you by the contributions of:
 Fayez Akhtar ([@Variable-ind](https://github.com/Variable-ind)), [@zibetnu](https://github.com/zibetnu), [@vibrant-reindeer](https://github.com/vibrant-reindeer), [@Fran02X](https://github.com/Fran02X).
 
-Built using Godot 4.7.1.
+Built using Godot 4.8.
 
 ### Added
 - A "Touch" category has been added in the Preferences, allowing users to disable drawing with fingers and toggling certain touch gestures.
