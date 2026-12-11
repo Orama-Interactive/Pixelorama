@@ -14,7 +14,7 @@ func _ready() -> void:
 	modulate = Global.modulate_icon_color
 	texture_normal = preload("res://assets/graphics/misc/icon_reload.png")
 	texture_disabled = ImageTexture.new()
-	size_flags_horizontal = Control.SIZE_SHRINK_END
+	size_flags_horizontal = Control.SIZE_EXPAND | Control.SIZE_SHRINK_END
 	size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	pressed.connect(_on_pressed)
 

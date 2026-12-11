@@ -81,7 +81,6 @@ var backup_dialog := Dialog.new("res://src/UI/Dialogs/BackupRestoreDialog.tscn")
 @onready var layout_name_line_edit := %LayoutName as LineEdit
 @onready var layout_from_option_button := %LayoutFrom as OptionButton
 @onready var cursor_position_label := %CursorPosition as Label
-@onready var current_frame_mark := %CurrentFrameMark as Label
 
 
 class Dialog:
@@ -116,7 +115,6 @@ func _ready() -> void:
 	Global.collapse_main_menu_changed.connect(handle_main_menu_collapse)
 	Global.project_about_to_switch.connect(_on_project_about_to_switch)
 	Global.project_switched.connect(_on_project_switched)
-	Global.cel_switched.connect(_update_current_frame_mark)
 	Global.on_cursor_position_text_changed.connect(_on_cursor_position_text_changed)
 	Global.zen_mode_toggled.connect(_toggle_zen_mode)
 	OpenSave.shader_copied.connect(_load_shader_file)
@@ -200,7 +198,6 @@ func _on_project_switched() -> void:
 	for j in Tiles.MODE.values():
 		tile_mode_submenu.set_item_checked(j, j == project.tiles.mode)
 	_check_color_mode_submenu_item(project)
-	_update_current_frame_mark()
 
 
 func _on_project_resized() -> void:
@@ -243,13 +240,6 @@ func _update_file_menu_buttons(project: Project) -> void:
 		file_menu.set_item_text(Global.FileMenu.EXPORT, tr("Export"))
 
 
-func _update_current_frame_mark() -> void:
-	var project := Global.current_project
-	var current_frame := text_server.format_number(str(project.current_frame + 1))
-	var n_of_frames := text_server.format_number(str(project.frames.size()))
-	current_frame_mark.text = "%s/%s" % [current_frame, n_of_frames]
-
-
 func _setup_file_menu() -> void:
 	# Order as in FileMenu enum
 	var file_menu_items := {
@@ -257,6 +247,7 @@ func _setup_file_menu() -> void:
 		"Open...": "open_file",
 		"Open last project...": "open_last_project",
 		"Recent projects": "",
+		"SEPARATOR_1": "",
 		"Save...": "save_file",
 		"Save as...": "save_file_as",
 		"Export...": "export_file",
@@ -701,6 +692,9 @@ func _set_menu_shortcut(
 	icon: Texture2D = null
 ) -> void:
 	if action.is_empty():
+		if text.begins_with("SEPARATOR"):
+			menu.add_separator("", index)
+			return
 		if is_check:
 			menu.add_check_item(text, index)
 		else:
@@ -1021,7 +1015,7 @@ func set_layout(id: int) -> void:
 		panels_submenu.set_item_checked(index, !is_hidden)
 
 	if zen_mode:  # Turn zen mode off
-		main.find_child("TabsContainer").visible = true
+		main.find_child("TabBar").visible = true
 		zen_mode = false
 		window_menu.set_item_checked(Global.WindowMenu.ZEN_MODE, false)
 
@@ -1150,7 +1144,7 @@ func _toggle_zen_mode() -> void:
 		if !panels_submenu.is_item_checked(index):
 			continue
 		main_ui.set_control_hidden(ui_elements[i], !zen_mode)
-	main.find_child("TabsContainer").visible = zen_mode
+	main.find_child("TabBar").visible = zen_mode
 	zen_mode = !zen_mode
 	window_menu.set_item_checked(Global.WindowMenu.ZEN_MODE, zen_mode)
 

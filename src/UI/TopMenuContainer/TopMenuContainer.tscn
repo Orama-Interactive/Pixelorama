@@ -24,8 +24,6 @@ anchors_preset = -1
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_vertical = 2
-theme_override_constants/margin_left = 8
-theme_override_constants/margin_right = 8
 
 [node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer" unique_id=1819716554]
 layout_mode = 2
@@ -60,58 +58,6 @@ flat = true
 [node name="Window" type="PopupMenu" parent="MarginContainer/HBoxContainer/MenuBar" unique_id=506854729]
 
 [node name="Help" type="PopupMenu" parent="MarginContainer/HBoxContainer/MenuBar" unique_id=2064979441]
-
-[node name="TopLabels" type="HBoxContainer" parent="MarginContainer/HBoxContainer" unique_id=1935929971]
-layout_mode = 2
-size_flags_horizontal = 6
-size_flags_vertical = 4
-theme_override_constants/separation = 20
-
-[node name="RotationSlider" type="TextureProgressBar" parent="MarginContainer/HBoxContainer/TopLabels" unique_id=204642904]
-unique_name_in_owner = true
-custom_minimum_size = Vector2(70, 20)
-layout_mode = 2
-size_flags_vertical = 4
-mouse_default_cursor_shape = 2
-theme_type_variation = &"ValueSlider"
-min_value = -180.0
-max_value = 180.0
-step = 0.1
-allow_greater = true
-allow_lesser = true
-nine_patch_stretch = true
-stretch_margin_left = 3
-stretch_margin_top = 3
-stretch_margin_right = 3
-stretch_margin_bottom = 3
-script = ExtResource("1")
-suffix = "°"
-snap_step = 45.0
-
-[node name="ZoomSlider" type="TextureProgressBar" parent="MarginContainer/HBoxContainer/TopLabels" unique_id=1489184637]
-unique_name_in_owner = true
-custom_minimum_size = Vector2(90, 20)
-layout_mode = 2
-size_flags_vertical = 4
-mouse_default_cursor_shape = 2
-theme_type_variation = &"ValueSlider"
-min_value = 1.0
-max_value = 5000.0
-value = 50.0
-allow_greater = true
-nine_patch_stretch = true
-stretch_margin_left = 3
-stretch_margin_top = 3
-stretch_margin_right = 3
-stretch_margin_bottom = 3
-script = ExtResource("1")
-suffix = "%"
-snap_step = 100.0
-
-[node name="CursorPosition" type="Label" parent="MarginContainer/HBoxContainer/TopLabels" unique_id=669818577]
-unique_name_in_owner = true
-layout_mode = 2
-text = "⛶ 64×64"
 
 [node name="QuickAccessButtons" type="VFlowContainer" parent="MarginContainer/HBoxContainer" unique_id=1032869178]
 visible = false
@@ -288,22 +234,58 @@ mouse_default_cursor_shape = 2
 toggle_mode = true
 text = "Alt"
 
-[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/HBoxContainer" unique_id=1819772476]
+[node name="TopLabels" type="HBoxContainer" parent="MarginContainer/HBoxContainer" unique_id=1935929971]
 layout_mode = 2
 size_flags_horizontal = 8
 size_flags_vertical = 4
-alignment = 1
+theme_override_constants/separation = 20
 
-[node name="CurrentFrame" type="Label" parent="MarginContainer/HBoxContainer/HBoxContainer" unique_id=1572105713]
-layout_mode = 2
-size_flags_vertical = 1
-text = "Current frame:"
-
-[node name="CurrentFrameMark" type="Label" parent="MarginContainer/HBoxContainer/HBoxContainer" unique_id=1844494753]
+[node name="RotationSlider" type="TextureProgressBar" parent="MarginContainer/HBoxContainer/TopLabels" unique_id=204642904]
 unique_name_in_owner = true
+custom_minimum_size = Vector2(70, 22)
 layout_mode = 2
-size_flags_vertical = 1
-text = "1/1"
+size_flags_vertical = 4
+mouse_default_cursor_shape = 2
+theme_type_variation = &"ValueSlider"
+min_value = -180.0
+max_value = 180.0
+step = 0.1
+allow_greater = true
+allow_lesser = true
+nine_patch_stretch = true
+stretch_margin_left = 3
+stretch_margin_top = 3
+stretch_margin_right = 3
+stretch_margin_bottom = 3
+script = ExtResource("1")
+suffix = "°"
+snap_step = 45.0
+
+[node name="ZoomSlider" type="TextureProgressBar" parent="MarginContainer/HBoxContainer/TopLabels" unique_id=1489184637]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(90, 22)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_default_cursor_shape = 2
+theme_type_variation = &"ValueSlider"
+min_value = 1.0
+max_value = 5000.0
+value = 50.0
+allow_greater = true
+nine_patch_stretch = true
+stretch_margin_left = 3
+stretch_margin_top = 3
+stretch_margin_right = 3
+stretch_margin_bottom = 3
+script = ExtResource("1")
+suffix = "%"
+snap_step = 100.0
+
+[node name="CursorPosition" type="Label" parent="MarginContainer/HBoxContainer/TopLabels" unique_id=669818577]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(160, 0)
+layout_mode = 2
+text = "⛶ 64×64"
 
 [node name="UndoHistoryDialog" type="AcceptDialog" parent="." unique_id=935198027]
 oversampling_override = 1.0

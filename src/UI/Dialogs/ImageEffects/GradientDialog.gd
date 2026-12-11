@@ -7,16 +7,16 @@ var shader_inc := load("res://src/Shaders/Effects/Gradient.gdshaderinc")
 var shader: Shader
 var selected_dither_matrix := ShaderLoader.dither_matrices[0]
 
-@onready var options_cont: Container = $VBoxContainer/ScrollContainer/GradientOptions
-@onready var gradient_edit: GradientEditNode = $VBoxContainer/GradientEdit
-@onready var shape_option_button: OptionButton = $"%ShapeOptionButton"
-@onready var dithering_option_button: OptionButton = $"%DitheringOptionButton"
-@onready var repeat_option_button: OptionButton = $"%RepeatOptionButton"
-@onready var position_slider: ValueSlider = $"%PositionSlider"
-@onready var size_slider: ValueSlider = $"%SizeSlider"
-@onready var angle_slider: ValueSlider = $"%AngleSlider"
-@onready var center_slider := $"%CenterSlider" as ValueSliderV2
-@onready var radius_slider := $"%RadiusSlider" as ValueSliderV2
+@onready var options_cont: Container = %GradientOptions
+@onready var gradient_edit: GradientEditNode = $HSplitContainer/VBoxContainer/GradientEdit
+@onready var shape_option_button: OptionButton = %ShapeOptionButton
+@onready var dithering_option_button: OptionButton = %DitheringOptionButton
+@onready var repeat_option_button: OptionButton = %RepeatOptionButton
+@onready var position_slider: ValueSlider = %PositionSlider
+@onready var size_slider: ValueSlider = %SizeSlider
+@onready var angle_slider: ValueSlider = %AngleSlider
+@onready var center_slider := %CenterSlider as ValueSliderV2
+@onready var radius_slider := %RadiusSlider as ValueSliderV2
 
 
 func _ready() -> void:
