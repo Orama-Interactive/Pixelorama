@@ -10,7 +10,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Language-Team: Esperanto\n"
 "Language: eo_UY\n"
-"PO-Revision-Date: 2026-11-29 17:52\n"
+"PO-Revision-Date: 2026-12-11 14:56\n"
 
 msgid "OK"
 msgstr "Bone"
@@ -2618,9 +2618,6 @@ msgstr "Movi al kanvasocentro"
 #. Found in the global tool options, in the menu that appears next to each mirror button. It affects the position of a symmetry guide.
 msgid "Move to view center"
 msgstr "Movi al vidocentro"
-
-msgid "Current frame:"
-msgstr "Aktuala kadro:"
 
 msgid "Animation mode:"
 msgstr "Reĝimo de animacio:"
