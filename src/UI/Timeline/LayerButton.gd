@@ -31,19 +31,19 @@ var audio_player: AudioStreamPlayer
 
 var _old_camera_auto_release_gui_focus: bool
 @onready var properties: AcceptDialog = Global.control.find_child("LayerProperties")
-@onready var main_button := %LayerMainButton as Button
-@onready var expand_button := %ExpandButton as BaseButton
-@onready var visibility_button := %VisibilityButton as BaseButton
-@onready var lock_button := %LockButton as BaseButton
-@onready var label := %LayerNameLabel as Label
-@onready var line_edit := %LayerNameLineEdit as LineEdit
-@onready var hierarchy_spacer := %LayerHierarchyIndicator as Control
-@onready var layer_fx_texture_rect := %LayerFXTextureRect as TextureRect
-@onready var layer_type_texture_rect := %LayerTypeTextureRect as TextureRect
-@onready var layer_ui_color := $LayerMainButton/LayerUIColor as ColorRect
-@onready var linked_button := %LinkButton as BaseButton
-@onready var clipping_mask_icon := %ClippingMask as TextureRect
-@onready var popup_menu := $PopupMenu as PopupMenu
+@onready var main_button: Button = %LayerMainButton
+@onready var expand_button: BaseButton = %ExpandButton
+@onready var visibility_button: BaseButton = %VisibilityButton
+@onready var lock_button: BaseButton = %LockButton
+@onready var label: Label = %LayerNameLabel
+@onready var line_edit: LineEdit = %LayerNameLineEdit
+@onready var hierarchy_spacer: Control = %LayerHierarchyIndicator
+@onready var layer_fx_texture_rect: TextureRect = %LayerFXTextureRect
+@onready var layer_type_texture_rect: TextureRect = %LayerTypeTextureRect
+@onready var layer_ui_color: ColorRect = $LayerMainButton/LayerUIColor
+@onready var linked_button: BaseButton = %LinkButton
+@onready var clipping_mask_icon: TextureRect = %ClippingMask
+@onready var popup_menu: PopupMenu = $PopupMenu
 
 
 func _ready() -> void:

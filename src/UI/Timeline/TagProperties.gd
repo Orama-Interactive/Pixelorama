@@ -3,12 +3,12 @@ extends ConfirmationDialog
 var current_tag_id := 0
 var old_duration: float = 0
 @onready var delete_tag_button := add_button("Delete", true, "delete_tag")
-@onready var name_line_edit := $GridContainer/NameLineEdit as LineEdit
-@onready var color_picker_button := $GridContainer/ColorPickerButton as ColorPickerButton
-@onready var duration_slider := $GridContainer/DurationSlider as ValueSlider
-@onready var from_spinbox := $GridContainer/FromSlider as ValueSlider
-@onready var to_spinbox := $GridContainer/ToSlider as ValueSlider
-@onready var user_data_text_edit := $GridContainer/UserDataTextEdit as TextEdit
+@onready var name_line_edit: LineEdit = $GridContainer/NameLineEdit
+@onready var color_picker_button: ColorPickerButton = $GridContainer/ColorPickerButton
+@onready var duration_slider: ValueSlider = $GridContainer/DurationSlider
+@onready var from_spinbox: ValueSlider = $GridContainer/FromSlider
+@onready var to_spinbox: ValueSlider = $GridContainer/ToSlider
+@onready var user_data_text_edit: TextEdit = $GridContainer/UserDataTextEdit
 
 
 func _ready() -> void:

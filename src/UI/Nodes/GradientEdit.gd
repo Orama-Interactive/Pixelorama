@@ -24,17 +24,17 @@ var gradient := Gradient.new()
 var presets: Array[Preset] = []
 
 @onready var x_offset: float = size.x - GradientCursor.WIDTH
-@onready var offset_value_slider := %OffsetValueSlider as ValueSlider
+@onready var offset_value_slider: ValueSlider = %OffsetValueSlider
 @onready var interpolation_option_button: OptionButton = %InterpolationOptionButton
 @onready var color_space_option_button: OptionButton = %ColorSpaceOptionButton
 @onready var tools_menu_button: MenuButton = %ToolsMenuButton
 @onready var preset_list_button: Button = %PresetListButton
 @onready var presets_container: VBoxContainer = %PresetsContainer
-@onready var texture_rect := $TextureRect as TextureRect
-@onready var color_picker := $Popup.get_node("ColorPicker") as ColorPicker
-@onready var divide_dialog := $DivideConfirmationDialog as ConfirmationDialog
-@onready var number_of_parts_spin_box := $"%NumberOfPartsSpinBox" as SpinBox
-@onready var add_point_end_check_box := $"%AddPointEndCheckBox" as CheckBox
+@onready var texture_rect: TextureRect = $TextureRect
+@onready var color_picker: ColorPicker = $Popup.get_node("ColorPicker")
+@onready var divide_dialog: ConfirmationDialog = $DivideConfirmationDialog
+@onready var number_of_parts_spin_box: SpinBox = $"%NumberOfPartsSpinBox"
+@onready var add_point_end_check_box: CheckBox = $"%AddPointEndCheckBox"
 
 
 class GradientCursor:

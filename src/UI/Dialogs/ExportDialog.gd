@@ -68,7 +68,7 @@ var _is_initializing_export_settings := false
 @onready var path_validation_alert_popup: AcceptDialog = $PathValidationAlert
 @onready var path_dialog_popup: FileDialog = $PathDialog
 @onready var export_progress_popup: Window = $ExportProgressBar
-@onready var export_progress_bar := %ProgressBar as ProgressBar
+@onready var export_progress_bar: ProgressBar = %ProgressBar
 @onready var frame_timer: Timer = $FrameTimer
 @onready var aseprite_convert_info: ConfirmationDialog = %AsepriteConvertInfo
 

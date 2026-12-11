@@ -62,25 +62,25 @@ var window_opacity_dialog := Dialog.new("res://src/UI/Dialogs/WindowOpacityDialo
 var about_dialog := Dialog.new("res://src/UI/Dialogs/AboutDialog.tscn")
 var backup_dialog := Dialog.new("res://src/UI/Dialogs/BackupRestoreDialog.tscn")
 
-@onready var main := $"../.." as Control
-@onready var main_ui := main.find_child("DockableContainer") as DockableContainer
+@onready var main: Control = $"../.."
+@onready var main_ui: DockableContainer = main.find_child("DockableContainer")
 @onready var ui_elements := main_ui.get_children()
 @onready var main_menu_button: MenuButton = $MarginContainer/HBoxContainer/MainMenuButton
 @onready var menu_bar: MenuBar = $MarginContainer/HBoxContainer/MenuBar
-@onready var file_menu := $MarginContainer/HBoxContainer/MenuBar/File as PopupMenu
-@onready var edit_menu := $MarginContainer/HBoxContainer/MenuBar/Edit as PopupMenu
-@onready var select_menu := $MarginContainer/HBoxContainer/MenuBar/Select as PopupMenu
-@onready var project_menu := $MarginContainer/HBoxContainer/MenuBar/Project as PopupMenu
-@onready var effects_menu := $MarginContainer/HBoxContainer/MenuBar/Effects as PopupMenu
-@onready var view_menu := $MarginContainer/HBoxContainer/MenuBar/View as PopupMenu
-@onready var window_menu := $MarginContainer/HBoxContainer/MenuBar/Window as PopupMenu
-@onready var help_menu := $MarginContainer/HBoxContainer/MenuBar/Help as PopupMenu
-@onready var undo_history_dialog := $UndoHistoryDialog as AcceptDialog
-@onready var add_layout_confirmation := $AddLayoutConfirmation as ConfirmationDialog
-@onready var delete_layout_confirmation := $DeleteLayoutConfirmation as ConfirmationDialog
-@onready var layout_name_line_edit := %LayoutName as LineEdit
-@onready var layout_from_option_button := %LayoutFrom as OptionButton
-@onready var cursor_position_label := %CursorPosition as Label
+@onready var file_menu: PopupMenu = $MarginContainer/HBoxContainer/MenuBar/File
+@onready var edit_menu: PopupMenu = $MarginContainer/HBoxContainer/MenuBar/Edit
+@onready var select_menu: PopupMenu = $MarginContainer/HBoxContainer/MenuBar/Select
+@onready var project_menu: PopupMenu = $MarginContainer/HBoxContainer/MenuBar/Project
+@onready var effects_menu: PopupMenu = $MarginContainer/HBoxContainer/MenuBar/Effects
+@onready var view_menu: PopupMenu = $MarginContainer/HBoxContainer/MenuBar/View
+@onready var window_menu: PopupMenu = $MarginContainer/HBoxContainer/MenuBar/Window
+@onready var help_menu: PopupMenu = $MarginContainer/HBoxContainer/MenuBar/Help
+@onready var undo_history_dialog: AcceptDialog = $UndoHistoryDialog
+@onready var add_layout_confirmation: ConfirmationDialog = $AddLayoutConfirmation
+@onready var delete_layout_confirmation: ConfirmationDialog = $DeleteLayoutConfirmation
+@onready var layout_name_line_edit: LineEdit = %LayoutName
+@onready var layout_from_option_button: OptionButton = %LayoutFrom
+@onready var cursor_position_label: Label = %CursorPosition
 
 
 class Dialog:

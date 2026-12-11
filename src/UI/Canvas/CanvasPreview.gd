@@ -21,7 +21,7 @@ var frame_index := 0:
 			if material != animation_material:
 				material = animation_material
 
-@onready var animation_timer := $AnimationTimer as Timer
+@onready var animation_timer: Timer = $AnimationTimer
 @onready var transparent_checker = get_parent().get_node("TransparentChecker") as ColorRect
 
 

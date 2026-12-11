@@ -28,17 +28,17 @@ var edit_palette_dialog: ConfirmationDialog:
 			add_child(edit_palette_dialog)
 		return edit_palette_dialog
 
-@onready var palette_select := $"%PaletteSelect" as OptionButton
-@onready var palette_grid := $"%PaletteGrid" as PaletteGrid
+@onready var palette_select: OptionButton = $"%PaletteSelect"
+@onready var palette_grid: PaletteGrid = $"%PaletteGrid"
 
 @onready var add_color_button := $"%AddColor"
 @onready var delete_color_button := $"%DeleteColor"
-@onready var sort_button := %Sort as MenuButton
+@onready var sort_button: MenuButton = %Sort
 @onready var sort_button_popup := sort_button.get_popup()
 @onready var lock_grid: Button = %LockGrid
 
 ## This color picker button itself is hidden, but its popup is used to edit color swatches.
-@onready var hidden_color_picker := $"%HiddenColorPickerButton" as ColorPickerButton
+@onready var hidden_color_picker: ColorPickerButton = $"%HiddenColorPickerButton"
 
 
 func _ready() -> void:

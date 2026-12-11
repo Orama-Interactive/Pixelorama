@@ -17,9 +17,9 @@ var _object_names: Dictionary[Layer3D.ObjectType, String] = {
 }
 
 @onready var object_tree: Tree = $VBoxContainer/ObjectTree
-@onready var new_object_menu_button := $"%NewObjectMenuButton" as MenuButton
-@onready var remove_object_button := $"%RemoveObject" as Button
-@onready var load_model_dialog := $LoadModelDialog as FileDialog
+@onready var new_object_menu_button: MenuButton = $"%NewObjectMenuButton"
+@onready var remove_object_button: Button = $"%RemoveObject"
+@onready var load_model_dialog: FileDialog = $LoadModelDialog
 
 
 func _ready() -> void:

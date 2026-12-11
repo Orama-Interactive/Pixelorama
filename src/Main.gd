@@ -21,23 +21,22 @@ var splash_dialog: AcceptDialog:
 		return splash_dialog
 var _last_session_last_project := ""
 
-@onready var top_menu_container := $MenuAndUI/TopMenuContainer as Panel
-@onready var main_ui := $MenuAndUI/UI/DockableContainer as DockableContainer
+@onready var top_menu_container: Panel = $MenuAndUI/TopMenuContainer
+@onready var main_ui: DockableContainer = $MenuAndUI/UI/DockableContainer
 ## Dialog used to open images and project (.pxo) files.
-@onready var open_sprite_dialog := $Dialogs/OpenSprite as FileDialog
+@onready var open_sprite_dialog: FileDialog = $Dialogs/OpenSprite
 ## Dialog used to save project (.pxo) files.
-@onready var save_sprite_dialog := $Dialogs/SaveSprite as FileDialog
+@onready var save_sprite_dialog: FileDialog = $Dialogs/SaveSprite
 @onready var save_sprite_html5: ConfirmationDialog = $Dialogs/SaveSpriteHTML5
 @onready var tile_mode_offsets_dialog: ConfirmationDialog = $Dialogs/TileModeOffsetsDialog
 @onready var quit_dialog: ConfirmationDialog = $Dialogs/QuitDialog
 @onready var quit_and_save_dialog: ConfirmationDialog = $Dialogs/QuitAndSaveDialog
-@onready var restore_session_confirmation_dialog := (
-	$Dialogs/RestoreSessionConfirmationDialog as ConfirmationDialog
-)
-@onready var download_confirmation := $Dialogs/DownloadImageConfirmationDialog as ConfirmationDialog
+@onready
+var restore_session_conf_dialog: ConfirmationDialog = $Dialogs/RestoreSessionConfirmationDialog
+@onready var download_confirmation: ConfirmationDialog = $Dialogs/DownloadImageConfirmationDialog
 @onready var left_cursor: Sprite2D = $LeftCursor
 @onready var right_cursor: Sprite2D = $RightCursor
-@onready var image_request := $ImageRequest as HTTPRequest
+@onready var image_request: HTTPRequest = $ImageRequest
 
 
 class CLI:
@@ -263,7 +262,7 @@ func _ready() -> void:
 
 	# Detect if Pixelorama crashed last time.
 	if Global.session_crashed_last_time() and OpenSave.had_backups_on_startup:
-		restore_session_confirmation_dialog.popup_centered_clamped()
+		restore_session_conf_dialog.popup_centered_clamped()
 	await get_tree().process_frame
 	if Global.open_last_project:
 		load_last_project(true)

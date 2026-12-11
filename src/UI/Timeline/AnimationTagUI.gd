@@ -7,7 +7,7 @@ var dragging_tag: AnimationTag
 var dragged_initial := 0
 var is_dragging := Drag.NONE
 
-@onready var line_2d := $Line2D as Line2D
+@onready var line_2d: Line2D = $Line2D
 @onready var tag_properties := Global.control.find_child("TagProperties") as ConfirmationDialog
 
 

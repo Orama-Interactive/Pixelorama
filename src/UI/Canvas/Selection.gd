@@ -18,8 +18,8 @@ var preview_selection_texture := ImageTexture.new()
 var _marching_ants_time_elapsed := 0.0
 
 @onready var canvas := get_parent() as Canvas
-@onready var transformation_handles := $TransformationHandles as TransformationHandles
-@onready var marching_ants_outline := $MarchingAntsOutline as Sprite2D
+@onready var transformation_handles: TransformationHandles = $TransformationHandles
+@onready var marching_ants_outline: Sprite2D = $MarchingAntsOutline
 
 
 func _ready() -> void:

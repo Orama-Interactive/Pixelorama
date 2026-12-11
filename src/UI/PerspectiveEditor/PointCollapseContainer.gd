@@ -16,16 +16,16 @@ func _ready() -> void:
 	content.visibility_changed.connect(_child_visibility_changed)
 
 
-func _on_Button_toggled(press: bool) -> void:
-	_set_visible(press)
+func _on_Button_toggled(is_toggled: bool) -> void:
+	_set_visible(is_toggled)
 
 
-func _set_visible(press: bool) -> void:
-	if press:
+func _set_visible(is_toggled: bool) -> void:
+	if is_toggled:
 		$TextureRect.rotation = 0
 	else:
 		$TextureRect.rotation = -PI / 2
-	content.visible = press
+	content.visible = is_toggled
 
 
 ## Checks if a child becomes visible from another source and ensures

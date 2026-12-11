@@ -36,37 +36,37 @@ var hiding := false
 var custom_importers := {}
 
 ## A [TextureRect] containing the preview image
-@onready var texture_rect := %TextureRect as TextureRect
-@onready var aspect_ratio_container := texture_rect.get_parent() as AspectRatioContainer
+@onready var texture_rect: TextureRect = %TextureRect
+@onready var aspect_ratio_container: AspectRatioContainer = texture_rect.get_parent()
 ## The [OptionButton] containing import options
-@onready var import_option_button := %ImportOption as OptionButton
+@onready var import_option_button: OptionButton = %ImportOption
 ## A [CheckBox] for enabling apply all system.
-@onready var apply_all := $VBoxContainer/VBoxContainer/ApplyAll as CheckBox
+@onready var apply_all: CheckBox = $VBoxContainer/VBoxContainer/ApplyAll
 
 ## Label showing size of original image.
-@onready var image_size_label := $VBoxContainer/VBoxContainer/SizeContainer/ImageSizeLabel as Label
+@onready var image_size_label: Label = $VBoxContainer/VBoxContainer/SizeContainer/ImageSizeLabel
 ## Label for showing size of image after import.
-@onready var frame_size_label := $VBoxContainer/VBoxContainer/SizeContainer/FrameSizeLabel as Label
+@onready var frame_size_label: Label = $VBoxContainer/VBoxContainer/SizeContainer/FrameSizeLabel
 ## Container for all types of advanced settings like [member spritesheet_options],
 ## [member new_brush_options] etc...
-@onready var import_options := %ImportOptions as VBoxContainer
+@onready var import_options: VBoxContainer = %ImportOptions
 
 # Below are some common settings grouped into categories and are made visible/invisible
 # depending on what your import option requires.
 ## container of spritesheet related import options
-@onready var spritesheet_options := %ImportOptions/SpritesheetOptions as VBoxContainer
-# Spritesheet option. decides the horizontal and vertical frames that divide the spritesheet.
-@onready var frames_divider := %FramesDivider as ValueSliderV2
-# Spritesheet option. Contains likely candidates for the tile size assuming a square tile.
-@onready var frame_size_preset := %FrameSizeOptionButton as OptionButton
-@onready var include_empty := %IncludeEmptyArea as CheckBox
+@onready var spritesheet_options: VBoxContainer = %ImportOptions/SpritesheetOptions
+## Spritesheet option. decides the horizontal and vertical frames that divide the spritesheet.
+@onready var frames_divider: ValueSliderV2 = %FramesDivider
+## Spritesheet option. Contains likely candidates for the tile size assuming a square tile.
+@onready var frame_size_preset: OptionButton = %FrameSizeOptionButton
+@onready var include_empty: CheckBox = %IncludeEmptyArea
 @onready var tileset_options: GridContainer = %ImportOptions/TilesetOptions
-## container of frame related import options
-@onready var at_frame_option := %ImportOptions/AtFrame as HBoxContainer
-## container of layer related import options
-@onready var at_layer_option := %ImportOptions/AtLayer as GridContainer
-## container of brush related import options
-@onready var new_brush_options := %ImportOptions/NewBrushOptions as HBoxContainer
+## Container of frame related import options.
+@onready var at_frame_option: HBoxContainer = %ImportOptions/AtFrame
+## Container of layer related import options.
+@onready var at_layer_option: GridContainer = %ImportOptions/AtLayer
+## Container of brush related import options.
+@onready var new_brush_options: HBoxContainer = %ImportOptions/NewBrushOptions
 
 
 func _on_ImportPreviewDialog_about_to_show() -> void:

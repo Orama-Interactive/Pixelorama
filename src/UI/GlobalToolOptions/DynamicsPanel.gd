@@ -62,7 +62,7 @@ func _input(event: InputEvent) -> void:
 
 
 func _on_dynamics_toggled(
-	button_pressed: bool, button: BaseButton, property: int, dynamic: Tools.Dynamics
+	_button_pressed: bool, button: BaseButton, property: int, dynamic: Tools.Dynamics
 ) -> void:
 	var final_dynamic := dynamic
 	if not button.button_pressed:

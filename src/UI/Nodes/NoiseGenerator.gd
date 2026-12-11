@@ -13,8 +13,8 @@ var noise_texture: NoiseTexture2D:
 		preview.texture = noise_texture
 		_set_node_values()
 
-@onready var preview := %Preview as TextureRect
-@onready var size_slider := %SizeSlider as ValueSliderV2
+@onready var preview: TextureRect = %Preview
+@onready var size_slider: ValueSliderV2 = %SizeSlider
 @onready var properties := {
 	"invert": %InvertCheckBox,
 	"in_3d_space": %In3DSpaceCheckBox,

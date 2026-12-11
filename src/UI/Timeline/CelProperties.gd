@@ -2,12 +2,12 @@ extends AcceptDialog
 
 var cel_indices: Array
 
-@onready var frame_num := $GridContainer/FrameNum as Label
-@onready var layer_num := $GridContainer/LayerNum as Label
-@onready var opacity_slider := $GridContainer/OpacitySlider as ValueSlider
-@onready var z_index_slider := $GridContainer/ZIndexSlider as ValueSlider
-@onready var user_data_text_edit := $GridContainer/UserDataTextEdit as TextEdit
-@onready var ui_color_picker_button := $GridContainer/UIColorPickerButton as ColorPickerButton
+@onready var frame_num: Label = $GridContainer/FrameNum
+@onready var layer_num: Label = $GridContainer/LayerNum
+@onready var opacity_slider: ValueSlider = $GridContainer/OpacitySlider
+@onready var z_index_slider: ValueSlider = $GridContainer/ZIndexSlider
+@onready var user_data_text_edit: TextEdit = $GridContainer/UserDataTextEdit
+@onready var ui_color_picker_button: ColorPickerButton = $GridContainer/UIColorPickerButton
 
 
 func _on_visibility_changed() -> void:

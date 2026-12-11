@@ -23,11 +23,11 @@ var _skip_slider_logic := false
 
 @onready var selection_node := Global.canvas.selection
 @onready var transformation_handles := selection_node.transformation_handles
-@onready var algorithm_option_button := $Algorithm as OptionButton
-@onready var position_sliders := $Position as ValueSliderV2
-@onready var size_sliders := $Size as ValueSliderV2
-@onready var rotation_slider := $Rotation as ValueSlider
-@onready var shear_slider := $Shear as ValueSlider
+@onready var algorithm_option_button: OptionButton = $Algorithm
+@onready var position_sliders: ValueSliderV2 = $Position
+@onready var size_sliders: ValueSliderV2 = $Size
+@onready var rotation_slider: ValueSlider = $Rotation
+@onready var shear_slider: ValueSlider = $Shear
 
 
 func _ready() -> void:

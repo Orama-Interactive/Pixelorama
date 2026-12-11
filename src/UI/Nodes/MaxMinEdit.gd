@@ -14,9 +14,9 @@ signal updated(zone)
 var active_cursor: GradientCursor  # Showing a color picker popup to change a cursor's color
 
 @onready var x_offset: float = size.x - GradientCursor.WIDTH
-@onready var texture_rect := $TextureRect as TextureRect
+@onready var texture_rect: TextureRect = $TextureRect
 @onready var texture := texture_rect.texture as GradientTexture2D
-@onready var gradient := texture.gradient as Gradient
+@onready var gradient := texture.gradient
 
 
 class GradientCursor:

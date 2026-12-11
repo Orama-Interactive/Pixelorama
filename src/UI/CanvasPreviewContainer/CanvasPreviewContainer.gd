@@ -1,11 +1,11 @@
 extends PanelContainer
 
-@onready var preview_zoom_slider := $VBox/HBox/VBoxContainer/PreviewZoomSlider as VSlider
-@onready var canvas_preview := $"%CanvasPreview" as Node2D
-@onready var camera := $"%CameraPreview" as CanvasCamera
-@onready var play_button := $"%PlayButton" as Button
-@onready var start_frame := $"%StartFrame" as ValueSlider
-@onready var end_frame := $"%EndFrame" as ValueSlider
+@onready var preview_zoom_slider: VSlider = $VBox/HBox/VBoxContainer/PreviewZoomSlider
+@onready var canvas_preview: Node2D = $"%CanvasPreview"
+@onready var camera: CanvasCamera = $"%CameraPreview"
+@onready var play_button: Button = $"%PlayButton"
+@onready var start_frame: ValueSlider = $"%StartFrame"
+@onready var end_frame: ValueSlider = $"%EndFrame"
 
 
 func _ready() -> void:

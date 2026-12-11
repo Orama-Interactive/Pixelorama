@@ -8,10 +8,10 @@ var color := Color(randf(), randf(), randf(), 1)
 
 var tracker_line: PerspectiveLine
 @onready var perspective_editor := get_parent().get_parent().get_parent().get_parent()
-@onready var color_picker_button := %ColorPickerButton as ColorPickerButton
+@onready var color_picker_button: ColorPickerButton = %ColorPickerButton
 @onready var title := %PointCollapseContainer
-@onready var pos_y := %Y as ValueSlider
-@onready var pos_x := %X as ValueSlider
+@onready var pos_y: ValueSlider = %Y
+@onready var pos_x: ValueSlider = %X
 @onready var line_buttons_container := %LinesContainer
 @onready var boundary_l := $Content/BoundaryL
 @onready var boundary_r := $Content/BoundaryR

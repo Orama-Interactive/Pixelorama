@@ -12,7 +12,7 @@ var first: Vector2
 var last: Vector2
 var text_server := TextServerManager.get_primary_interface()
 
-@onready var vertical_ruler := $"../ViewportandVerticalRuler/VerticalRuler" as Button
+@onready var vertical_ruler: Button = $"../ViewportandVerticalRuler/VerticalRuler"
 
 
 func _ready() -> void:

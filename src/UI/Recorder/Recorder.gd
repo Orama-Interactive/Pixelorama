@@ -66,7 +66,7 @@ var _old_last_position := Vector2.INF
 @onready var scale_output_checkbox: CheckBox = %ScaleOutputCheckbox
 @onready var output_scale_container: HBoxContainer = %OutputScale
 @onready var scale_value_slider: ValueSlider = %ScaleValueSlider
-@onready var size_label := %SizePreviewLabel as Label
+@onready var size_label: Label = %SizePreviewLabel
 # FFmpeg
 @onready var ffmpeg_options: VBoxContainer = %FFmpegOptions
 @onready var export_gif_checkbox: CheckBox = %ExportGifCheckbox
@@ -75,15 +75,15 @@ var _old_last_position := Vector2.INF
 @onready var ffmpeg_sconds_slider: ValueSlider = %FFmpegScondsSlider
 
 # Output
-@onready var path_field := %Path as LineEdit
-@onready var options_container := %OptionsContainer as VBoxContainer
+@onready var path_field: LineEdit = %Path
+@onready var options_container: VBoxContainer = %OptionsContainer
 
 # Panel elements
-@onready var captured_label := %CapturedLabel as Label
-@onready var start_button := %Start as Button
+@onready var captured_label: Label = %CapturedLabel
+@onready var start_button: Button = %Start
 @onready var capture_timer: Timer = %CaptureTimer
 @onready var preview_timer: Timer = %PreviewTimer
-@onready var options_dialog := $OptionsDialog as AcceptDialog
+@onready var options_dialog: AcceptDialog = $OptionsDialog
 
 
 class Recorder:

@@ -15,22 +15,22 @@ var layer_texture_array := Texture2DArray.new()
 var layer_metadata_image := Image.new()
 var layer_metadata_texture := ImageTexture.new()
 
-@onready var currently_visible_frame := $CurrentlyVisibleFrame as SubViewport
-@onready var current_frame_drawer := $CurrentlyVisibleFrame/CurrentFrameDrawer as Node2D
-@onready var tile_mode := $TileMode as Node2D
-@onready var color_index := $ColorIndex as Node2D
-@onready var selection := $Selection as SelectionNode
-@onready var onion_past := $OnionPast as Node2D
-@onready var onion_future := $OnionFuture as Node2D
-@onready var crop_rect := $CropRect as CropRect
-@onready var indicators := $Indicators as Node2D
-@onready var previews := $Previews as Node2D
-@onready var previews_sprite := $PreviewsSprite as Sprite2D
-@onready var mouse_guide_container := $MouseGuideContainer as Node2D
-@onready var gizmos_3d := $Gizmos3D as Node2D
-@onready var measurements := $Measurements as Node2D
-@onready var reference_image_container := $ReferenceImages as Node2D
-@onready var tilemap_property_drawing := $TilemapPropertyDrawing as Node2D
+@onready var currently_visible_frame: SubViewport = $CurrentlyVisibleFrame
+@onready var current_frame_drawer: Node2D = $CurrentlyVisibleFrame/CurrentFrameDrawer
+@onready var tile_mode: Node2D = $TileMode
+@onready var color_index: Node2D = $ColorIndex
+@onready var selection: SelectionNode = $Selection
+@onready var onion_past: Node2D = $OnionPast
+@onready var onion_future: Node2D = $OnionFuture
+@onready var crop_rect: CropRect = $CropRect
+@onready var indicators: Node2D = $Indicators
+@onready var previews: Node2D = $Previews
+@onready var previews_sprite: Sprite2D = $PreviewsSprite
+@onready var mouse_guide_container: Node2D = $MouseGuideContainer
+@onready var gizmos_3d: Node2D = $Gizmos3D
+@onready var measurements: Node2D = $Measurements
+@onready var reference_image_container: Node2D = $ReferenceImages
+@onready var tilemap_property_drawing: Node2D = $TilemapPropertyDrawing
 
 
 func _ready() -> void:

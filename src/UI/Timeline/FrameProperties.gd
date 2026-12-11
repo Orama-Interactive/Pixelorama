@@ -3,7 +3,7 @@ extends ConfirmationDialog
 var frame_indices := []
 @onready var frame_num := $GridContainer/FrameNum
 @onready var frame_dur := $GridContainer/FrameTime
-@onready var user_data_text_edit := $GridContainer/UserDataTextEdit as TextEdit
+@onready var user_data_text_edit: TextEdit = $GridContainer/UserDataTextEdit
 
 
 func _on_FrameProperties_about_to_show() -> void:

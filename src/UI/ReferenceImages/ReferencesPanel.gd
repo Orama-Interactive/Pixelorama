@@ -7,9 +7,9 @@ const REFERENCE_IMAGE_BUTTON := preload("res://src/UI/ReferenceImages/ReferenceI
 var list_btn_group := ButtonGroup.new()
 var transform_button_group: ButtonGroup
 
-@onready var list := %List as HFlowContainer
-@onready var drag_highlight := $Overlay/DragHighlight as ColorRect
-@onready var remove_btn := $ScrollContainer/Container/ReferenceEdit/Remove as Button
+@onready var list: HFlowContainer = %List
+@onready var drag_highlight: ColorRect = $Overlay/DragHighlight
+@onready var remove_btn: Button = $ScrollContainer/Container/ReferenceEdit/Remove
 @onready var transform_tools_btns := $ScrollContainer/Container/Tools/TransformTools
 
 # these will change their visibility if there are no references

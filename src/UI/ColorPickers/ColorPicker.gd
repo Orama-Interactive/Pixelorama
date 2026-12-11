@@ -25,11 +25,11 @@ var color_slider_types_hbox: HBoxContainer
 var color_sliders_grid: GridContainer
 var _skip_color_picker_update := false
 
-@onready var color_picker := %ColorPicker as ColorPicker
-@onready var color_buttons := %ColorButtons as HBoxContainer
-@onready var left_color_rect := %LeftColorRect as ColorRect
-@onready var right_color_rect := %RightColorRect as ColorRect
-@onready var average_color := %AverageColor as ColorRect
+@onready var color_picker: ColorPicker = %ColorPicker
+@onready var color_buttons: HBoxContainer = %ColorButtons
+@onready var left_color_rect: ColorRect = %LeftColorRect
+@onready var right_color_rect: ColorRect = %RightColorRect
+@onready var average_color: ColorRect = %AverageColor
 @onready var hide_picker_button: Button = %HidePickerButton
 @onready var expand_button: Button = $ScrollContainer/VerticalContainer/ExpandButton
 @onready var color_picker_popup_panel: PopupPanel = $ColorPickerPopupPanel

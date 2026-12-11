@@ -5,21 +5,21 @@ signal layer_property_changed
 var layer_indices: PackedInt32Array
 
 @onready var grid_container: GridContainer = $GridContainer
-@onready var name_line_edit := $GridContainer/NameLineEdit as LineEdit
-@onready var opacity_slider := $GridContainer/OpacitySlider as ValueSlider
-@onready var blend_modes_button := $GridContainer/BlendModeOptionButton as OptionButton
-@onready var ignore_onion_check_button := $GridContainer/OnionIgnoreButton as CheckButton
-@onready var use_cel_image_button := $GridContainer/UseCelImageButton as CheckButton
-@onready var play_at_frame_slider := $GridContainer/PlayAtFrameSlider as ValueSlider
-@onready var user_data_text_edit := $GridContainer/UserDataTextEdit as TextEdit
-@onready var ui_color_picker_button := $GridContainer/UIColorPickerButton as ColorPickerButton
-@onready var tileset_option_button := $GridContainer/TilesetOptionButton as OptionButton
-@onready var place_only_mode_check_button := $GridContainer/PlaceOnlyModeCheckButton as CheckButton
+@onready var name_line_edit: LineEdit = $GridContainer/NameLineEdit
+@onready var opacity_slider: ValueSlider = $GridContainer/OpacitySlider
+@onready var blend_modes_button: OptionButton = $GridContainer/BlendModeOptionButton
+@onready var ignore_onion_check_button: CheckButton = $GridContainer/OnionIgnoreButton
+@onready var use_cel_image_button: CheckButton = $GridContainer/UseCelImageButton
+@onready var play_at_frame_slider: ValueSlider = $GridContainer/PlayAtFrameSlider
+@onready var user_data_text_edit: TextEdit = $GridContainer/UserDataTextEdit
+@onready var ui_color_picker_button: ColorPickerButton = $GridContainer/UIColorPickerButton
+@onready var tileset_option_button: OptionButton = $GridContainer/TilesetOptionButton
+@onready var place_only_mode_check_button: CheckButton = $GridContainer/PlaceOnlyModeCheckButton
 @onready var tile_size_slider: ValueSliderV2 = $GridContainer/TileSizeSlider
 @onready var tile_shape_option_button: OptionButton = $GridContainer/TileShapeOptionButton
 @onready var tile_layout_option_button: OptionButton = $GridContainer/TileLayoutOptionButton
 @onready var tile_offset_axis_button: OptionButton = $GridContainer/TileOffsetAxisButton
-@onready var audio_file_dialog := $AudioFileDialog as FileDialog
+@onready var audio_file_dialog: FileDialog = $AudioFileDialog
 @onready var place_only_confirmation_dialog: ConfirmationDialog = $PlaceOnlyConfirmationDialog
 @onready
 var export_tileset_confirmation_dialog: ConfirmationDialog = $ExportTilesetConfirmationDialog
