@@ -252,6 +252,7 @@ func _setup_file_menu() -> void:
 		"Save as...": "save_file_as",
 		"Export...": "export_file",
 		"Export as...": "export_file_as",
+		"SEPARATOR_2": "",
 		"Quit": "quit",
 	}
 	var i := 0
@@ -292,6 +293,7 @@ func _setup_edit_menu() -> void:
 		"Undo": "undo",
 		"Redo": "redo",
 		"Undo History": "undo_history",
+		"SEPARATOR_1": "",
 		"Copy": "copy",
 		"Cut": "cut",
 		"Paste": "paste",
@@ -299,6 +301,7 @@ func _setup_edit_menu() -> void:
 		"Paste from Clipboard": "paste_from_clipboard",
 		"Delete": "delete",
 		"New Brush": "new_brush",
+		"SEPARATOR_2": "",
 		"Preferences": "preferences"
 	}
 	var i := 0
@@ -316,9 +319,10 @@ func _setup_edit_menu() -> void:
 func _setup_view_menu() -> void:
 	# Order as in Global.ViewMenu enum
 	var view_menu_items := {
-		"Center Canvas": "center_canvas",
 		"Tile Mode": "",
 		"Tile Mode Offsets": "",
+		"SEPARATOR_1": "",
+		"Center Canvas": "center_canvas",
 		"Mirror View": "mirror_view",
 		"Show Grid": "show_grid",
 		"Show Pixel Grid": "show_pixel_grid",
@@ -329,6 +333,7 @@ func _setup_view_menu() -> void:
 		"Show Reference Images": "show_reference_images",
 		"Lock Guides": "lock_guides",
 		"Display Layer Effects": &"display_layer_effects",
+		"SEPARATOR_2": "",
 		"Snap To": "",
 	}
 	for i in view_menu_items.size():
@@ -520,6 +525,7 @@ func _setup_project_menu() -> void:
 	var project_menu_items := {
 		"Project Properties": "project_properties",
 		"Color Mode": "",
+		"SEPARATOR_1": "",
 		"Resize Canvas": "resize_canvas",
 		"Scale Image": "scale_image",
 		"Crop to Selection": "crop_to_selection",
@@ -651,12 +657,14 @@ func _setup_selection_modify_submenu(item: String) -> void:
 func _setup_help_menu() -> void:
 	# Order as in Global.HelpMenu enum
 	var help_menu_items := {
-		"View Splash Screen": "view_splash_screen",
-		"Online Docs": "open_docs",
-		"Issue Tracker": "issue_tracker",
 		"Restore Backup": &"",
 		"Open Editor Data Folder": "open_editor_data_folder",
+		"SEPARATOR_1": "",
+		"Online Docs": "open_docs",
+		"Issue Tracker": "issue_tracker",
 		"Changelog": "changelog",
+		"SEPARATOR_2": "",
+		"View Splash Screen": "view_splash_screen",
 		"About Pixelorama": "about_pixelorama",
 		"Support Pixelorama's Development": &"",
 	}

@@ -47,12 +47,15 @@ enum ButtonSize { SMALL, BIG }
 enum MeasurementMode { NONE, DISPLAY_RECT, MOVE }
 
 ## Enumeration of items present in the File Menu.
-enum FileMenu { NEW, OPEN, OPEN_LAST_PROJECT, RECENT, SEP1, SAVE, SAVE_AS, EXPORT, EXPORT_AS, QUIT }
+enum FileMenu {
+	NEW, OPEN, OPEN_LAST_PROJECT, RECENT, SEP1, SAVE, SAVE_AS, EXPORT, EXPORT_AS, SEP2, QUIT
+}
 ## Enumeration of items present in the Edit Menu.
 enum EditMenu {
 	UNDO,
 	REDO,
 	UNDO_HISTORY,
+	SEP1,
 	COPY,
 	CUT,
 	PASTE,
@@ -60,13 +63,15 @@ enum EditMenu {
 	PASTE_FROM_CLIPBOARD,
 	DELETE,
 	NEW_BRUSH,
+	SEP2,
 	PREFERENCES
 }
 ## Enumeration of items present in the View Menu.
 enum ViewMenu {
-	CENTER_CANVAS,
 	TILE_MODE,
 	TILE_MODE_OFFSETS,
+	SEP1,
+	CENTER_CANVAS,
 	MIRROR_VIEW,
 	SHOW_GRID,
 	SHOW_PIXEL_GRID,
@@ -77,6 +82,7 @@ enum ViewMenu {
 	SHOW_REFERENCE_IMAGES,
 	LOCK_GUIDES,
 	DISPLAY_LAYER_EFFECTS,
+	SEP2,
 	SNAP_TO,
 }
 ## Enumeration of items present in the Window Menu.
@@ -85,6 +91,7 @@ enum WindowMenu { WINDOW_OPACITY, PANELS, LAYOUTS, MOVABLE_PANELS, ZEN_MODE, FUL
 enum ProjectMenu {
 	PROJECT_PROPERTIES,
 	COLOR_MODE,
+	SEP1,
 	RESIZE_CANVAS,
 	SCALE_IMAGE,
 	CROP_TO_SELECTION,
@@ -94,12 +101,14 @@ enum ProjectMenu {
 enum SelectMenu { SELECT_ALL, CLEAR, RESELECT, INVERT, SELECT_CEL_AREA, WRAP_STROKES, MODIFY }
 ## Enumeration of items present in the Help Menu.
 enum HelpMenu {
-	VIEW_SPLASH_SCREEN,
-	ONLINE_DOCS,
-	ISSUE_TRACKER,
 	RESTORE_BACKUP,
 	OPEN_EDITOR_DATA_FOLDER,
+	SEP1,
+	ONLINE_DOCS,
+	ISSUE_TRACKER,
 	CHANGELOG,
+	SEP2,
+	VIEW_SPLASH_SCREEN,
 	ABOUT_PIXELORAMA,
 	SUPPORT_PIXELORAMA
 }
