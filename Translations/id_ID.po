@@ -10,7 +10,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Language-Team: Indonesian\n"
 "Language: id_ID\n"
-"PO-Revision-Date: 2026-11-29 17:52\n"
+"PO-Revision-Date: 2026-12-11 14:55\n"
 
 msgid "OK"
 msgstr "Iya"
@@ -2622,9 +2622,6 @@ msgstr "Ke tengah kanvas"
 #. Found in the global tool options, in the menu that appears next to each mirror button. It affects the position of a symmetry guide.
 msgid "Move to view center"
 msgstr "Ke tengah tampilan"
-
-msgid "Current frame:"
-msgstr "Bingkai saat ini:"
 
 msgid "Animation mode:"
 msgstr "Mode animasi:"
