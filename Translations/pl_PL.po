@@ -10,7 +10,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Language-Team: Polish\n"
 "Language: pl_PL\n"
-"PO-Revision-Date: 2026-11-29 17:51\n"
+"PO-Revision-Date: 2026-12-11 14:55\n"
 
 msgid "OK"
 msgstr "OK"
@@ -2617,9 +2617,6 @@ msgstr "Przenieś do środka płótna"
 #. Found in the global tool options, in the menu that appears next to each mirror button. It affects the position of a symmetry guide.
 msgid "Move to view center"
 msgstr "Przenieś do środka widoku"
-
-msgid "Current frame:"
-msgstr "Obecna klatka:"
 
 msgid "Animation mode:"
 msgstr "Tryb Animacji:"
