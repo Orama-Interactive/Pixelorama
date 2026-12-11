@@ -10,7 +10,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Language-Team: Japanese\n"
 "Language: ja_JP\n"
-"PO-Revision-Date: 2026-11-29 18:49\n"
+"PO-Revision-Date: 2026-12-11 14:55\n"
 
 msgid "OK"
 msgstr "OK"
@@ -2622,9 +2622,6 @@ msgstr "キャンバスの中央に移動"
 #. Found in the global tool options, in the menu that appears next to each mirror button. It affects the position of a symmetry guide.
 msgid "Move to view center"
 msgstr "ビューの中心に移動"
-
-msgid "Current frame:"
-msgstr "現在のフレーム:"
 
 msgid "Animation mode:"
 msgstr "アニメーションモード:"
