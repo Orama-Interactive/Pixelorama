@@ -10,7 +10,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Language-Team: Greek\n"
 "Language: el_GR\n"
-"PO-Revision-Date: 2026-12-06 12:12\n"
+"PO-Revision-Date: 2026-12-11 14:54\n"
 
 msgid "OK"
 msgstr "Εντάξει"
@@ -2621,9 +2621,6 @@ msgstr "Μετακίνηση στο κέντρο του καμβά"
 #. Found in the global tool options, in the menu that appears next to each mirror button. It affects the position of a symmetry guide.
 msgid "Move to view center"
 msgstr "Μετακίνηση στο κέντρο της προβολής"
-
-msgid "Current frame:"
-msgstr "Τρέχον καρέ:"
 
 msgid "Animation mode:"
 msgstr "Λειτουργία κίνησης:"
