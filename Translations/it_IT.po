@@ -10,7 +10,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Language-Team: Italian\n"
 "Language: it_IT\n"
-"PO-Revision-Date: 2026-11-29 17:51\n"
+"PO-Revision-Date: 2026-12-11 14:55\n"
 
 msgid "OK"
 msgstr "OK"
@@ -2621,9 +2621,6 @@ msgstr "Sposta nel centro della superficie"
 #. Found in the global tool options, in the menu that appears next to each mirror button. It affects the position of a symmetry guide.
 msgid "Move to view center"
 msgstr "Sposta nel centro della vista"
-
-msgid "Current frame:"
-msgstr "Frame corrente:"
 
 msgid "Animation mode:"
 msgstr "Modalità Animazione:"
