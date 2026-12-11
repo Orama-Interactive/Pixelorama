@@ -9,25 +9,25 @@ const REMOVE_TEXTURE := preload("res://assets/graphics/misc/close.png")
 var _selected_tileset: TileSetCustom
 var _current_tileset_name_filter: String
 
-@onready var list := $HSplitContainer/List as ItemList
-@onready var general_container := %GeneralContainer as VBoxContainer
-@onready var size_value_label := %SizeValueLabel as Label
-@onready var color_mode_value_label := %ColorModeValueLabel as Label
-@onready var frames_value_label := %FramesValueLabel as Label
-@onready var layers_value_label := %LayersValueLabel as Label
-@onready var name_line_edit := %NameLineEdit as LineEdit
-@onready var license_text_edit := %LicenseTextEdit as TextEdit
-@onready var user_data_text_edit := %UserDataTextEdit as TextEdit
+@onready var list: ItemList = $HSplitContainer/List
+@onready var general_container: VBoxContainer = %GeneralContainer
+@onready var size_value_label: Label = %SizeValueLabel
+@onready var color_mode_value_label: Label = %ColorModeValueLabel
+@onready var frames_value_label: Label = %FramesValueLabel
+@onready var layers_value_label: Label = %LayersValueLabel
+@onready var name_line_edit: LineEdit = %NameLineEdit
+@onready var license_text_edit: TextEdit = %LicenseTextEdit
+@onready var user_data_text_edit: TextEdit = %UserDataTextEdit
 
-@onready var tilesets_container := %TilesetsContainer as VBoxContainer
-@onready var tilesets_list := %TilesetsList as Tree
-@onready var filter_by_name_edit := %FilterByNameEdit as LineEdit
+@onready var tilesets_container: VBoxContainer = %TilesetsContainer
+@onready var tilesets_list: Tree = %TilesetsList
+@onready var filter_by_name_edit: LineEdit = %FilterByNameEdit
 
-@onready var author_container := %AuthorContainer as VBoxContainer
-@onready var display_name_value_label := %DisplayNameValueLabel as Label
-@onready var real_name_value_label := %RealNameValueLabel as Label
-@onready var contact_value_label := %ContactValueLabel as Label
-@onready var company_studio_value_label := %CompanyStudioValueLabel as Label
+@onready var author_container: VBoxContainer = %AuthorContainer
+@onready var display_name_value_label: Label = %DisplayNameValueLabel
+@onready var real_name_value_label: Label = %RealNameValueLabel
+@onready var contact_value_label: Label = %ContactValueLabel
+@onready var company_studio_value_label: Label = %CompanyStudioValueLabel
 @onready
 var export_tileset_confirmation_dialog: ConfirmationDialog = $ExportTilesetConfirmationDialog
 

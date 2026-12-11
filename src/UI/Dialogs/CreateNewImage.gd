@@ -72,17 +72,17 @@ var templates: Array[Template] = [
 	Template.new(Vector2i(298, 421), "A4 Portrait"),
 	Template.new(Vector2i(210, 297), "A5 Portrait"),
 ]
-@onready var content_options := %ContentOptions as OptionButton
-@onready var templates_options := %TemplatesOptions as OptionButton
-@onready var ratio_box := %AspectRatioButton as TextureButton
-@onready var width_value := %WidthValue as SpinBox
-@onready var height_value := %HeightValue as SpinBox
-@onready var portrait_button := %PortraitButton as Button
-@onready var landscape_button := %LandscapeButton as Button
-@onready var name_input := $VBoxContainer/FillColorContainer/NameInput as LineEdit
-@onready var fill_color_node := %FillColor as ColorPickerButton
-@onready var color_mode := $VBoxContainer/FillColorContainer/ColorMode as OptionButton
-@onready var recent_templates_list := %RecentTemplates as ItemList
+@onready var content_options: OptionButton = %ContentOptions
+@onready var templates_options: OptionButton = %TemplatesOptions
+@onready var ratio_box: TextureButton = %AspectRatioButton
+@onready var width_value: SpinBox = %WidthValue
+@onready var height_value: SpinBox = %HeightValue
+@onready var portrait_button: Button = %PortraitButton
+@onready var landscape_button: Button = %LandscapeButton
+@onready var name_input: LineEdit = $VBoxContainer/FillColorContainer/NameInput
+@onready var fill_color_node: ColorPickerButton = %FillColor
+@onready var color_mode: OptionButton = $VBoxContainer/FillColorContainer/ColorMode
+@onready var recent_templates_list: ItemList = %RecentTemplates
 
 
 class Template:

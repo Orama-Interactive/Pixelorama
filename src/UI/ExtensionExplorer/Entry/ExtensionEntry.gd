@@ -10,19 +10,19 @@ var tags := PackedStringArray()
 var is_update := false  ## An update instead of download
 
 # node references used in this script
-@onready var extensions := Global.control.get_node("Extensions") as Extensions
-@onready var ext_name := %ExtensionName as Label
-@onready var ext_discription := %ExtensionDescription as TextEdit
-@onready var small_picture := %Picture as TextureButton
-@onready var enlarged_picture := %Enlarged as TextureRect
-@onready var request_delay := %RequestDelay as Timer
-@onready var thumbnail_request := %ImageRequest as HTTPRequest
-@onready var extension_downloader := %DownloadRequest as HTTPRequest
-@onready var down_button := %DownloadButton as Button
-@onready var readme_button := %ReadmeButton as Button
-@onready var progress_bar := %ProgressBar as ProgressBar
-@onready var done_label := %Done as Label
-@onready var alert_dialog := %Alert as AcceptDialog
+@onready var extensions: Extensions = Global.control.get_node("Extensions")
+@onready var ext_name: Label = %ExtensionName
+@onready var ext_discription: TextEdit = %ExtensionDescription
+@onready var small_picture: TextureButton = %Picture
+@onready var enlarged_picture: TextureRect = %Enlarged
+@onready var request_delay: Timer = %RequestDelay
+@onready var thumbnail_request: HTTPRequest = %ImageRequest
+@onready var extension_downloader: HTTPRequest = %DownloadRequest
+@onready var down_button: Button = %DownloadButton
+@onready var readme_button: Button = %ReadmeButton
+@onready var progress_bar: ProgressBar = %ProgressBar
+@onready var done_label: Label = %Done
+@onready var alert_dialog: AcceptDialog = %Alert
 
 
 func set_info(info: Dictionary, extension_path: String) -> void:

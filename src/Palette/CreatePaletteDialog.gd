@@ -8,20 +8,19 @@ enum { GLOBAL_PALETTE, PROJECT_PALETTE }
 ## Reference to current palette stored when dialog opens
 var current_palette: Palette
 
-@onready var preset_input := $VBoxContainer/PaletteMetadata/Preset as OptionButton
-@onready var name_input := $VBoxContainer/PaletteMetadata/Name as LineEdit
-@onready var comment_input := $VBoxContainer/PaletteMetadata/Comment as TextEdit
-@onready var width_input := $VBoxContainer/PaletteMetadata/Width as SpinBox
-@onready var height_input := $VBoxContainer/PaletteMetadata/Height as SpinBox
-@onready var alpha_colors_input := $VBoxContainer/ColorsSettings/AddAlphaColors as CheckBox
-@onready var get_colors_from_input := (
-	$VBoxContainer/ColorsSettings/GetColorsFrom/GetColorsFrom as OptionButton
-)
+@onready var preset_input: OptionButton = $VBoxContainer/PaletteMetadata/Preset
+@onready var name_input: LineEdit = $VBoxContainer/PaletteMetadata/Name
+@onready var comment_input: TextEdit = $VBoxContainer/PaletteMetadata/Comment
+@onready var width_input: SpinBox = $VBoxContainer/PaletteMetadata/Width
+@onready var height_input: SpinBox = $VBoxContainer/PaletteMetadata/Height
+@onready var alpha_colors_input: CheckBox = $VBoxContainer/ColorsSettings/AddAlphaColors
+@onready
+var get_colors_from_input: OptionButton = $VBoxContainer/ColorsSettings/GetColorsFrom/GetColorsFrom
 
-@onready var colors_settings := $VBoxContainer/ColorsSettings as VBoxContainer
-@onready var already_exists_warning := $VBoxContainer/AlreadyExistsWarning as Label
-@onready var enter_name_warning := $VBoxContainer/EnterNameWarning as Label
-@onready var palette_type_option := $VBoxContainer/PaletteMetadata/PaletteTypeOption as OptionButton
+@onready var colors_settings: VBoxContainer = $VBoxContainer/ColorsSettings
+@onready var already_exists_warning: Label = $VBoxContainer/AlreadyExistsWarning
+@onready var enter_name_warning: Label = $VBoxContainer/EnterNameWarning
+@onready var palette_type_option: OptionButton = $VBoxContainer/PaletteMetadata/PaletteTypeOption
 
 
 func _ready() -> void:

@@ -6,8 +6,8 @@ var shader_inc := load("res://src/Shaders/Effects/ColorCurves.gdshaderinc")
 var shader: Shader
 
 var curves: Array[Curve]
-@onready var channel_option_button := %ChannelOptionButton as OptionButton
-@onready var curve_edit := $HSplitContainer/VBoxContainer/CurveEdit as CurveEdit
+@onready var channel_option_button: OptionButton = %ChannelOptionButton
+@onready var curve_edit: CurveEdit = $HSplitContainer/VBoxContainer/CurveEdit
 
 
 func _ready() -> void:

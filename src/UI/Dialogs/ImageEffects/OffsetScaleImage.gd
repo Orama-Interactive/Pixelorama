@@ -6,20 +6,20 @@ var shader: Shader
 var wrap_around := false
 
 @onready
-var offset_sliders := $HSplitContainer/VBoxContainer/OffsetOptions/OffsetSliders as ValueSliderV2
+var offset_sliders: ValueSliderV2 = $HSplitContainer/VBoxContainer/OffsetOptions/OffsetSliders
 @onready
-var scale_value := $HSplitContainer/VBoxContainer/OffsetOptions/ScaleValueSlider as ValueSlider
+var scale_slider: ValueSlider = $HSplitContainer/VBoxContainer/OffsetOptions/ScaleValueSlider
 
 
 func _ready() -> void:
 	shader = ShaderLoader.generate_texture_blit_shader(
 		load("res://src/Shaders/Effects/OffsetPixels.gdshaderinc")
 	)
-	super._ready()
+	super()
 	# Set in the order of the Animate enum
 	animate_panel.add_float_property("Offset X", offset_sliders.get_sliders()[0])
 	animate_panel.add_float_property("Offset Y", offset_sliders.get_sliders()[1])
-	animate_panel.add_float_property("Scale", scale_value)
+	animate_panel.add_float_property("Scale", scale_slider)
 
 
 func _about_to_popup() -> void:

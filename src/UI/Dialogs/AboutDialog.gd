@@ -272,25 +272,24 @@ const DONORS: PackedStringArray = [
 @export_multiline var licenses: PackedStringArray
 var godot_licenses: PackedStringArray
 
-@onready var credits := $AboutUI/Credits as HSplitContainer
-@onready var groups := $AboutUI/Credits/Groups as Tree
-@onready var authors_container := $AboutUI/Credits/Authors as VBoxContainer
-@onready var donors_container := $AboutUI/Credits/Donors as VBoxContainer
-@onready var translators_container := $AboutUI/Credits/Translators as VBoxContainer
-@onready var license_container := %PixeloramaLicense as VBoxContainer
-@onready var godot_licenses_container := %GodotLicenses as VBoxContainer
-@onready var third_party_licenses_container := %ThirdPartyLicenses as VBoxContainer
-@onready var authors := $AboutUI/Credits/Authors/AuthorTree as Tree
-@onready var donors := $AboutUI/Credits/Donors/DonorTree as Tree
-@onready var translators := $AboutUI/Credits/Translators/TranslatorTree as Tree
-@onready var godot_license_tabs := %GodotLicenses/GodotLicenseTabs as TabBar
-@onready var godot_license_text := %GodotLicenses/GodotLicenseText as TextEdit
-@onready var third_party_license_tabs := %ThirdPartyLicenses/ThirdPartyLicenseTabs as TabBar
-@onready var third_party_license_text := %ThirdPartyLicenses/ThirdPartyLicenseText as TextEdit
-@onready var pixelorama_slogan := (
-	$AboutUI/IconsButtons/SloganAndLinks/VBoxContainer/PixeloramaSlogan as Label
-)
-@onready var copyright_label := $AboutUI/Copyright as Label
+@onready var credits: HSplitContainer = $AboutUI/Credits
+@onready var groups: Tree = $AboutUI/Credits/Groups
+@onready var authors_container: VBoxContainer = $AboutUI/Credits/Authors
+@onready var donors_container: VBoxContainer = $AboutUI/Credits/Donors
+@onready var translators_container: VBoxContainer = $AboutUI/Credits/Translators
+@onready var license_container: VBoxContainer = %PixeloramaLicense
+@onready var godot_licenses_container: VBoxContainer = %GodotLicenses
+@onready var third_party_licenses_container: VBoxContainer = %ThirdPartyLicenses
+@onready var authors: Tree = $AboutUI/Credits/Authors/AuthorTree
+@onready var donors: Tree = $AboutUI/Credits/Donors/DonorTree
+@onready var translators: Tree = $AboutUI/Credits/Translators/TranslatorTree
+@onready var godot_license_tabs: TabBar = %GodotLicenses/GodotLicenseTabs
+@onready var godot_license_text: TextEdit = %GodotLicenses/GodotLicenseText
+@onready var third_party_license_tabs: TabBar = %ThirdPartyLicenses/ThirdPartyLicenseTabs
+@onready var third_party_license_text: TextEdit = %ThirdPartyLicenses/ThirdPartyLicenseText
+@onready
+var pixelorama_slogan: Label = $AboutUI/IconsButtons/SloganAndLinks/VBoxContainer/PixeloramaSlogan
+@onready var copyright_label: Label = $AboutUI/Copyright
 
 
 func _ready() -> void:

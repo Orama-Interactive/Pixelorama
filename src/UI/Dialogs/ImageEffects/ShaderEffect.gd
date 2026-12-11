@@ -3,7 +3,7 @@ extends ImageEffect
 var shader: Shader
 var params := {}
 
-@onready var shader_params := $VBoxContainer/ShaderParams as VBoxContainer
+@onready var shader_params: VBoxContainer = $VBoxContainer/ShaderParams
 
 
 func _about_to_popup() -> void:

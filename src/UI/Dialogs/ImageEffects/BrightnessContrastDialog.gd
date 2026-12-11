@@ -16,7 +16,7 @@ enum Animate {
 var shader_inc := load("res://src/Shaders/Effects/BrightnessContrast.gdshaderinc")
 var shader: Shader
 
-@onready var overflow_check_box := $HSplitContainer/VBoxContainer/OverflowCheckBox as CheckBox
+@onready var overflow_check_box: CheckBox = $HSplitContainer/VBoxContainer/OverflowCheckBox
 
 
 func _ready() -> void:

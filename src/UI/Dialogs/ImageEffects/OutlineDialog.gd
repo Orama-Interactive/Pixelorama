@@ -10,7 +10,7 @@ var shader_inc := load("res://src/Shaders/Effects/OutlineInline.gdshaderinc")
 var shader: Shader
 
 @onready
-var outline_color := $HSplitContainer/VBoxContainer/OutlineOptions/OutlineColor as ColorPickerButton
+var outline_color: ColorPickerButton = $HSplitContainer/VBoxContainer/OutlineOptions/OutlineColor
 
 
 func _ready() -> void:

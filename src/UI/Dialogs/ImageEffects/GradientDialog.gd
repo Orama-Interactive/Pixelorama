@@ -15,8 +15,8 @@ var selected_dither_matrix := ShaderLoader.dither_matrices[0]
 @onready var position_slider: ValueSlider = %PositionSlider
 @onready var size_slider: ValueSlider = %SizeSlider
 @onready var angle_slider: ValueSlider = %AngleSlider
-@onready var center_slider := %CenterSlider as ValueSliderV2
-@onready var radius_slider := %RadiusSlider as ValueSliderV2
+@onready var center_slider: ValueSliderV2 = %CenterSlider
+@onready var radius_slider: ValueSliderV2 = %RadiusSlider
 
 
 func _ready() -> void:
@@ -29,7 +29,7 @@ func _ready() -> void:
 	for matrix in ShaderLoader.dither_matrices:
 		dithering_option_button.add_item(matrix.name)
 
-	# Set as in the Animate enum
+	# Set as in the Animate enum.
 	animate_panel.add_float_property("Position", position_slider)
 	animate_panel.add_float_property("Size", size_slider)
 	animate_panel.add_float_property("Angle", angle_slider)

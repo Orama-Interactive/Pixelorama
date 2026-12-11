@@ -36,11 +36,11 @@ var artworks: Array[Artwork] = [
 ]
 
 var chosen_artwork: int
-@onready var open_last_btn := %OpenLastBtn as Button
-@onready var art_by_label := %ArtistName as Button
-@onready var splash_art_texturerect := %SplashArt as TextureRect
-@onready var version_text := %VersionText as TextureRect
-@onready var show_on_startup := %ShowOnStartup as CheckBox
+@onready var open_last_btn: Button = %OpenLastBtn
+@onready var art_by_label: Button = %ArtistName
+@onready var splash_art_texturerect: TextureRect = %SplashArt
+@onready var version_text: TextureRect = %VersionText
+@onready var show_on_startup: CheckBox = %ShowOnStartup
 
 
 class Artwork:

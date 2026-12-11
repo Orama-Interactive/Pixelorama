@@ -2,7 +2,7 @@ extends SubViewportContainer
 
 @export var camera_path: NodePath
 
-@onready var camera := get_node(camera_path) as CanvasCamera
+@onready var camera: CanvasCamera = get_node(camera_path)
 
 
 func _ready() -> void:

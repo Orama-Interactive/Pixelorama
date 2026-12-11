@@ -3,12 +3,12 @@ extends VBoxContainer
 @export var preferences_dialog: AcceptDialog
 @export var add_extension_file_dialog: FileDialog
 
-@onready var extensions := Global.control.get_node("Extensions") as Extensions
-@onready var extension_list := $InstalledExtensions as ItemList
-@onready var enable_button := $HBoxContainer/EnableButton as Button
-@onready var uninstall_button := $HBoxContainer/UninstallButton as Button
-@onready var enable_confirmation := %EnableExtensionConfirmation as ConfirmationDialog
-@onready var delete_confirmation := %DeleteExtensionConfirmation as ConfirmationDialog
+@onready var extensions: Extensions = Global.control.get_node("Extensions")
+@onready var extension_list: ItemList = $InstalledExtensions
+@onready var enable_button: Button = $HBoxContainer/EnableButton
+@onready var uninstall_button: Button = $HBoxContainer/UninstallButton
+@onready var enable_confirmation: ConfirmationDialog = %EnableExtensionConfirmation
+@onready var delete_confirmation: ConfirmationDialog = %DeleteExtensionConfirmation
 
 
 func _ready() -> void:

@@ -2,8 +2,8 @@ extends AcceptDialog
 
 var main_canvas := Global.control.find_child("Main Canvas", true, false)
 
-@onready var slider := $VBoxContainer/ValueSlider as ValueSlider
-@onready var fullscreen_warning := $VBoxContainer/FullscreenWarning as Label
+@onready var slider: ValueSlider = $VBoxContainer/ValueSlider
+@onready var fullscreen_warning: Label = $VBoxContainer/FullscreenWarning
 
 
 func _ready() -> void:

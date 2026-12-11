@@ -121,7 +121,7 @@ func _on_close_requested() -> void:
 func projects_visible(value: bool):
 	$PanelContainer/VBoxContainer/GridContainer/ProjectsLabel.visible = value
 	projects_list.visible = true
-	var grid := $PanelContainer/VBoxContainer/GridContainer as GridContainer
+	var grid: GridContainer = $PanelContainer/VBoxContainer/GridContainer
 	if value:
 		grid.columns = 2
 		return

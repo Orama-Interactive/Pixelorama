@@ -5,10 +5,10 @@ enum Animate { HUE, SATURATION, VALUE }
 var shader_inc := load("res://src/Shaders/Effects/HSV.gdshaderinc")
 var shader: Shader
 
-@onready var hue_slider := $HSplitContainer/VBoxContainer/HueSlider as ValueSlider
-@onready var sat_slider := $HSplitContainer/VBoxContainer/SaturationSlider as ValueSlider
-@onready var val_slider := $HSplitContainer/VBoxContainer/ValueSlider as ValueSlider
-@onready var overflow_check_box := $HSplitContainer/VBoxContainer/OverflowCheckBox as CheckBox
+@onready var hue_slider: ValueSlider = $HSplitContainer/VBoxContainer/HueSlider
+@onready var sat_slider: ValueSlider = $HSplitContainer/VBoxContainer/SaturationSlider
+@onready var val_slider: ValueSlider = $HSplitContainer/VBoxContainer/ValueSlider
+@onready var overflow_check_box: CheckBox = $HSplitContainer/VBoxContainer/OverflowCheckBox
 
 
 func _ready() -> void:
@@ -17,7 +17,7 @@ func _ready() -> void:
 	var sm := ShaderMaterial.new()
 	sm.shader = ShaderLoader.generate_canvas_item_shader(shader_inc)
 	preview.set_material(sm)
-	# set as in enum
+	# Set as in enum.
 	animate_panel.add_float_property("Hue", hue_slider)
 	animate_panel.add_float_property("Saturation", sat_slider)
 	animate_panel.add_float_property("Value", val_slider)

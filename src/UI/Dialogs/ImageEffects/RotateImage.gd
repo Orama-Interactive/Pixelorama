@@ -8,7 +8,7 @@ var drag_pivot := false
 
 @onready var type_option_button: OptionButton = %TypeOptionButton
 @onready var pivot_indicator: Control = $HSplitContainer/AspectRatioContainer/Indicator
-@onready var pivot_sliders := $HSplitContainer/VBoxContainer/PivotOptions/Pivot as ValueSliderV2
+@onready var pivot_sliders: ValueSliderV2 = $HSplitContainer/VBoxContainer/PivotOptions/Pivot
 @onready var angle_slider: ValueSlider = $HSplitContainer/VBoxContainer/AngleSlider
 @onready var smear_options: Container = $HSplitContainer/VBoxContainer/SmearOptions
 @onready var init_angle_slider: ValueSlider = smear_options.get_node("InitialAngleSlider")
