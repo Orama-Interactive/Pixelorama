@@ -10,7 +10,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Language-Team: Hebrew\n"
 "Language: he_IL\n"
-"PO-Revision-Date: 2026-11-29 17:51\n"
+"PO-Revision-Date: 2026-12-11 14:55\n"
 
 msgid "OK"
 msgstr "אישור"
@@ -2549,9 +2549,6 @@ msgstr "הזזה למרכז הקנבס"
 #. Found in the global tool options, in the menu that appears next to each mirror button. It affects the position of a symmetry guide.
 msgid "Move to view center"
 msgstr "הזזה למרכז התצוגה"
-
-msgid "Current frame:"
-msgstr "פריים נוכחי:"
 
 msgid "Animation mode:"
 msgstr "מצב הנפשה:"
