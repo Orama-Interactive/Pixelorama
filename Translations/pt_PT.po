@@ -10,7 +10,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Language-Team: Portuguese\n"
 "Language: pt_PT\n"
-"PO-Revision-Date: 2026-11-29 17:51\n"
+"PO-Revision-Date: 2026-12-11 14:55\n"
 
 msgid "OK"
 msgstr "OK"
@@ -2615,9 +2615,6 @@ msgstr "Mover para o centro da tela"
 #. Found in the global tool options, in the menu that appears next to each mirror button. It affects the position of a symmetry guide.
 msgid "Move to view center"
 msgstr "Mover para o centro da visão"
-
-msgid "Current frame:"
-msgstr "Fotograma atual:"
 
 msgid "Animation mode:"
 msgstr "Modo de animação:"
