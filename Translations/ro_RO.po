@@ -10,7 +10,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Language-Team: Romanian\n"
 "Language: ro_RO\n"
-"PO-Revision-Date: 2026-11-29 20:19\n"
+"PO-Revision-Date: 2026-12-11 14:54\n"
 
 msgid "OK"
 msgstr "OK"
@@ -2619,9 +2619,6 @@ msgstr "Mutare în centrul pânzei"
 #. Found in the global tool options, in the menu that appears next to each mirror button. It affects the position of a symmetry guide.
 msgid "Move to view center"
 msgstr "Mutare în centrul de vizualizare"
-
-msgid "Current frame:"
-msgstr "Cadrul actual:"
 
 msgid "Animation mode:"
 msgstr "Mod de animație:"
