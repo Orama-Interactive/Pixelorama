@@ -262,8 +262,8 @@ alignment = 0
 [node name="ColorPickerPopup" type="ColorPicker" parent="ColorPickerPopupPanel" unique_id=2088734687]
 offset_left = 4.0
 offset_top = 4.0
-offset_right = 302.0
-offset_bottom = 506.0
+offset_right = 161.0
+offset_bottom = 331.0
 edit_intensity = false
 can_add_swatches = false
 presets_visible = false
