@@ -60,6 +60,7 @@ func _on_active_tab_rearranged(idx_to: int) -> void:
 	var temp := Global.projects[Global.current_project_index]
 	Global.projects.erase(temp)
 	Global.projects.insert(idx_to, temp)
+	Global.current_project_index = idx_to
 
 
 func _disable_tabs(should_disable: bool) -> void:
