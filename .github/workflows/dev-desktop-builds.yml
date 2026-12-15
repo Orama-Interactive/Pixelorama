@@ -119,8 +119,8 @@ jobs:
           mv ./templates/* "/Users/runner/Library/Application Support/Godot/export_templates/${GODOT_VERSION}.stable"
       - name: Download Godot headless binary 🤖
         run: |
-          wget https://github.com/godotengine/godot/releases/download/${GODOT_VERSION}-stable/Godot_v${GODOT_VERSION}-stable_macos.universal.zip
-          unzip -a Godot_v${GODOT_VERSION}-stable_macos.universal.zip
+          wget https://github.com/godotengine/godot/releases/download/${GODOT_VERSION}-stable/Godot_v${GODOT_VERSION}-stable_macos.arm64.zip
+          unzip -a Godot_v${GODOT_VERSION}-stable_macos.arm64.zip
       - name: Setup 💻
         run: mkdir -v -p ./build/mac
       - name: Import resources once 📦
