@@ -1,20 +1,20 @@
 class_name RegionUnpacker
 extends RefCounted
-# THIS CLASS TAKES INSPIRATION FROM PIXELORAMA'S FLOOD FILL
-# AND HAS BEEN MODIFIED FOR OPTIMIZATION
+## THIS CLASS TAKES INSPIRATION FROM PIXELORAMA'S FLOOD FILL
+## AND HAS BEEN MODIFIED FOR OPTIMIZATION
 
 enum { DETECT_VERTICAL_EMPTY_LINES, DETECT_HORIZONTAL_EMPTY_LINES }
 
 var slice_thread := Thread.new()
 
-var _include_boundary_threshold: int  ## Τhe size of rect below which merging accounts for boundary
-## After crossing threshold the smaller image will merge with larger image
-## if it is within the _merge_dist
+var _include_boundary_threshold: int  ## Τhe size of rect below which merging accounts for boundary.
+## After crossing threshold the smaller image will merge with larger image.
+## if it is within the _merge_dist.
 var _merge_dist: int
 
-## Working array used as buffer for segments while flooding
+## Working array used as buffer for segments while flooding.
 var _allegro_flood_segments: Array[Segment]
-## Results array per image while flooding
+## Results array per image while flooding.
 var _allegro_image_segments: Array[Segment]
 
 
@@ -64,19 +64,18 @@ func get_used_rects(
 func get_rects(
 	image: Image, lazy_check := false, scan_dir := DETECT_VERTICAL_EMPTY_LINES
 ) -> RectData:
-	var skip_amount = 0
-	# Make a smaller image to make the loop shorter
+	var skip_amount := 0
+	# Make a smaller image to make the loop shorter.
 	var used_rect := image.get_used_rect()
 	if used_rect.size == Vector2i.ZERO:
 		return clean_rects([])
 	var test_image := image.get_region(used_rect)
-	# Prepare a bitmap to keep track of previous places
+	# Prepare a bitmap to keep track of previous places.
 	var scanned_area := Image.create(
 		test_image.get_size().x, test_image.get_size().y, false, Image.FORMAT_LA8
 	)
-	# Scan the image
+	# Scan the image.
 	var rects: Array[Rect2i] = []
-	var frame_size := Vector2i.ZERO
 
 	var found_pixels_this_line := false
 	var has_jumped_last_line := false
@@ -96,7 +95,7 @@ func get_rects(
 			var position := Vector2i(line, element)
 			if scan_dir == DETECT_HORIZONTAL_EMPTY_LINES:
 				position = Vector2i(element, line)
-			if test_image.get_pixelv(position).a > 0:  # used portion of image detected
+			if test_image.get_pixelv(position).a > 0:  # Used portion of image detected.
 				found_pixels_this_line = true
 				if scanned_area.get_pixelv(position).a == 0:
 					var rect := _estimate_rect(test_image, position)
@@ -110,18 +109,19 @@ func get_rects(
 			if found_pixels_this_line and not has_jumped_last_line:
 				found_pixels_this_line = false
 				line += 1
-				if line in scanned_lines:  ## We have scanned all skipped lines, re calculate current index
+				if line in scanned_lines:
+					# We have scanned all skipped lines, re-calculate current index.
 					scanned_lines.sort()
 					line = scanned_lines[-1] + 1
 			elif not found_pixels_this_line:
-				## we haven't found any pixels in this line and are assuming next line is empty as well
+				# We haven't found any pixels in this line and are assuming next line is empty as well.
 				skip_amount += 1
 				has_jumped_last_line = true
 				line += 1 + skip_amount
 			elif found_pixels_this_line and has_jumped_last_line:
 				found_pixels_this_line = false
 				has_jumped_last_line = false
-				## if we skipped a line then go back and make sure it was really empty or not
+				# If we skipped a line then go back and make sure it was really empty or not.
 				line -= skip_amount
 				skip_amount = 0
 		else:
