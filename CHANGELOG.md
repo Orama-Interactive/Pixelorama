@@ -14,21 +14,34 @@ Built using Godot 4.8.
 - A "Touch" category has been added in the Preferences, allowing users to disable drawing with fingers and toggling certain touch gestures.
 - Added touch gestures for undo, redo, zen mode toggling and canvas rotation.
 - You can now hide tools from the Preferences.
+- Added a hide color picker shape button. If the color picker shape is hidden, double clicking on the left/right color buttons, brings back the color picker as a popup. This kind of brings back the old color picker workflow of the v0.x era. [#1686](https://github.com/Orama-Interactive/Pixelorama/pull/1686)
 - Added CLI arguments to specify which tag and layer to export. [#1667](https://github.com/Orama-Interactive/Pixelorama/pull/1667)
 - Diagonal guides are now being saved in the pxo files. [#1676](https://github.com/Orama-Interactive/Pixelorama/pull/1676)
 - Added Unicode symbols next to the cursor position text. [#1657](https://github.com/Orama-Interactive/Pixelorama/pull/1657)
 
 ### Changed
 - The offset of linked cels is now synced between them.
-- On Android drawing tablets, switching for a finger to a pen cancels the stroke.
+- On Android drawing tablets, switching from a finger to a pen while drawing cancels the stroke.
+- The Intensity slider has been removed from the color picker, and the hex text field has been moved inside the Color options. [#1686](https://github.com/Orama-Interactive/Pixelorama/pull/1686)
+- Removed "current frame" label. It took too much space, but if there's demand for it we could re-introduce it with an icon instead of text. [#1686](https://github.com/Orama-Interactive/Pixelorama/pull/1686)
+- Added padding and removed the border from PopupMenus. [#1686](https://github.com/Orama-Interactive/Pixelorama/pull/1686)
+- Increased the color picker's minimum size. [#1686](https://github.com/Orama-Interactive/Pixelorama/pull/1686)
+- The text of ValueSliders should be properly centered now. [#1686](https://github.com/Orama-Interactive/Pixelorama/pull/1686)
+- The "add palette" button is now before the "edit palette" button. [#1686](https://github.com/Orama-Interactive/Pixelorama/pull/1686)
+- The palette selector button no longer expands indefinitely. [#1686](https://github.com/Orama-Interactive/Pixelorama/pull/1686)
+- Changed the layout of the image effect windows. The canvas preview is now on the left in order to take more space horizontally rather than vertically, and the UI elements (such as the sliders) no longer expand indefinitely as the window size increases. [#1686](https://github.com/Orama-Interactive/Pixelorama/pull/1686)
+- The UI elements of the Preferences no longer expand indefinitely as the window size increases. [#1686](https://github.com/Orama-Interactive/Pixelorama/pull/1686)
 
 ### Fixed
 - The text tool is now working properly again. [#1661](https://github.com/Orama-Interactive/Pixelorama/pull/1661)
 - Fixed a crash when exporting once and then changing to a different tag to export again. [#1666](https://github.com/Orama-Interactive/Pixelorama/pull/1666)
 - Fixed offset related bugs with linked cels. [#1664](https://github.com/Orama-Interactive/Pixelorama/pull/1664)
 - Fixed vertical and horizontal guide having incorrect value on project load. [#1673](https://github.com/Orama-Interactive/Pixelorama/pull/1673)
+- Opening pxo files that use indexed mode from the previous stable version now works properly. [#1688](https://github.com/Orama-Interactive/Pixelorama/issues/1688)
 - Fixed creating new project from clipboard.
 - Fixed not being able to export pxo files with tilemap layers from the CLI.
+- Fixed projects being wrongly renamed after re-arranging the same project tab twice and making a change.
+- Layer name inputs are now sanitized to avoid whitespaces, and layer numbering is incremented in a way that prevents duplicate name collisions in the timeline. [#1652](https://github.com/Orama-Interactive/Pixelorama/pull/1652)
 - Fixed Gaussian blur sampling pixels outside the selection. [#1669](https://github.com/Orama-Interactive/Pixelorama/pull/1669)
 - Fixed export dialog showing the wrong value when switching between files. [#1655](https://github.com/Orama-Interactive/Pixelorama/pull/1655)
 - Fixed non-JSON palette files not being imported. [#1682](https://github.com/Orama-Interactive/Pixelorama/pull/1682)
