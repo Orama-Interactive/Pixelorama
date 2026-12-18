@@ -480,8 +480,7 @@ func _on_Preference_value_changed(value, pref: Preference, button: RestoreDefaul
 ## Add fonts to the font option button.
 func _add_fonts() -> void:
 	%FontOptionButton.clear()
-	for font_name in Global.get_available_font_names():
-		%FontOptionButton.add_item(font_name)
+	Global.add_fonts_to_option_button(%FontOptionButton)
 	%FontOptionButton.select(Global.theme_font_index)
 
 

@@ -1407,8 +1407,10 @@ func find_nearest_locale(locale: String) -> String:
 	return closest_locale
 
 
-func get_available_font_names() -> PackedStringArray:
+func get_available_font_names(add_separators := false) -> PackedStringArray:
 	var font_names := PackedStringArray()
+	if add_separators:
+		font_names.append("_SEP_Loaded fonts")
 	for font in loaded_fonts:
 		var font_name := font.get_font_name()
 		if font_name in font_names:
@@ -1416,6 +1418,8 @@ func get_available_font_names() -> PackedStringArray:
 		font_names.append(font_name)
 	var system_fonts := OS.get_system_fonts()
 	system_fonts.sort()
+	if add_separators:
+		font_names.append("_SEP_System fonts")
 	for system_font_name in system_fonts:
 		if system_font_name in font_names:
 			continue
@@ -1479,6 +1483,21 @@ func undo_redo_draw_op(
 		image.set_data(
 			new_size.x, new_size.y, image.has_mipmaps(), image.get_format(), decompressed
 		)
+
+
+func add_fonts_to_option_button(option_button: OptionButton, font_name_to_select := "") -> void:
+	var font_names := get_available_font_names(true)
+	var font_id := 0
+	for i in font_names.size():
+		var available_font_name := font_names[i]
+		if available_font_name.begins_with("_SEP_"):
+			option_button.add_separator(available_font_name.replace("_SEP_", ""))
+			option_button.set_item_id(i, 9999)
+		else:
+			option_button.add_item(available_font_name, font_id)
+			font_id += 1
+			if font_name_to_select == available_font_name:
+				option_button.select(option_button.item_count - 1)
 
 
 func create_node_from_variable(
@@ -1661,14 +1680,15 @@ func create_node_from_variable(
 				option_button.search_bar_enabled = true
 				option_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 				var font_name := (curr_value as Font).get_font_name()
-				for available_font_name in get_available_font_names():
-					option_button.add_item(available_font_name)
-					if font_name == available_font_name:
-						option_button.select(option_button.item_count - 1)
+				add_fonts_to_option_button(option_button, font_name)
 				if started_editing.is_valid():
 					option_button.button_down.connect(started_editing)
 				if value_changed.is_valid():
-					option_button.item_selected.connect(value_changed)
+					option_button.item_selected.connect(
+						func(index: int):
+							var id := option_button.get_item_id(index)
+							value_changed.call(id)
+					)
 				return option_button
 			elif curr_value is Texture2D:
 				var button := Button.new()

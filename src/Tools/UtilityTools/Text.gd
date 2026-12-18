@@ -54,9 +54,7 @@ func _ready() -> void:
 		Global.share_options_between_tools_changed.connect(
 			func(enabled): $TextSizeSlider.allow_global_input_events = not enabled
 		)
-	var font_names := Global.get_available_font_names()
-	for f_name in font_names:
-		font_option_button.add_item(f_name)
+	Global.add_fonts_to_option_button(font_option_button)
 	Tools.color_changed.connect(_on_color_changed)
 	horizontal_alignment_group.pressed.connect(_on_horizontal_alignment_button_pressed)
 	anti_aliasing_group.pressed.connect(_on_antialiasing_button_pressed)
