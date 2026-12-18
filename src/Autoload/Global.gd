@@ -1658,6 +1658,7 @@ func create_node_from_variable(
 		TYPE_OBJECT:
 			if curr_value is Font:
 				var option_button := OptionButton.new()
+				option_button.search_bar_enabled = true
 				option_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 				var font_name := (curr_value as Font).get_font_name()
 				for available_font_name in get_available_font_names():

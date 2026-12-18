@@ -94,6 +94,7 @@ layout_mode = 2
 size_flags_horizontal = 3
 mouse_default_cursor_shape = 2
 fit_to_longest_item = false
+search_bar_enabled = true
 
 [node name="StyleButtonContainer" type="HBoxContainer" parent="." index="5" unique_id=1185557076]
 layout_mode = 2
