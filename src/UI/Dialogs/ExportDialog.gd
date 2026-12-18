@@ -75,8 +75,6 @@ var _is_initializing_export_settings := false
 
 func _ready() -> void:
 	aseprite_convert_info.confirmed.connect(export)
-	get_ok_button().size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	get_cancel_button().size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	crop_image_option.add_item("None", Export.CropMode.NONE)
 	crop_image_option.add_item("Content", Export.CropMode.CONTENT)
 	crop_image_option.add_item("Selection", Export.CropMode.SELECTION)
