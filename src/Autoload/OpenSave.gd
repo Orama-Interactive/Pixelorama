@@ -296,7 +296,7 @@ func handle_loading_video(file: String) -> bool:
 func open_pxo_file(path: String, is_backup := false, replace_empty := true) -> void:
 	var empty_project := Global.current_project.is_empty() and replace_empty
 	var new_project: Project
-	var zip_reader := ZIPReader.new()
+	var zip_reader := IndexedZIPReader.new()
 	var err := zip_reader.open(path)
 	if err == FAILED:
 		# Most likely uses the old pxo format, load that

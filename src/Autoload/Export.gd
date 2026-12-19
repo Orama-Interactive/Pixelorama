@@ -1059,7 +1059,7 @@ func _blend_layers(
 			# Attempt to read the image data directly from the pxo file, without having to blend
 			# This is mostly useful for when running Pixelorama in headless mode
 			# To handle exporting from a CLI
-			var zip_reader := ZIPReader.new()
+			var zip_reader := IndexedZIPReader.new()
 			var err := zip_reader.open(project.save_path)
 			if err == OK:
 				var frame_index := project.frames.find(frame) + 1
