@@ -37,6 +37,9 @@ var effects: Array[LayerEffect] = [
 		"Desaturation", load("res://src/Shaders/Effects/Desaturate.gdshaderinc"), "Color"
 	),
 	LayerEffect.new(
+		"Alpha Threshold", load("res://src/Shaders/Effects/AlphaThreshold.gdshaderinc"), "Color"
+	),
+	LayerEffect.new(
 		"Adjust Hue/Saturation/Value", load("res://src/Shaders/Effects/HSV.gdshaderinc"), "Color"
 	),
 	LayerEffect.new(

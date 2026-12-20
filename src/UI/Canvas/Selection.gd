@@ -684,6 +684,7 @@ func select_cel_pixels(layer: BaseLayer, frame: Frame) -> void:
 	var selection_format := project.selection_map.get_format()
 	project.selection_map.copy_from(cel_image)
 	project.selection_map.convert(selection_format)
+	project.selection_map.apply_alpha_threshold()
 	project.selection_map_changed()
 	project.selection_offset = Vector2.ZERO
 	commit_undo("Select", undo_data_tmp)

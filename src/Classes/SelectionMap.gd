@@ -2,6 +2,7 @@ class_name SelectionMap
 extends Image
 
 static var invert_shader: Shader
+static var alpha_threshold_shader: Shader
 static var outline_inline_shader: Shader
 
 ## An optimization technique
@@ -12,6 +13,10 @@ func _init() -> void:
 	if invert_shader == null:
 		invert_shader = ShaderLoader.generate_canvas_item_shader(
 			load("res://src/Shaders/Effects/Invert.gdshaderinc")
+		)
+	if alpha_threshold_shader == null:
+		alpha_threshold_shader = ShaderLoader.generate_canvas_item_shader(
+			load("res://src/Shaders/Effects/AlphaThreshold.gdshaderinc")
 		)
 	if outline_inline_shader == null:
 		outline_inline_shader = ShaderLoader.generate_canvas_item_shader(
@@ -112,6 +117,12 @@ func invert() -> void:
 	var params := {"red": true, "green": true, "blue": true, "alpha": true}
 	var gen := ShaderImageEffect.new()
 	gen.generate_image(self, invert_shader, params, get_size())
+
+
+func apply_alpha_threshold() -> void:
+	#var params := {"red": true, "green": true, "blue": true, "alpha": true}
+	var gen := ShaderImageEffect.new()
+	gen.generate_image(self, alpha_threshold_shader, {}, get_size())
 
 
 ## An optimization. Stores existing selection rect as cache and forces [method get_selection_rect]
