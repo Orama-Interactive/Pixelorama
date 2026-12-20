@@ -10,7 +10,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Language-Team: Japanese\n"
 "Language: ja_JP\n"
-"PO-Revision-Date: 2026-12-11 14:55\n"
+"PO-Revision-Date: 2026-12-20 13:32\n"
 
 msgid "OK"
 msgstr "OK"
@@ -1168,6 +1168,10 @@ msgstr "青チャンネルを変更"
 
 msgid "Modify Alpha Channel"
 msgstr "アルファチャンネルを変更"
+
+#. An image effect. It makes all pixels above an alpha threshold fully opaque, and fully transparent below that threshold.
+msgid "Alpha Threshold"
+msgstr ""
 
 #. An image effect. See Pixelorama's documentation page for more information: https://www.oramainteractive.com/Pixelorama-Docs/user_manual/image_effects
 msgid "Desaturation"
