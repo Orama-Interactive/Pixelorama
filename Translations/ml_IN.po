@@ -10,7 +10,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Language-Team: Malayalam\n"
 "Language: ml_IN\n"
-"PO-Revision-Date: 2026-12-11 14:56\n"
+"PO-Revision-Date: 2026-12-20 13:33\n"
 
 msgid "OK"
 msgstr "ഓക്കേ"
@@ -1161,6 +1161,10 @@ msgid "Modify Blue Channel"
 msgstr ""
 
 msgid "Modify Alpha Channel"
+msgstr ""
+
+#. An image effect. It makes all pixels above an alpha threshold fully opaque, and fully transparent below that threshold.
+msgid "Alpha Threshold"
 msgstr ""
 
 #. An image effect. See Pixelorama's documentation page for more information: https://www.oramainteractive.com/Pixelorama-Docs/user_manual/image_effects
