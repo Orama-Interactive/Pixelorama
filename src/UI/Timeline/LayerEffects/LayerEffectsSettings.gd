@@ -1,7 +1,7 @@
 class_name LayerFXPanel
 extends PanelContainer
 
-const DELETE_TEXTURE := preload("res://assets/graphics/misc/close.svg")
+const CLOSE_ICON := preload("uid://f1gcylay6c6f")
 
 var effects: Array[LayerEffect] = [
 	LayerEffect.new(
@@ -196,7 +196,7 @@ func _create_effect_node(layer: BaseLayer, effect: LayerEffect) -> Node:
 	enable_checkbox.toggled.connect(_enable_effect.bind(effect))
 	var delete_button := TextureButton.new()
 	delete_button.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
-	delete_button.texture_normal = DELETE_TEXTURE
+	delete_button.texture_normal = CLOSE_ICON
 	delete_button.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	delete_button.add_to_group(&"UIButtons")
 	delete_button.modulate = Global.modulate_icon_color

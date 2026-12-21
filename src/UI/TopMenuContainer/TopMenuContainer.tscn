@@ -4,8 +4,8 @@
 [ext_resource type="Script" uid="uid://bw54cqc214ur8" path="res://src/UI/TopMenuContainer/TopMenuContainer.gd" id="2"]
 [ext_resource type="Script" uid="uid://c6oak0m37f3xg" path="res://src/UI/TopMenuContainer/undo_history_dialog.gd" id="3_5t7b8"]
 [ext_resource type="Script" uid="uid://cxiyeo4unmg3u" path="res://src/UI/TopMenuContainer/quick_access_buttons.gd" id="3_jyry5"]
-[ext_resource type="Texture2D" uid="uid://drrcnm2w0glru" path="res://assets/graphics/quick_access_panel/save.svg" id="3_p1o86"]
 [ext_resource type="Texture2D" uid="uid://dsb5lut4qfo11" path="res://assets/graphics/quick_access_panel/undo.svg" id="4_jyry5"]
+[ext_resource type="Texture2D" uid="uid://cvc120a27s57m" path="res://assets/graphics/misc/save.svg" id="5_jyry5"]
 [ext_resource type="Texture2D" uid="uid://ciqtn0nqmn3nk" path="res://assets/graphics/quick_access_panel/redo.svg" id="5_vglpq"]
 [ext_resource type="Texture2D" uid="uid://btxf72xcqrn4c" path="res://assets/graphics/quick_access_panel/copy.svg" id="6_u31k5"]
 [ext_resource type="Texture2D" uid="uid://bblxfj2ey7p04" path="res://assets/graphics/quick_access_panel/cut.svg" id="7_1wx4i"]
@@ -124,7 +124,7 @@ grow_horizontal = 2
 grow_vertical = 2
 size_flags_horizontal = 0
 size_flags_vertical = 0
-texture = ExtResource("3_p1o86")
+texture = ExtResource("5_jyry5")
 stretch_mode = 3
 
 [node name="Copy" type="Button" parent="MarginContainer/HBoxContainer/QuickAccessButtons" unique_id=1290832250 groups=["UIButtons"]]

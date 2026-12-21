@@ -7,9 +7,21 @@ const ISSUES_URL := "https://github.com/Orama-Interactive/Pixelorama/issues"
 const SUPPORT_URL := "https://www.patreon.com/OramaInteractive"
 # gdlint: ignore=max-line-length
 const CHANGELOG_URL := "https://github.com/Orama-Interactive/Pixelorama/blob/master/CHANGELOG.md#v124---2026-11-03"
+
+const OPEN_ICON := preload("uid://ydwyysw3fjhm")
+const SAVE_ICON := preload("uid://cvc120a27s57m")
+const CLOSE_ICON := preload("uid://f1gcylay6c6f")
+const UNDO_ICON := preload("uid://dsb5lut4qfo11")
+const REDO_ICON := preload("uid://ciqtn0nqmn3nk")
+const COPY_ICON := preload("uid://btxf72xcqrn4c")
+const CUT_ICON := preload("uid://bblxfj2ey7p04")
+const PASTE_ICON := preload("uid://c6vu0iwn4qesr")
+const REMOVE_ICON := preload("uid://b0wuerwimmxav")
+const PROPERTIES_ICON := preload("uid://bl3s3ekgrlyi0")
+const PROJECT_SETTINGS_ICON := preload("uid://c7giae1xrn4wa")
 const EXTERNAL_LINK_ICON := preload("res://assets/graphics/misc/external_link.svg")
 const PIXELORAMA_ICON := preload("res://assets/graphics/icons/icon_16x16.png")
-const HEART_ICON := preload("res://assets/graphics/misc/heart.svg")
+const HEART_ICON := preload("res://assets/graphics/menus/heart.svg")
 const PROJECT_SIZE_TEMPLATE := "⛶ %s×%s"
 
 var text_server := TextServerManager.get_primary_interface()
@@ -243,24 +255,28 @@ func _update_file_menu_buttons(project: Project) -> void:
 func _setup_file_menu() -> void:
 	# Order as in FileMenu enum
 	var file_menu_items := {
-		"New...": "new_file",
-		"Open...": "open_file",
-		"Open last project...": "open_last_project",
-		"Recent projects": "",
-		"SEPARATOR_1": "",
-		"Save...": "save_file",
-		"Save as...": "save_file_as",
-		"Export...": "export_file",
-		"Export as...": "export_file_as",
-		"SEPARATOR_2": "",
-		"Quit": "quit",
+		"New...": ["new_file"],
+		"Open...": ["open_file", OPEN_ICON],
+		"Open last project...": ["open_last_project"],
+		"Recent projects": [""],
+		"SEPARATOR_1": [""],
+		"Save...": ["save_file", SAVE_ICON],
+		"Save as...": ["save_file_as"],
+		"Export...": ["export_file"],
+		"Export as...": ["export_file_as"],
+		"SEPARATOR_2": [""],
+		"Quit": ["quit", CLOSE_ICON],
 	}
 	var i := 0
 	for item in file_menu_items:
 		if item == "Recent projects":
 			_setup_recent_projects_submenu(item)
 		else:
-			_set_menu_shortcut(file_menu_items[item], file_menu, i, item)
+			var action: String = file_menu_items[item][0]
+			var icon: Texture2D = null
+			if file_menu_items[item].size() > 1:
+				icon = file_menu_items[item][1]
+			_set_menu_shortcut(action, file_menu, i, item, false, false, icon)
 		i += 1
 
 	file_menu.id_pressed.connect(file_menu_id_pressed)
@@ -290,26 +306,30 @@ func update_recent_projects_submenu() -> void:
 func _setup_edit_menu() -> void:
 	# Order as in Global.EditMenu enum
 	var edit_menu_items := {
-		"Undo": "undo",
-		"Redo": "redo",
-		"Undo History": "undo_history",
-		"SEPARATOR_1": "",
-		"Copy": "copy",
-		"Cut": "cut",
-		"Paste": "paste",
-		"Paste in Place": "paste_in_place",
-		"Paste from Clipboard": "paste_from_clipboard",
-		"Delete": "delete",
-		"New Brush": "new_brush",
-		"SEPARATOR_2": "",
-		"Preferences": "preferences"
+		"Undo": ["undo", UNDO_ICON],
+		"Redo": ["redo", REDO_ICON],
+		"Undo History": ["undo_history"],
+		"SEPARATOR_1": [""],
+		"Copy": ["copy", COPY_ICON],
+		"Cut": ["cut", CUT_ICON],
+		"Paste": ["paste", PASTE_ICON],
+		"Paste in Place": ["paste_in_place"],
+		"Paste from Clipboard": ["paste_from_clipboard"],
+		"Delete": ["delete", REMOVE_ICON],
+		"New Brush": ["new_brush"],
+		"SEPARATOR_2": [""],
+		"Preferences": ["preferences", PROPERTIES_ICON]
 	}
 	var i := 0
 	for item in edit_menu_items:
 		var echo := false
 		if item in ["Undo", "Redo"]:
 			echo = true
-		_set_menu_shortcut(edit_menu_items[item], edit_menu, i, item, false, echo)
+		var action: String = edit_menu_items[item][0]
+		var icon: Texture2D = null
+		if edit_menu_items[item].size() > 1:
+			icon = edit_menu_items[item][1]
+		_set_menu_shortcut(action, edit_menu, i, item, false, echo, icon)
 		i += 1
 
 	edit_menu.set_item_disabled(Global.EditMenu.NEW_BRUSH, true)
@@ -523,20 +543,24 @@ func populate_layouts_submenu() -> void:
 func _setup_project_menu() -> void:
 	# Order as in Global.ProjectMenu enum
 	var project_menu_items := {
-		"Project Properties": "project_properties",
-		"Color Mode": "",
-		"SEPARATOR_1": "",
-		"Resize Canvas": "resize_canvas",
-		"Scale Image": "scale_image",
-		"Crop to Selection": "crop_to_selection",
-		"Crop to Content": "crop_to_content",
+		"Project Properties": ["project_properties", PROJECT_SETTINGS_ICON],
+		"Color Mode": [""],
+		"SEPARATOR_1": [""],
+		"Resize Canvas": ["resize_canvas"],
+		"Scale Image": ["scale_image"],
+		"Crop to Selection": ["crop_to_selection"],
+		"Crop to Content": ["crop_to_content"],
 	}
 	for i in project_menu_items.size():
 		var item: String = project_menu_items.keys()[i]
 		if item == "Color Mode":
 			_setup_color_mode_submenu(item)
 		else:
-			_set_menu_shortcut(project_menu_items[item], project_menu, i, item)
+			var action: String = project_menu_items[item][0]
+			var icon: Texture2D = null
+			if project_menu_items[item].size() > 1:
+				icon = project_menu_items[item][1]
+			_set_menu_shortcut(action, project_menu, i, item, false, false, icon)
 	project_menu.set_item_disabled(Global.ProjectMenu.CROP_TO_SELECTION, true)
 	project_menu.id_pressed.connect(project_menu_id_pressed)
 
@@ -657,32 +681,24 @@ func _setup_selection_modify_submenu(item: String) -> void:
 func _setup_help_menu() -> void:
 	# Order as in Global.HelpMenu enum
 	var help_menu_items := {
-		"Restore Backup": &"",
-		"Open Editor Data Folder": "open_editor_data_folder",
-		"SEPARATOR_1": "",
-		"Online Docs": "open_docs",
-		"Issue Tracker": "issue_tracker",
-		"Changelog": "changelog",
-		"SEPARATOR_2": "",
-		"View Splash Screen": "view_splash_screen",
-		"About Pixelorama": "about_pixelorama",
-		"Support Pixelorama's Development": &"",
+		"Restore Backup": [&""],
+		"Open Editor Data Folder": [&"open_editor_data_folder"],
+		"SEPARATOR_1": [&""],
+		"Online Docs": [&"open_docs", EXTERNAL_LINK_ICON],
+		"Issue Tracker": [&"issue_tracker", EXTERNAL_LINK_ICON],
+		"Changelog": [&"changelog", EXTERNAL_LINK_ICON],
+		"SEPARATOR_2": [&""],
+		"View Splash Screen": [&"view_splash_screen"],
+		"About Pixelorama": [&"about_pixelorama", PIXELORAMA_ICON],
+		"Support Pixelorama's Development": [&"", HEART_ICON],
 	}
 	var i := 0
 	for item in help_menu_items:
+		var action: String = help_menu_items[item][0]
 		var icon: Texture2D = null
-		if (
-			i == Global.HelpMenu.ONLINE_DOCS
-			or i == Global.HelpMenu.ISSUE_TRACKER
-			or i == Global.HelpMenu.CHANGELOG
-		):
-			icon = EXTERNAL_LINK_ICON
-		if i == Global.HelpMenu.ABOUT_PIXELORAMA:
-			icon = PIXELORAMA_ICON
-		elif i == Global.HelpMenu.SUPPORT_PIXELORAMA:
-			icon = HEART_ICON
-		_set_menu_shortcut(help_menu_items[item], help_menu, i, item, false, false, icon)
-
+		if help_menu_items[item].size() > 1:
+			icon = help_menu_items[item][1]
+		_set_menu_shortcut(action, help_menu, i, item, false, false, icon)
 		i += 1
 
 	help_menu.id_pressed.connect(help_menu_id_pressed)
