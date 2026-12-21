@@ -15,6 +15,8 @@ Built using Godot 4.8.
 - Added touch gestures for undo, redo, zen mode toggling and canvas rotation.
 - You can now hide tools from the Preferences.
 - Added a hide color picker shape button. If the color picker shape is hidden, double clicking on the left/right color buttons, brings back the color picker as a popup. This kind of brings back the old color picker workflow of the v0.x era. [#1686](https://github.com/Orama-Interactive/Pixelorama/pull/1686)
+- An alpha threshold layer effect has been added, which makes all pixels above an alpha threshold fully opaque, and below that threshold, fully transparent.
+- You can now search for fonts in the font option buttons, and separators have been added to better visually group loaded & system fonts.
 - Added CLI arguments to specify which tag and layer to export. [#1667](https://github.com/Orama-Interactive/Pixelorama/pull/1667)
 - Diagonal guides are now being saved in the pxo files. [#1676](https://github.com/Orama-Interactive/Pixelorama/pull/1676)
 - Added Unicode symbols next to the cursor position text. [#1657](https://github.com/Orama-Interactive/Pixelorama/pull/1657)
@@ -41,6 +43,7 @@ Built using Godot 4.8.
 - Fixed creating new project from clipboard.
 - Fixed not being able to export pxo files with tilemap layers from the CLI.
 - Fixed projects being wrongly renamed after re-arranging the same project tab twice and making a change.
+- Fixed inverting selection right after selecting the "select cel pixels" option not working properly, if some of the cel image pixels have transparency.
 - Layer name inputs are now sanitized to avoid whitespaces, and layer numbering is incremented in a way that prevents duplicate name collisions in the timeline. [#1652](https://github.com/Orama-Interactive/Pixelorama/pull/1652)
 - Fixed Gaussian blur sampling pixels outside the selection. [#1669](https://github.com/Orama-Interactive/Pixelorama/pull/1669)
 - Fixed export dialog showing the wrong value when switching between files. [#1655](https://github.com/Orama-Interactive/Pixelorama/pull/1655)
