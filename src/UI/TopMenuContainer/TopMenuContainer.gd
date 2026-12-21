@@ -8,8 +8,10 @@ const SUPPORT_URL := "https://www.patreon.com/OramaInteractive"
 # gdlint: ignore=max-line-length
 const CHANGELOG_URL := "https://github.com/Orama-Interactive/Pixelorama/blob/master/CHANGELOG.md#v124---2026-11-03"
 
+const NEW_ICON := preload("uid://b0pchxa3nuslf")
 const OPEN_ICON := preload("uid://ydwyysw3fjhm")
 const SAVE_ICON := preload("uid://cvc120a27s57m")
+const EXPORT_ICON := preload("uid://dpd8hu1cei2c8")
 const CLOSE_ICON := preload("uid://f1gcylay6c6f")
 const UNDO_ICON := preload("uid://dsb5lut4qfo11")
 const REDO_ICON := preload("uid://ciqtn0nqmn3nk")
@@ -255,14 +257,14 @@ func _update_file_menu_buttons(project: Project) -> void:
 func _setup_file_menu() -> void:
 	# Order as in FileMenu enum
 	var file_menu_items := {
-		"New...": ["new_file"],
+		"New...": ["new_file", NEW_ICON],
 		"Open...": ["open_file", OPEN_ICON],
 		"Open last project...": ["open_last_project"],
 		"Recent projects": [""],
 		"SEPARATOR_1": [""],
 		"Save...": ["save_file", SAVE_ICON],
 		"Save as...": ["save_file_as"],
-		"Export...": ["export_file"],
+		"Export...": ["export_file", EXPORT_ICON],
 		"Export as...": ["export_file_as"],
 		"SEPARATOR_2": [""],
 		"Quit": ["quit", CLOSE_ICON],
