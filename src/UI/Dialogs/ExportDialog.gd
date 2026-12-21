@@ -593,6 +593,7 @@ func _on_split_layers_toggled(toggled_on: bool) -> void:
 	export_profile.split_layers = toggled_on
 	spritesheet_layers_as_separate_files.disabled = !export_profile.split_layers
 	Export.process_data()
+	update_dimensions_label()
 	set_preview()
 
 
