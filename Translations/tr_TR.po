@@ -10,7 +10,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Language-Team: Turkish\n"
 "Language: tr_TR\n"
-"PO-Revision-Date: 2026-12-20 13:33\n"
+"PO-Revision-Date: 2026-12-22 22:14\n"
 
 msgid "OK"
 msgstr "Tamam"
@@ -3503,6 +3503,10 @@ msgstr "Dışa aktarılan görüntüleri görünür kısımlarına kırpar, sıf
 #. Found in the export dialog. It is an option that only appears in the spritesheet tab, and it allows users to export each layer as a separate file, if "split layers" is enabled.
 msgid "Layers as separate files"
 msgstr "Katmanları ayrı dosyalar olarak"
+
+#. Found in the export dialog. It is an option that only appears in the spritesheet tab, and it allows users to export each animation tag as a separate file.
+msgid "Tags as separate files"
+msgstr ""
 
 msgid "Close"
 msgstr "Kapat"
