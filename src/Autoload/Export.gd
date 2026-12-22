@@ -247,11 +247,17 @@ func process_spritesheet(project := Global.current_project) -> void:
 		spritesheet_rows = frames_divided_by_spritesheet_lines()
 	else:
 		spritesheet_rows = project.animation_tags.size() + 1
+		if export_profile.frame_current_tag >= ExportFrames.size():
+			spritesheet_rows = 1
 		if spritesheet_rows == 1:
 			spritesheet_columns = export_profile.number_of_frames
 		else:
 			var max_tag_size := 1
-			for tag in project.animation_tags:
+			for i in project.animation_tags.size():
+				if export_profile.frame_current_tag >= ExportFrames.size():
+					if i != export_profile.frame_current_tag:
+						continue
+				var tag := project.animation_tags[i]
 				tag_origins[tag] = 0
 				frames_without_tag -= tag.get_size()
 				if tag.get_size() > max_tag_size:
@@ -306,6 +312,9 @@ func process_spritesheet(project := Global.current_project) -> void:
 				var frame_index := project.frames.find(frame)
 				var frame_has_tag := false
 				for i in project.animation_tags.size():
+					if export_profile.frame_current_tag >= ExportFrames.size():
+						if i != export_profile.frame_current_tag:
+							continue
 					var tag := project.animation_tags[i]
 					if tag.has_frame(frame_index):
 						origin.x = project.size.x * layer_tag_origins[tag]
@@ -325,6 +334,9 @@ func process_spritesheet(project := Global.current_project) -> void:
 				var frame_index := project.frames.find(frame)
 				var frame_has_tag := false
 				for i in project.animation_tags.size():
+					if export_profile.frame_current_tag >= ExportFrames.size():
+						if i != export_profile.frame_current_tag:
+							continue
 					var tag := project.animation_tags[i]
 					if tag.has_frame(frame_index):
 						origin.y = project.size.y * layer_tag_origins[tag]
@@ -441,7 +453,7 @@ func process_animation(project := Global.current_project) -> void:
 
 func _calculate_frames(project := Global.current_project) -> Array[Frame]:
 	var export_profile := project.export_profile
-	var tag_index = export_profile.frame_current_tag - ExportFrames.size()
+	var tag_index := export_profile.frame_current_tag - ExportFrames.size()
 	if tag_index >= project.animation_tags.size():
 		export_profile.frame_current_tag = ExportFrames.ALL_FRAMES
 	var frames: Array[Frame] = []
