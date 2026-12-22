@@ -42,6 +42,7 @@ var _is_initializing_export_settings := false
 @onready var spritesheet_lines_count: SpinBox = $"%LinesCount"
 @onready var spritesheet_lines_count_label: Label = $"%LinesCountLabel"
 @onready var spritesheet_layers_as_separate_files: CheckBox = %LayersAsSeparateFiles
+@onready var spritesheet_tags_as_separate_files: CheckBox = %TagsAsSeparateFiles
 
 @onready var frames_option_button: OptionButton = $"%Frames"
 @onready var layers_option_button: OptionButton = $"%Layers"
@@ -116,7 +117,7 @@ func show_tab() -> void:
 			)
 		Export.ExportTab.SPRITESHEET:
 			frame_timer.stop()
-			Export.process_spritesheet()
+			Export.process_spritesheets_for_tags()
 			spritesheet_orientation.selected = export_profile.orientation
 			spritesheet_lines_count.max_value = export_profile.number_of_frames
 			spritesheet_lines_count.value = export_profile.lines_count
@@ -382,6 +383,12 @@ func _on_about_to_popup() -> void:
 	multiple_animations_directories_checkbox.set_pressed_no_signal(
 		export_profile.new_dir_for_each_frame_tag
 	)
+	spritesheet_layers_as_separate_files.set_pressed_no_signal(
+		export_profile.sheet_layers_as_separate_files
+	)
+	spritesheet_tags_as_separate_files.set_pressed_no_signal(
+		export_profile.sheet_tags_as_separate_files
+	)
 
 	directory_path_label.text = export_profile.directory_path
 	var file_ext := Export.file_format_string(export_profile.file_format)
@@ -409,7 +416,7 @@ func _on_orientation_item_selected(id: Export.Orientation) -> void:
 	Global.current_project.export_profile.orientation = id
 	_handle_orientation_ui()
 	spritesheet_lines_count.value = Export.frames_divided_by_spritesheet_lines()
-	Export.process_spritesheet()
+	Export.process_spritesheets_for_tags()
 	update_dimensions_label()
 	set_preview()
 
@@ -430,7 +437,7 @@ func _handle_orientation_ui() -> void:
 
 func _on_lines_count_value_changed(value: float) -> void:
 	Global.current_project.export_profile.lines_count = value
-	Export.process_spritesheet()
+	Export.process_spritesheets_for_tags()
 	update_dimensions_label()
 	set_preview()
 
@@ -599,6 +606,12 @@ func _on_split_layers_toggled(toggled_on: bool) -> void:
 
 func _on_layers_as_separate_files_toggled(toggled_on: bool) -> void:
 	Global.current_project.export_profile.sheet_layers_as_separate_files = toggled_on
+	Export.process_data()
+	set_preview()
+
+
+func _on_tags_as_separate_files_toggled(toggled_on: bool) -> void:
+	Global.current_project.export_profile.sheet_tags_as_separate_files = toggled_on
 	Export.process_data()
 	set_preview()
 

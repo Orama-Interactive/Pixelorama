@@ -72,6 +72,7 @@ class ExportProfile:
 	var export_json := false
 	var split_layers := false
 	var sheet_layers_as_separate_files := false
+	var sheet_tags_as_separate_files := false
 	var crop_mode := CropMode.NONE
 	var erase_unselected_area := false
 	# Spritesheet options
@@ -107,6 +108,7 @@ class ExportProfile:
 			"export_json": var_to_str(export_json),
 			"split_layers": var_to_str(split_layers),
 			"sheet_layers_as_separate_files": var_to_str(sheet_layers_as_separate_files),
+			"sheet_tags_as_separate_files": var_to_str(sheet_tags_as_separate_files),
 			"crop_mode": var_to_str(crop_mode),
 			"erase_unselected_area": var_to_str(erase_unselected_area),
 			"orientation": var_to_str(orientation),
@@ -208,7 +210,7 @@ func process_data(project := Global.current_project) -> void:
 		ExportTab.IMAGE:
 			process_animation(project)
 		ExportTab.SPRITESHEET:
-			process_spritesheet(project)
+			process_spritesheets_for_tags(project)
 
 
 func cache_blended_frames(project := Global.current_project) -> void:
@@ -220,20 +222,33 @@ func cache_blended_frames(project := Global.current_project) -> void:
 		blended_frames[frame] = image
 
 
-func process_spritesheet(project := Global.current_project) -> void:
-	processed_images.clear()
-	# Range of frames determined by tags
+func process_spritesheets_for_tags(project := Global.current_project) -> void:
+	var export_profile := project.export_profile
+	if export_profile.sheet_tags_as_separate_files:
+		var current_tag := export_profile.frame_current_tag
+		processed_images.clear()
+		for i in project.animation_tags.size():
+			export_profile.frame_current_tag = i + ExportFrames.size()
+			process_spritesheet(project, project.animation_tags[i].from)
+		export_profile.frame_current_tag = current_tag
+	else:
+		processed_images.clear()
+		process_spritesheet(project)
+
+
+func process_spritesheet(project := Global.current_project, sheet_frame_index := 0) -> void:
+	# Range of frames determined by tags.
 	var frames := _calculate_frames(project)
-	# Add additional repeated animation (Doing it here instead of _calculate_frames() to save
-	# compute power
+	# Add additional repeated animation.
+	# Doing it here instead of _calculate_frames() to save compute power.
 	var export_profile := project.export_profile
 	if export_profile.repeat_count > 0:
 		var frames_copy := frames.duplicate()
 		for _r in export_profile.repeat_count:
 			frames.append_array(frames_copy)
-	# Then store the size of frames for other functions
+	# Then store the size of frames for other functions.
 	export_profile.number_of_frames = frames.size()
-	# Used when the orientation is based off the animation tags
+	# Used when the orientation is based off the animation tags.
 	var tag_origins := {0: 0}
 	var frames_without_tag := export_profile.number_of_frames
 	var spritesheet_columns := 1
@@ -388,9 +403,9 @@ func process_spritesheet(project := Global.current_project) -> void:
 		sprite_sheets = [big_image]
 		sprite_sheet_layer_indices = [-1]
 	for i in sprite_sheets.size():
-		processed_images.append(
-			ProcessedImage.new(sprite_sheets[i], 0, 1.0, sprite_sheet_layer_indices[i])
-		)
+		var layer_index := sprite_sheet_layer_indices[i]
+		var p_image := ProcessedImage.new(sprite_sheets[i], sheet_frame_index, 1.0, layer_index)
+		processed_images.append(p_image)
 
 
 func process_animation(project := Global.current_project) -> void:
@@ -998,12 +1013,14 @@ func _create_export_path(
 		if layer > -1:
 			var layer_name := project.layers[layer].name
 			path_extras += "(%s) " % layer_name
-		var counter: String = (
-			str(layer).pad_zeros(export_profile.number_of_digits)
-			if export_profile.current_tab == ExportTab.SPRITESHEET
-			else str(frame).pad_zeros(export_profile.number_of_digits)
-		)
-		path_extras += separator_character + counter
+		var counter := ""
+		if export_profile.current_tab == ExportTab.IMAGE:
+			counter = str(frame).pad_zeros(export_profile.number_of_digits)
+		else:
+			if export_profile.sheet_layers_as_separate_files:
+				counter += str(layer).pad_zeros(export_profile.number_of_digits)
+		if not counter.is_empty():
+			path_extras += separator_character + counter
 	var frame_tag_and_start_id := _get_processed_image_tag_name_and_start_id(
 		project, actual_frame_index
 	)
@@ -1015,14 +1032,14 @@ func _create_export_path(
 		var regex := RegEx.new()
 		regex.compile("[^a-zA-Z0-9_]+")
 		var frame_tag_dir := regex.sub(frame_tag, "", true)
-		if export_profile.include_tag_in_filename:
-			# (actual_frame_index - start_id + 2) makes frames id to start from 1
-			var tag_frame_number := str(actual_frame_index - start_id + 2).pad_zeros(
-				export_profile.number_of_digits
-			)
-			path_extras = (
-				separator_character + frame_tag_dir + separator_character + tag_frame_number
-			)
+		if export_profile.include_tag_in_filename or export_profile.sheet_tags_as_separate_files:
+			path_extras += separator_character + frame_tag_dir
+			if export_profile.current_tab == ExportTab.IMAGE:
+				# (actual_frame_index - start_id + 2) makes frames id to start from 1
+				var tag_frame_number := str(actual_frame_index - start_id + 2).pad_zeros(
+					export_profile.number_of_digits
+				)
+				path_extras += separator_character + tag_frame_number
 		if export_profile.new_dir_for_each_frame_tag:
 			var directory_path := export_profile.directory_path
 			if not frame_tag_dir.is_empty():

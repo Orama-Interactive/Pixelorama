@@ -62,6 +62,11 @@ class CLI:
 			CLI.set_sheet_layers_as_separate_files,
 			"Spritesheets in split layer mode will export multiple files for each layer."
 		],
+		["--sheet_tags_as_separate_files"]:
+		[
+			CLI.set_sheet_tags_as_separate_files,
+			"Each animation tag will be exported as a separate spritesheet."
+		],
 		["--layer-index"]:
 		[CLI.set_layer_index, "[integer] Used to specify which layer to export by index"],
 		["--layer-name"]:
@@ -202,6 +207,9 @@ some useful [b][SYSTEM OPTIONS][/b] are:
 
 	static func set_sheet_layers_as_separate_files(project: Project, _next_arg: String) -> void:
 		project.export_profile.sheet_layers_as_separate_files = true
+
+	static func set_sheet_tags_as_separate_files(project: Project, _next_arg: String) -> void:
+		project.export_profile.sheet_tags_as_separate_files = true
 
 	static func set_layer_name(project: Project, next_arg: String) -> void:
 		if not next_arg.is_empty():

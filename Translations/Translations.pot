@@ -3413,6 +3413,10 @@ msgstr ""
 msgid "Layers as separate files"
 msgstr ""
 
+#. Found in the export dialog. It is an option that only appears in the spritesheet tab, and it allows users to export each animation tag as a separate file.
+msgid "Tags as separate files"
+msgstr ""
+
 msgid "Close"
 msgstr ""
 
