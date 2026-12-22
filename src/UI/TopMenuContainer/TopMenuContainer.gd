@@ -6,7 +6,7 @@ const DOCS_URL := "https://www.pixelorama.org/Introduction/"
 const ISSUES_URL := "https://github.com/Orama-Interactive/Pixelorama/issues"
 const SUPPORT_URL := "https://www.patreon.com/OramaInteractive"
 # gdlint: ignore=max-line-length
-const CHANGELOG_URL := "https://github.com/Orama-Interactive/Pixelorama/blob/master/CHANGELOG.md#v124---2026-11-03"
+const CHANGELOG_URL := "https://github.com/Orama-Interactive/Pixelorama/blob/master/CHANGELOG.md#v125---2026-12-22"
 
 const NEW_ICON := preload("uid://b0pchxa3nuslf")
 const OPEN_ICON := preload("uid://ydwyysw3fjhm")

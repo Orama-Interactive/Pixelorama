@@ -4,7 +4,7 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/). All the dates are in YYYY-MM-DD format.
 <br><br>
 
-## [v1.2.5] - Unreleased
+## [v1.2.5] - 2026-12-22
 This update has been brought to you by the contributions of:
 Fayez Akhtar ([@Variable-ind](https://github.com/Variable-ind)), [@zibetnu](https://github.com/zibetnu), [@vibrant-reindeer](https://github.com/vibrant-reindeer), [@Fran02X](https://github.com/Fran02X), [@KyleVilme](https://github.com/KyleVilme).
 
