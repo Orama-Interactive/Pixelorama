@@ -6,7 +6,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ## [v1.2.5] - Unreleased
 This update has been brought to you by the contributions of:
-Fayez Akhtar ([@Variable-ind](https://github.com/Variable-ind)), [@zibetnu](https://github.com/zibetnu), [@vibrant-reindeer](https://github.com/vibrant-reindeer), [@Fran02X](https://github.com/Fran02X).
+Fayez Akhtar ([@Variable-ind](https://github.com/Variable-ind)), [@zibetnu](https://github.com/zibetnu), [@vibrant-reindeer](https://github.com/vibrant-reindeer), [@Fran02X](https://github.com/Fran02X), [@KyleVilme](https://github.com/KyleVilme).
 
 Built using Godot 4.8.
 
@@ -20,6 +20,7 @@ Built using Godot 4.8.
 - Added CLI arguments to specify which tag and layer to export. [#1667](https://github.com/Orama-Interactive/Pixelorama/pull/1667)
 - Diagonal guides are now being saved in the pxo files. [#1676](https://github.com/Orama-Interactive/Pixelorama/pull/1676)
 - Added Unicode symbols next to the cursor position text. [#1657](https://github.com/Orama-Interactive/Pixelorama/pull/1657)
+- Icons have been added to some of the items in the top menus.
 
 ### Changed
 - The offset of linked cels is now synced between them.
@@ -52,6 +53,7 @@ Built using Godot 4.8.
 - Fixed DawnBringer 32 colors being slightly off. [#1680](https://github.com/Orama-Interactive/Pixelorama/pull/1680) 
 - The alpha channel of the vanishing point colors is now shown correctly in preview. [#1677](https://github.com/Orama-Interactive/Pixelorama/pull/1677)
 - Fixed attribution label tooltips. [#1654](https://github.com/Orama-Interactive/Pixelorama/pull/1654)
+- Fixed toggling "split layers" in the Export dialog not updating the dimensions label.
 
 
 ## [v1.2.4] - 2026-11-03
