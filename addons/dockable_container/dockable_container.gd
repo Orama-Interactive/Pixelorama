@@ -182,15 +182,6 @@ func _add_floating_options(tab_container: DockablePanel) -> void:
 	tab_container.set_popup(options)
 
 
-## Required when converting a window back to panel.
-func _refresh_tabs_visible() -> void:
-	if tabs_visible:
-		tabs_visible = false
-		await get_tree().process_frame
-		await get_tree().process_frame
-		tabs_visible = true
-
-
 func _toggle_floating(_id: int, tab_container: DockablePanel) -> void:
 	var node_name := tab_container.get_tab_title(tab_container.current_tab)
 	var node := get_node(node_name)
@@ -210,7 +201,6 @@ func _convert_to_window(content: Control, previous_data := {}) -> void:
 	var window := FloatingWindow.new(content, data)
 	_windows_container.add_child(window)
 	window.show()
-	_refresh_tabs_visible()
 	window.close_requested.connect(_convert_to_panel.bind(window, old_owner, previous_data))
 	window.data_changed.connect(layout.save_window_properties)
 
@@ -225,7 +215,6 @@ func _convert_to_panel(window: FloatingWindow, old_owner: Node, previous_data :=
 	if previous_data.has("tab_container") and is_instance_valid(previous_data["tab_container"]):
 		var tab_position := previous_data.get("tab_position", 0) as int
 		previous_data["tab_container"].leaf.insert_node(tab_position, content)
-	_refresh_tabs_visible()
 
 
 func set_control_as_current_tab(control: Control) -> void:
