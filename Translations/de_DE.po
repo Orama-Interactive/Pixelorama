@@ -10,7 +10,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Language-Team: German\n"
 "Language: de_DE\n"
-"PO-Revision-Date: 2026-12-24 14:22\n"
+"PO-Revision-Date: 2026-12-24 15:58\n"
 
 msgid "OK"
 msgstr "OK"
@@ -246,7 +246,7 @@ msgstr "Anfangswinkel:"
 
 #. Found under the Select menu, It's a checkbox that, if enabled, wraps around brush strokes if some part of them goes out of selection bounds.
 msgid "Wrap Strokes"
-msgstr "Pinselstriche umbinden"
+msgstr "Pinselstriche umbrechen"
 
 msgid "Clear"
 msgstr "Leeren"
@@ -2685,7 +2685,7 @@ msgid "Manage frame tags"
 msgstr "Frame-Tags verwalten"
 
 msgid "Frame Tag Properties"
-msgstr "Frame Tag-Eigenschaften"
+msgstr "Frame-Tag-Eigenschaften"
 
 msgid "Add a new frame tag"
 msgstr "Neuen Frame-Tag hinzufügen"
@@ -4270,7 +4270,7 @@ msgstr "Auto"
 #. Refers to stack mode, one of the three modes of tilemap layer pixel drawing.
 #: src/UI/TilesPanel.tscn
 msgid "Stack"
-msgstr "Stapeln"
+msgstr "Stapel"
 
 #. A checkbox that toggles autotiling on or off for tilemap layers.
 #: src/UI/TilesPanel.tscn
