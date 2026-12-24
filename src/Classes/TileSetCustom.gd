@@ -327,6 +327,12 @@ func create_godot_tileset(
 			var tile_data := godot_tileset_atlas_source.get_tile_data(coords, 0)
 			var tile := tiles[tile_index]
 			tile_data.probability = tile.probability
+			if not tile.user_data.is_empty():
+				if not godot_tileset.has_custom_data_layer_by_name("_pxo_custom_data"):
+					godot_tileset.add_custom_data_layer()
+					godot_tileset.set_custom_data_layer_name(0, "_pxo_custom_data")
+					godot_tileset.set_custom_data_layer_type(0, TYPE_STRING)
+				tile_data.set_custom_data("_pxo_custom_data", tile.user_data)
 			tile_data.terrain_set = 0
 			tile_data.terrain = tile.terrain_center_bit
 			for i in tile.terrain_peering_bits.size():
