@@ -10,7 +10,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Language-Team: Japanese\n"
 "Language: ja_JP\n"
-"PO-Revision-Date: 2026-12-20 14:44\n"
+"PO-Revision-Date: 2026-12-23 10:37\n"
 
 msgid "OK"
 msgstr "OK"
@@ -3503,6 +3503,10 @@ msgstr "エクスポートされた画像を可視部分にトリミングしま
 #. Found in the export dialog. It is an option that only appears in the spritesheet tab, and it allows users to export each layer as a separate file, if "split layers" is enabled.
 msgid "Layers as separate files"
 msgstr "レイヤーを別のファイルとして保存"
+
+#. Found in the export dialog. It is an option that only appears in the spritesheet tab, and it allows users to export each animation tag as a separate file.
+msgid "Tags as separate files"
+msgstr "タグを別のファイルとして保存"
 
 msgid "Close"
 msgstr "閉じる"

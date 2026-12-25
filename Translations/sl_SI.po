@@ -10,7 +10,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Language-Team: Slovenian\n"
 "Language: sl_SI\n"
-"PO-Revision-Date: 2026-12-20 13:32\n"
+"PO-Revision-Date: 2026-12-22 22:14\n"
 
 msgid "OK"
 msgstr "V redu"
@@ -3472,6 +3472,10 @@ msgstr "Obreže izvožene slike na njihov vidni del, pri čemer vsak slikovni el
 
 #. Found in the export dialog. It is an option that only appears in the spritesheet tab, and it allows users to export each layer as a separate file, if "split layers" is enabled.
 msgid "Layers as separate files"
+msgstr ""
+
+#. Found in the export dialog. It is an option that only appears in the spritesheet tab, and it allows users to export each animation tag as a separate file.
+msgid "Tags as separate files"
 msgstr ""
 
 msgid "Close"

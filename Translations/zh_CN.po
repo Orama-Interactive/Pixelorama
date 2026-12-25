@@ -10,7 +10,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Language-Team: Chinese Simplified\n"
 "Language: zh_CN\n"
-"PO-Revision-Date: 2026-12-20 13:33\n"
+"PO-Revision-Date: 2026-12-23 02:33\n"
 
 msgid "OK"
 msgstr "确定"
@@ -1171,7 +1171,7 @@ msgstr "修改 Alpha 通道"
 
 #. An image effect. It makes all pixels above an alpha threshold fully opaque, and fully transparent below that threshold.
 msgid "Alpha Threshold"
-msgstr ""
+msgstr "Alpha 阈值"
 
 #. An image effect. See Pixelorama's documentation page for more information: https://www.oramainteractive.com/Pixelorama-Docs/user_manual/image_effects
 msgid "Desaturation"
@@ -3503,6 +3503,10 @@ msgstr "将导出的图像变为可见部分，考虑到非零透明通道的每
 #. Found in the export dialog. It is an option that only appears in the spritesheet tab, and it allows users to export each layer as a separate file, if "split layers" is enabled.
 msgid "Layers as separate files"
 msgstr "作为单独的图层文件"
+
+#. Found in the export dialog. It is an option that only appears in the spritesheet tab, and it allows users to export each animation tag as a separate file.
+msgid "Tags as separate files"
+msgstr "标记为单独的文件"
 
 msgid "Close"
 msgstr "关闭"

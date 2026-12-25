@@ -10,7 +10,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Language-Team: German\n"
 "Language: de_DE\n"
-"PO-Revision-Date: 2026-12-20 13:32\n"
+"PO-Revision-Date: 2026-12-24 15:58\n"
 
 msgid "OK"
 msgstr "OK"
@@ -52,7 +52,7 @@ msgid "Center"
 msgstr "Zentrieren"
 
 msgid "Main Menu"
-msgstr ""
+msgstr "Hauptmenü"
 
 msgid "File"
 msgstr "Datei"
@@ -187,11 +187,11 @@ msgstr "Prozent"
 
 #. Found in the create new image dialog. Allows users to change the color mode of the new project, such as RGBA or indexed mode.
 msgid "Color mode:"
-msgstr "Farbraum:"
+msgstr "Farbmodus:"
 
 #. Found in the image menu. A submenu that allows users to change the color mode of the project, such as RGBA or indexed mode.
 msgid "Color Mode"
-msgstr "Farbraum"
+msgstr "Farbmodus"
 
 #. Found in the image menu, under the "Color Mode" submenu. Refers to the indexed color mode. See this wikipedia page for more information: https://en.wikipedia.org/wiki/Indexed_color
 msgid "Indexed"
@@ -220,7 +220,7 @@ msgstr "Versatz:"
 
 #. Found in the Offset Image dialog. It's a checkbox that, if enabled, wraps around the image if pixels go out of canvas bounds.
 msgid "Wrap around:"
-msgstr "Übergang:"
+msgstr "Umbrechen:"
 
 #. Found in the menu that appears when you right click a frame button. Center is a verb, it is used to place the content of the frame to the center of the canvas.
 msgid "Center Frames"
@@ -246,7 +246,7 @@ msgstr "Anfangswinkel:"
 
 #. Found under the Select menu, It's a checkbox that, if enabled, wraps around brush strokes if some part of them goes out of selection bounds.
 msgid "Wrap Strokes"
-msgstr "Pinselstriche umbinden"
+msgstr "Pinselstriche umbrechen"
 
 msgid "Clear"
 msgstr "Leeren"
@@ -283,11 +283,11 @@ msgstr "Rahmen"
 
 #. Title of a window that lets users create a border of the active selection.
 msgid "Border Selection"
-msgstr "Rahmenauswahl"
+msgstr "Auswahl umranden"
 
 #. Refers to a diamond-like shape.
 msgid "Diamond"
-msgstr "Diamant"
+msgstr "Raute"
 
 msgid "Circle"
 msgstr "Kreis"
@@ -441,7 +441,7 @@ msgstr "Hilfslinien anzeigen"
 
 #. Found under the View menu.
 msgid "Lock Guides"
-msgstr ""
+msgstr "Hilfslinien sperren"
 
 #. Found under the View menu.
 msgid "Show Mouse Guides"
@@ -890,7 +890,7 @@ msgstr "Zeitleiste"
 
 #. A category in the Preferences, containing options that have to do with touch screen & gestures.
 msgid "Touch"
-msgstr ""
+msgstr "Touch"
 
 msgid "Selection"
 msgstr "Auswahl"
@@ -937,7 +937,7 @@ msgid "On"
 msgstr "An"
 
 msgid "Restore default value"
-msgstr "Standardeinstellungen wiederherstellen"
+msgstr "Standardwert wiederherstellen"
 
 #. Found in the preferences, under Canvas.
 msgid "Smooth Zoom"
@@ -1100,27 +1100,27 @@ msgstr "Farbe des rechten Werkzeugs:"
 
 #. Found in the preferences, under the Touch category. When it is enabled, it allows drawing in the canvas on a touch screen using fingers.
 msgid "Draw with finger"
-msgstr ""
+msgstr "Mit dem Finger zeichnen"
 
 #. Found in the preferences, under the Touch category. When it is enabled, it allows undoing with a two-finger tap.
 msgid "Undo with a two-finger tap"
-msgstr ""
+msgstr "Rückgängig durch Tippen mit zwei Fingern"
 
 #. Found in the preferences, under the Touch category. When it is enabled, it allows redoing with a three-finger tap.
 msgid "Redo with a three-finger tap"
-msgstr ""
+msgstr "Wiederholen durch Tippen mit drei Fingern"
 
 #. Found in the preferences, under the Touch category. When it is enabled, it allows toggling zen mode with a four-finger tap.
 msgid "Toggle zen-mode with a four-finger tap"
-msgstr ""
+msgstr "Zen-Modus durch Tippen mit vier Fingern umschalten"
 
 #. Found in the preferences, under the Touch category. When it is enabled, it allows moving the canvas with a two finger swipe gesture.
 msgid "Move canvas with two-finger swipe"
-msgstr ""
+msgstr "Leinwand durch Wischen mit zwei Fingern verschieben"
 
 #. Found in the preferences, under the Touch category. When it is enabled, it allows rotating the canvas with a two finger twist gesture.
 msgid "Rotate canvas with two-finger twist"
-msgstr ""
+msgstr "Leinwand per Zwei-Finger-Drehgeste drehen"
 
 #. Found in the preferences, under the Palettes category. When it is enabled, making a change to a global palette automatically creates a project palette copy with that change. If it is disabled, the change gets applied to the global palette, without creating a project palette copy.
 msgid "Make global palettes read-only"
@@ -1152,7 +1152,7 @@ msgstr "Alle Projekte"
 
 #. An image effect that helps convert a flat image to isometric.
 msgid "Flat to Isometric"
-msgstr ""
+msgstr "Flach zu isometrisch"
 
 msgid "Invert Colors"
 msgstr "Farben umkehren"
@@ -1171,7 +1171,7 @@ msgstr "Alpha-Kanal ändern"
 
 #. An image effect. It makes all pixels above an alpha threshold fully opaque, and fully transparent below that threshold.
 msgid "Alpha Threshold"
-msgstr ""
+msgstr "Alpha-Schwellenwert"
 
 #. An image effect. See Pixelorama's documentation page for more information: https://www.oramainteractive.com/Pixelorama-Docs/user_manual/image_effects
 msgid "Desaturation"
@@ -1215,7 +1215,7 @@ msgid "Blur direction:"
 msgstr "Richtung:"
 
 msgid "Gradient"
-msgstr "Gradient"
+msgstr "Farbverlauf"
 
 msgid "Gradient Map"
 msgstr "Verlaufsumsetzung"
@@ -1229,7 +1229,7 @@ msgstr "Umkehren"
 
 #. An option found in gradient edit widgets. When selected, all points of a gradient are being evenly distributed across the gradient.
 msgid "Evenly distribute points"
-msgstr "Gleichmäßig verteilte Punkte"
+msgstr "Punkte gleichmäßig verteilen"
 
 #. An option found in gradient edit widgets. When selected, the gradient is being split into equal parts.
 msgid "Divide into equal parts"
@@ -1279,7 +1279,7 @@ msgid "Transition size:"
 msgstr "Übergangsgröße:"
 
 msgid "Center:"
-msgstr "Zentriert:"
+msgstr "Mitte:"
 
 msgid "Dithering pattern:"
 msgstr "Dithering-Muster:"
@@ -1589,7 +1589,7 @@ msgid "Thai"
 msgstr "Thailändisch"
 
 msgid "Slovenian"
-msgstr ""
+msgstr "Slowenisch"
 
 #. Found in the About dialog.
 msgid "Lead Developer"
@@ -2010,7 +2010,7 @@ msgid "Grid color:"
 msgstr "Rasterfarbe:"
 
 msgid "A color of the grid"
-msgstr "Eine Farbe des Gitters"
+msgstr "Eine Farbe des Rasters"
 
 msgid "Pixel Grid"
 msgstr "Pixelraster"
@@ -2685,7 +2685,7 @@ msgid "Manage frame tags"
 msgstr "Frame-Tags verwalten"
 
 msgid "Frame Tag Properties"
-msgstr "Frame Tag-Eigenschaften"
+msgstr "Frame-Tag-Eigenschaften"
 
 msgid "Add a new frame tag"
 msgstr "Neuen Frame-Tag hinzufügen"
@@ -2760,7 +2760,7 @@ msgstr "Pixel auswählen"
 
 #. An option found in the right click menu of a cel. If selected, centers the content of the cel.
 msgid "Center content"
-msgstr ""
+msgstr "Inhalt zentrieren"
 
 #. An option found in the right click menu of a cel. If selected, all selected cels get linked together.
 msgid "Link cels to"
@@ -3200,7 +3200,7 @@ msgid "Palette Name:"
 msgstr "Palettenname:"
 
 msgid "Color Name:"
-msgstr "Farbnamen:"
+msgstr "Farbname:"
 
 msgid "Use current left & right colors"
 msgstr "Aktuelle linke und rechte Farben verwenden"
@@ -3248,7 +3248,7 @@ msgid "Don't show again"
 msgstr "Nicht wieder anzeigen"
 
 msgid "Image Options"
-msgstr "Bild Optionen"
+msgstr "Bildoptionen"
 
 msgid "Default width:"
 msgstr "Standardbreite:"
@@ -3274,7 +3274,7 @@ msgstr "Alle in den Einstellungen verfügbaren Optionen zurücksetzen"
 
 #. Found in the preferences, under the Reset category.
 msgid "Reset timeline options"
-msgstr "Timeline-Optionen zurücksetzen"
+msgstr "Zeitleisten-Optionen zurücksetzen"
 
 #. Found in the preferences, under the Reset category.
 msgid "Reset all tool options"
@@ -3290,7 +3290,7 @@ msgstr "Alle Sicherungen entfernen"
 
 #. Found in the preferences, under the Reset category.
 msgid "Clear the recently opened file list"
-msgstr "Löschen der zuletzt geöffneten Dateiliste"
+msgstr "Liste der zuletzt geöffneten Dateien leeren"
 
 msgid "Lock aspect ratio"
 msgstr "Seitenverhältnis sperren"
@@ -3364,7 +3364,7 @@ msgid "Zoom"
 msgstr "Zoom"
 
 msgid "Pan"
-msgstr "Schwenk"
+msgstr "Schwenken"
 
 msgid "Color Picker"
 msgstr "Farbwähler"
@@ -3479,7 +3479,7 @@ msgstr "Neuen Ordner für jeden Frame-Tag erstellen"
 
 #. Found in the export dialog, as a hint tooltip of the "Create new folder for each frame tag" button
 msgid "Creates multiple files but every file is stored in different folder that corresponds to its frame tag"
-msgstr "Erstellt mehrere Dateien, aber jede Datei wird in einem anderen Ordner gespeichert, der seinem Frame Tag entspricht"
+msgstr "Erstellt mehrere Dateien, aber jede Datei wird in einem anderen Ordner gespeichert, der ihrem Frame-Tag entspricht"
 
 #. Found in the export dialog. Refers to text characters that acts as separators between text. For example, the "_" in "name_0001".
 msgid "Separator character(s):"
@@ -3504,6 +3504,10 @@ msgstr "Schneidet die exportierten Bilder auf ihren sichtbaren Bereich zu, wobei
 #. Found in the export dialog. It is an option that only appears in the spritesheet tab, and it allows users to export each layer as a separate file, if "split layers" is enabled.
 msgid "Layers as separate files"
 msgstr "Jede Ebene als eigene Datei"
+
+#. Found in the export dialog. It is an option that only appears in the spritesheet tab, and it allows users to export each animation tag as a separate file.
+msgid "Tags as separate files"
+msgstr "Tags als eigene Dateien"
 
 msgid "Close"
 msgstr "Schließen"
@@ -3679,7 +3683,7 @@ msgstr "Perspektiven-Editor"
 
 #. A UI panel. Contains non-destructive layer effects. https://pixelorama.org/concepts/layer#layer-effects
 msgid "Layer FX"
-msgstr ""
+msgstr "Ebeneneffekte"
 
 #. A UI panel. It is used to record the software in order to show the progress of art, usually in form of time lapses.
 msgid "Recorder"
@@ -3982,7 +3986,7 @@ msgstr "Easing-Typ:"
 
 #. Refers to the easing function that should be used to animate the property. https://easings.net/
 msgid "Ease type"
-msgstr ""
+msgstr "Easing-Typ"
 
 #. Found under certain image effects that support properties that can be animated. A type of easing function.
 msgid "Starts slowly and speeds up towards the end"
@@ -4002,19 +4006,19 @@ msgstr "Schnell an beiden Enden, langsam in der Mitte"
 
 #. Found in the keyframe timeline on the right panel when there is a keyframe selected. A type of easing function, the same as "Starts slowly and speeds up towards the end", but with a shortened name.
 msgid "Ease in"
-msgstr "Einblenden"
+msgstr "Ease-in"
 
 #. Found in the keyframe timeline on the right panel when there is a keyframe selected. A type of easing function, the same as "Starts quickly and slows down towards the end", but with a shortened name.
 msgid "Ease out"
-msgstr "Ausblenden"
+msgstr "Ease-out"
 
 #. Found in the keyframe timeline on the right panel when there is a keyframe selected. A type of easing function, the same as "Slowest at both ends, fast at middle", but with a shortened name.
 msgid "Ease in out"
-msgstr "Ein- und ausblenden"
+msgstr "Ease-in-out"
 
 #. Found in the keyframe timeline on the right panel when there is a keyframe selected. A type of easing function, the same as "Fast at both ends, slow at middle", but with a shortened name.
 msgid "Ease out in"
-msgstr "Aus- und einblenden"
+msgstr "Ease-out-in"
 
 #. Found in the keyframe timeline on the right panel when there is no keyframe selected.
 msgid "No key selected"
@@ -4025,10 +4029,10 @@ msgid "Insert keyframe"
 msgstr "Keyframe einfügen"
 
 msgid "Add keyframe."
-msgstr ""
+msgstr "Keyframe hinzufügen."
 
 msgid "Update keyframe."
-msgstr ""
+msgstr "Keyframe aktualisieren."
 
 #. A button found in the keyframe timeline on the right panel when there is a keyframe selected. When clicked, it deletes the currently selected keyframe.
 msgid "Delete keyframe"
@@ -4218,7 +4222,7 @@ msgstr "Raute unten"
 #. A button that toggles place-only mode on for a tilemap layer. This mode is used to only place tiles in a tilemap, without the ability to modify them.
 #: src/UI/Timeline/LayerProperties.tscn
 msgid "Place-only mode:"
-msgstr "Nur-Platzierungsmodus:"
+msgstr "Nur-Platzieren-Modus:"
 
 #. A confirmation dialog that appears when attempting to enable place-only mode in a tilemap layer.
 #: src/UI/Timeline/LayerProperties.tscn
@@ -4266,7 +4270,7 @@ msgstr "Auto"
 #. Refers to stack mode, one of the three modes of tilemap layer pixel drawing.
 #: src/UI/TilesPanel.tscn
 msgid "Stack"
-msgstr "Stapeln"
+msgstr "Stapel"
 
 #. A checkbox that toggles autotiling on or off for tilemap layers.
 #: src/UI/TilesPanel.tscn
