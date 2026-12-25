@@ -364,7 +364,9 @@ func serialize() -> Dictionary:
 	return project_data
 
 
-func deserialize(dict: Dictionary, zip_reader: ZIPReader = null, file: FileAccess = null) -> void:
+func deserialize(
+	dict: Dictionary, zip_reader: IndexedZIPReader = null, file: FileAccess = null
+) -> void:
 	about_to_deserialize.emit(dict)
 	var pxo_version = dict.get("pxo_version", 1)
 	if dict.has("size_x") and dict.has("size_y"):
@@ -662,7 +664,7 @@ func _deserialize_metadata(object: Object, dict: Dictionary) -> void:
 ## If the pxo file is saved with Pixelorama version 1.0 and on,
 ## the [param zip_reader] is used to load the image. Otherwise, [param file] is used.
 func _load_image_from_pxo(
-	frame_i: int, cel_i: int, image_size: Vector2i, zip_reader: ZIPReader, file: FileAccess
+	frame_i: int, cel_i: int, image_size: Vector2i, zip_reader: IndexedZIPReader, file: FileAccess
 ) -> ImageExtended:
 	var image: Image
 	var indices_data := PackedByteArray()
