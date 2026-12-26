@@ -27,7 +27,7 @@ vec3 linearToStandard(vec3 c) {
 
 float luminance(vec3 lin) {
 	return 0.21264935 * lin.r
-	     + 0.71516913 * lin.g
+		 + 0.71516913 * lin.g
 		 + 0.07218152 * lin.b;
 }
 
@@ -58,9 +58,9 @@ vec4 apply_effect(
 
 	vec3 output = mix(original_color.rgb, stdPrime, selection_color.a);
 
-    if (alpha) {
-	    return vec4(output.rgb, ltosChannel(lum));
+	if (alpha) {
+		return vec4(output.rgb, ltosChannel(lum));
 	} else {
-        return vec4(output.rgb, original_color.a);
+		return vec4(output.rgb, original_color.a);
 	}
 }

@@ -17,14 +17,14 @@ vec4 apply_effect(
 	vec4 original_color = texture(source_texture, uv);
 	vec4 selection_color = texture(selection, uv);
 	vec4 col = original_color;
-    if (red)
-        col.r = 1.0 - col.r;
-    if (green)
-        col.g = 1.0 - col.g;
-    if (blue)
-        col.b = 1.0 - col.b;
-    if (alpha)
-        col.a = 1.0 - col.a;
+	if (red)
+		col.r = 1.0 - col.r;
+	if (green)
+		col.g = 1.0 - col.g;
+	if (blue)
+		col.b = 1.0 - col.b;
+	if (alpha)
+		col.a = 1.0 - col.a;
 
 	vec4 output = mix(original_color, col, selection_color.a);
 	return output;

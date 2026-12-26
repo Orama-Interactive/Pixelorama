@@ -339,6 +339,6 @@ void fragment() {
 		col = u_col;
 	}
 
-    // Pixelorama edit
+	// Pixelorama edit
 	COLOR = mix_rotated_and_original(col, original, UV, rotated_uv, TEXTURE_PIXEL_SIZE);
 }

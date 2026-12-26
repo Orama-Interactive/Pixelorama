@@ -8,7 +8,7 @@ bool is_equal_approx(float a, float b) {
 }
 
 float fmod(float x, float y) {
-    return x - y * trunc(x / y);
+	return x - y * trunc(x / y);
 }
 
 // Inspired from Color::get_h(), Color::get_s() and Color::get_v() in godot's color.cpp.
