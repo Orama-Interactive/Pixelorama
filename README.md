@@ -6,9 +6,9 @@
 </p>
 <p align="center">
     <a href="https://github.com/Orama-Interactive/Pixelorama/actions">
-        <img src="https://github.com/Orama-Interactive/Pixelorama/workflows/dev-desktop-builds/badge.svg" alt="Build Passing" /></a>
+        <img src="https://github.com/Orama-Interactive/Pixelorama/actions/workflows/dev-desktop-builds.yml/badge.svg" alt="Build Passing" /></a>
     <a href="https://orama-interactive.github.io/Pixelorama/early_access/">
-        <img src="https://github.com/Orama-Interactive/Pixelorama/workflows/dev-web/badge.svg" alt="Build Passing" /></a>
+        <img src="https://github.com/Orama-Interactive/Pixelorama/actions/workflows/dev-web.yml/badge.svg" alt="Build Passing" /></a>
     <a href="https://github.com/Orama-Interactive/Pixelorama">
         <img src="https://img.shields.io/github/languages/code-size/Orama-Interactive/Pixelorama.svg" alt="Code Size" /></a>
     <a href="https://github.com/Orama-Interactive/Pixelorama">
