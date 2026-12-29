@@ -161,8 +161,8 @@ static func open_aseprite_file(path: String) -> void:
 						var height := ase_file.get_16()
 						var color_bytes := ase_file.get_buffer(chunk_size - IMAGE_CEL_CHUNK_SIZE)
 						if cel_type == 2:  # Compressed image
-							color_bytes = color_bytes.decompress(
-								width * height * pixel_byte, FileAccess.COMPRESSION_DEFLATE
+							color_bytes = read_compressed_data(
+								color_bytes, width * height * pixel_byte
 							)
 						if color_depth > 8:
 							var ase_cel_image := Image.create_from_data(
@@ -212,9 +212,7 @@ static func open_aseprite_file(path: String) -> void:
 						var tile_data_size := (
 							width * height * tile_size.x * tile_size.y * pixel_byte
 						)
-						var tile_data := tile_data_compressed.decompress(
-							tile_data_size, FileAccess.COMPRESSION_DEFLATE
-						)
+						var tile_data := read_compressed_data(tile_data_compressed, tile_data_size)
 						for y in height:
 							for x in width:
 								var cell_pos := x + (y * width)
@@ -409,8 +407,8 @@ static func open_aseprite_file(path: String) -> void:
 						var data_compressed_length := ase_file.get_32()
 						var image_data_compressed := ase_file.get_buffer(data_compressed_length)
 						var data_length := tile_width * (tile_height * n_of_tiles) * pixel_byte
-						all_tiles_image_data = image_data_compressed.decompress(
-							data_length, FileAccess.COMPRESSION_DEFLATE
+						all_tiles_image_data = read_compressed_data(
+							image_data_compressed, data_length
 						)
 					var tileset := TileSetCustom.new(
 						Vector2i(tile_width, tile_height),
@@ -588,3 +586,47 @@ static func unsigned16_to_signed(unsigned: int) -> int:
 	const MAX_15B := 1 << 15
 	const MAX_16B := 1 << 16
 	return (unsigned + MAX_15B) % MAX_16B - MAX_15B
+
+
+static func read_compressed_data(
+	compressed: PackedByteArray, expected_size: int
+) -> PackedByteArray:
+	if expected_size <= 0:
+		push_error("Invalid compressed image dimensions.")
+		return PackedByteArray()
+
+	# First attempt: PackedByteArray's built-in decompression.
+	var output := compressed.decompress(expected_size, FileAccess.COMPRESSION_DEFLATE)
+	if output.size() != 0:
+		return output
+
+	# Second Attempt: The stream is likely either truncated or has a faulty checksum,
+	# we have to retrieve it bit by bit. This is needed for Aseprite projects not exported through
+	# Aseprite or Pixelorama (e.g Pixquare)
+	# NOTE: StreamPeerGZIP is experimental but it's the only thing that works right now.
+	# NOTE: decompress_dynamic doesn't work properly.
+	var decoder := StreamPeerGZIP.new()
+	if decoder.start_decompression(true) == OK:  # true = ZLIB/DEFLATE format, not GZIP.
+		# Feed one byte at a time to preserve partial decompression output.
+		for i in range(compressed.size()):
+			var chunk := PackedByteArray([compressed[i]])
+
+			var write_result: Array = decoder.put_partial_data(chunk)
+			if write_result[0] != OK:
+				break
+
+			var decompressed_byte_count := decoder.get_available_bytes()
+			if decompressed_byte_count > 0:
+				var read_result: Array = decoder.get_partial_data(decompressed_byte_count)
+				if read_result[0] != OK:
+					break
+				# Successful decompression of the byte
+				output.append_array(read_result[1])
+
+			# Check if everything is decompressed
+			if output.size() >= expected_size or write_result[1] == 0:
+				print("data decompressed to expected size, ending decompression")
+				break
+	if output.size() != expected_size:
+		output.resize(expected_size)
+	return output
