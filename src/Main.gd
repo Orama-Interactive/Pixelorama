@@ -630,6 +630,12 @@ func show_save_dialog(project := Global.current_project) -> void:
 		var save_include_blended = save_sprite_html5.get_node("%IncludeBlended")
 		save_include_blended.button_pressed = project.include_blended_images
 	else:
+		save_sprite_dialog.clear_filters()
+		save_sprite_dialog.add_filter("*.pxo", "Pixelorama Project")
+		for filter in Global.export_dialog.image_exports:
+			save_sprite_dialog.add_filter(
+				"*" + Export.file_format_string(filter), Export.file_format_description(filter)
+			)
 		save_sprite_dialog.current_file = project.name + ".pxo"
 		if save_sprite_dialog.option_count > 0:
 			save_sprite_dialog.set_option_default(0, project.include_blended_images)
@@ -660,11 +666,36 @@ func _on_save_sprite_html_5_confirmed() -> void:
 
 
 func save_project(path: String, project_to_save := Global.current_project) -> void:
+	# NOTE: The value of path will sometimes have have an extension of ".pxo"
+	# we have to compare it whit the save_sprite_dialog.current_file's extension to get the correct
+	# "last saved extension"
+	if (
+		save_sprite_dialog.current_file
+		and save_sprite_dialog.current_file.get_extension() != ".pxo"
+	):
+		path = path.get_basename() + "." + save_sprite_dialog.current_file.get_extension()
 	if is_quitting_on_save:
+		path = path.get_basename() + ".pxo"
 		project_to_save = changed_projects_on_quit[0]
 	if OS.get_name() == "Web":
 		var file_name := project_to_save.name + ".pxo"
 		path = "user://".path_join(file_name)
+	elif path.get_extension().to_lower() != "pxo":
+		# NOTE: Currently, only on the portable version.
+		Global.current_project.export_profile.directory_path = path.get_base_dir()
+		Global.current_project.export_profile.file_name = path.get_file().get_basename()
+		var old_tab := Global.current_project.export_profile.current_tab
+		Global.current_project.export_profile.current_tab = Export.ExportTab.IMAGE
+		Global.current_project.export_profile.file_format = Export.get_file_format_from_extension(
+			path.get_extension()
+		)
+		Export.external_export(Global.current_project)
+		Global.current_project.export_profile.current_tab = old_tab
+		Global.top_menu_container.file_menu.set_item_text(
+			Global.FileMenu.SAVE, tr("Save") + " %s" % path.uri_decode().get_file()
+		)
+		Global.current_project.save_path = path.get_basename() + ".pxo"
+		return
 	var success := OpenSave.save_pxo_file(path, false, project_to_save)
 	if success:
 		open_sprite_dialog.current_dir = path.get_base_dir()

@@ -47,8 +47,10 @@ anchors_preset = 0
 mouse_filter = 2
 
 [node name="BrushesPopup" parent="Dialogs" unique_id=1807948416 instance=ExtResource("6")]
+visible = false
 
 [node name="PatternsPopup" parent="Dialogs" unique_id=1460330370 instance=ExtResource("5")]
+visible = false
 
 [node name="OpenSprite" parent="Dialogs" unique_id=1925344067 instance=ExtResource("12")]
 
