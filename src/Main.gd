@@ -694,7 +694,9 @@ func save_project(path: String, project_to_save := Global.current_project) -> vo
 		export_profile.file_name = path.get_file().get_basename()
 		export_profile.current_tab = Export.ExportTab.IMAGE
 		export_profile.file_format = Export.get_file_format_from_extension(path.get_extension())
-		Export.external_export(project_to_save)
+		Export.cache_blended_frames(project_to_save)
+		Export.process_data(project_to_save)
+		Export.export_processed_images(false, Global.export_dialog, project_to_save)
 		export_profile.current_tab = old_tab
 		export_profile.directory_path = old_e_dir_path
 		export_profile.file_name = old_e_file_path
