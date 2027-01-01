@@ -36,6 +36,7 @@ var _is_initializing_export_settings := false
 
 @onready var tabs: TabBar = $VBoxContainer/TabBar
 @onready var checker: ColorRect = $"%TransparentChecker"
+@onready var preview_panel: Panel = %PreviewPanel
 @onready var previews: GridContainer = $"%Previews"
 
 @onready var spritesheet_orientation: OptionButton = $"%Orientation"
@@ -409,6 +410,7 @@ func _on_about_to_popup() -> void:
 
 func _on_tab_bar_tab_changed(tab: Export.ExportTab) -> void:
 	Global.current_project.export_profile.current_tab = tab
+	notification_label("Profile saved for: " + Global.current_project.name)
 	show_tab()
 
 
@@ -419,6 +421,7 @@ func _on_orientation_item_selected(id: Export.Orientation) -> void:
 	Export.process_spritesheets_for_tags()
 	update_dimensions_label()
 	set_preview()
+	notification_label("Profile saved for: " + Global.current_project.name)
 
 
 func _handle_orientation_ui() -> void:
@@ -440,6 +443,7 @@ func _on_lines_count_value_changed(value: float) -> void:
 	Export.process_spritesheets_for_tags()
 	update_dimensions_label()
 	set_preview()
+	notification_label("Profile saved for: " + Global.current_project.name)
 
 
 func _on_direction_item_selected(id: Export.AnimationDirection) -> void:
@@ -449,6 +453,7 @@ func _on_direction_item_selected(id: Export.AnimationDirection) -> void:
 	set_preview()
 	spritesheet_lines_count.max_value = Global.current_project.export_profile.number_of_frames
 	update_dimensions_label()
+	notification_label("Profile saved for: " + Global.current_project.name)
 
 
 func _on_repeat_count_changed(value: int) -> void:
@@ -458,19 +463,23 @@ func _on_repeat_count_changed(value: int) -> void:
 	set_preview()
 	spritesheet_lines_count.max_value = Global.current_project.export_profile.number_of_frames
 	update_dimensions_label()
+	notification_label("Profile saved for: " + Global.current_project.name)
 
 
 func _on_resize_value_changed(value: float) -> void:
 	Global.current_project.export_profile.resize = value
 	update_dimensions_label()
+	notification_label("Profile saved for: " + Global.current_project.name)
 
 
 func _on_quality_value_changed(value: float) -> void:
 	Global.current_project.export_profile.save_quality = value / 100.0
+	notification_label("Profile saved for: " + Global.current_project.name)
 
 
 func _on_interpolation_item_selected(id: Image.Interpolation) -> void:
 	Global.current_project.export_profile.interpolation = id
+	notification_label("Profile saved for: " + Global.current_project.name)
 
 
 func _on_confirmed() -> void:
@@ -593,6 +602,7 @@ func _on_ExportDialog_visibility_changed() -> void:
 
 func _on_export_json_toggled(toggled_on: bool) -> void:
 	Global.current_project.export_profile.export_json = toggled_on
+	notification_label("Profile saved for: " + Global.current_project.name)
 
 
 func _on_split_layers_toggled(toggled_on: bool) -> void:
@@ -602,26 +612,31 @@ func _on_split_layers_toggled(toggled_on: bool) -> void:
 	Export.process_data()
 	update_dimensions_label()
 	set_preview()
+	notification_label("Profile saved for: " + Global.current_project.name)
 
 
 func _on_layers_as_separate_files_toggled(toggled_on: bool) -> void:
 	Global.current_project.export_profile.sheet_layers_as_separate_files = toggled_on
 	Export.process_data()
 	set_preview()
+	notification_label("Profile saved for: " + Global.current_project.name)
 
 
 func _on_tags_as_separate_files_toggled(toggled_on: bool) -> void:
 	Global.current_project.export_profile.sheet_tags_as_separate_files = toggled_on
 	Export.process_data()
 	set_preview()
+	notification_label("Profile saved for: " + Global.current_project.name)
 
 
 func _on_include_tags_in_filename_toggled(button_pressed: bool) -> void:
 	Global.current_project.export_profile.include_tag_in_filename = button_pressed
+	notification_label("Profile saved for: " + Global.current_project.name)
 
 
 func _on_multiple_animations_directories_toggled(button_pressed: bool) -> void:
 	Global.current_project.export_profile.new_dir_for_each_frame_tag = button_pressed
+	notification_label("Profile saved for: " + Global.current_project.name)
 
 
 func _on_crop_image_option_selected(index: int) -> void:
@@ -629,12 +644,15 @@ func _on_crop_image_option_selected(index: int) -> void:
 	erase_outside_selection.disabled = index == Export.CropMode.SELECTION
 	Export.process_data()
 	set_preview()
+	notification_label("Profile saved for: " + Global.current_project.name)
 
 
 func _on_clip_images_selection_toggled(toggled_on: bool) -> void:
 	Global.current_project.export_profile.erase_unselected_area = toggled_on
 	Export.process_data()
 	set_preview()
+	notification_label("Profile saved for: " + Global.current_project.name)
+
 
 
 func _on_frames_item_selected(id: int) -> void:
@@ -644,6 +662,7 @@ func _on_frames_item_selected(id: int) -> void:
 	set_preview()
 	spritesheet_lines_count.max_value = export_profile.number_of_frames
 	spritesheet_lines_count.value = export_profile.lines_count
+	notification_label("Profile saved for: " + Global.current_project.name)
 
 
 func _on_layers_item_selected(id: int) -> void:
@@ -651,7 +670,18 @@ func _on_layers_item_selected(id: int) -> void:
 	Export.cache_blended_frames()
 	Export.process_data()
 	set_preview()
+	notification_label("Profile saved for: " + Global.current_project.name)
 
 
 func _on_separator_character_text_changed(new_text: String) -> void:
 	Global.current_project.export_profile.separator_character = new_text
+	notification_label("Profile saved for: " + Global.current_project.name)
+
+
+## Generates an animated notification label showing [param text].
+func notification_label(text: String) -> void:
+	var notif := NotificationLabel.new()
+	notif.text = tr(text)
+	notif.position = Vector2i.ZERO
+	notif.position.y += preview_panel.size.y
+	preview_panel.add_child(notif)
