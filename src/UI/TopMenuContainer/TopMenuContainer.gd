@@ -240,7 +240,16 @@ func _update_file_menu_buttons(project: Project) -> void:
 	if export_profile.directory_path.is_empty():
 		file_menu.set_item_text(Global.FileMenu.SAVE, tr("Save"))
 	else:
-		file_menu.set_item_text(Global.FileMenu.SAVE, tr("Save") + " %s" % export_profile.file_name)
+		# NOTE: export_profile.file_name does not have an extension so get_basename() isn't used.
+		var extension_string := "PXO"
+		if project.save_is_export:
+			extension_string = Export.file_format_string(project.export_override_extension)
+			if extension_string.begins_with("."):
+				extension_string = extension_string.erase(0)
+		file_menu.set_item_text(
+			Global.FileMenu.SAVE,
+			tr("Save") + " %s" % export_profile.file_name + " (%s)" % extension_string.to_upper()
+		)
 	if project.was_exported:
 		var f_name := (
 			" %s"

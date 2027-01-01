@@ -120,6 +120,8 @@ var cameras_zoom: PackedVector2Array = [
 var cameras_offset: PackedVector2Array = [Vector2.ZERO, Vector2.ZERO, Vector2.ZERO]
 
 var save_path := ""  ## Path the pxo gets saved to (or is loaded from)
+var save_is_export := false  ## If true, exports the project instead of save.
+var export_override_extension := Export.FileFormat.PNG  ## export override format.
 var was_exported := false
 var export_overwrite := false
 var backup_path := ""
