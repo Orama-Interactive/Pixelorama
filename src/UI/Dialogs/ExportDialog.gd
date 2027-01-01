@@ -654,7 +654,6 @@ func _on_clip_images_selection_toggled(toggled_on: bool) -> void:
 	notification_label("Profile saved for: " + Global.current_project.name)
 
 
-
 func _on_frames_item_selected(id: int) -> void:
 	var export_profile := Global.current_project.export_profile
 	export_profile.frame_current_tag = id
