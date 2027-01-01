@@ -651,8 +651,8 @@ func _on_SaveSprite_file_selected(path: String) -> void:
 	Global.current_project.save_is_export = false
 	if save_sprite_dialog.current_file.get_extension().to_lower() != "pxo":
 		# Update export profile if the save mode is anything other than ".pxo"
-		Global.current_project.export_override_extension = (
-			Export.get_file_format_from_extension(save_sprite_dialog.current_file.get_extension())
+		Global.current_project.export_override_extension = Export.get_file_format_from_extension(
+			save_sprite_dialog.current_file.get_extension()
 		)
 		Global.current_project.save_is_export = true
 	save_project(path)
@@ -693,20 +693,18 @@ func save_project(path: String, project_to_save := Global.current_project) -> vo
 		export_profile.directory_path = path.get_base_dir()
 		export_profile.file_name = path.get_file().get_basename()
 		export_profile.current_tab = Export.ExportTab.IMAGE
-		export_profile.file_format = Export.get_file_format_from_extension(
-			path.get_extension()
-		)
+		export_profile.file_format = Export.get_file_format_from_extension(path.get_extension())
 		Export.external_export(project_to_save)
 		export_profile.current_tab = old_tab
 		export_profile.directory_path = old_e_dir_path
 		export_profile.file_name = old_e_file_path
 		Global.top_menu_container.file_menu.set_item_text(
 			Global.FileMenu.SAVE,
-				(
-					tr("Save")
-					+ " %s" % path.uri_decode().get_file().get_basename()
-					+ " (%s)" % path.get_extension().to_upper()
-				)
+			(
+				tr("Save")
+				+ " %s" % path.uri_decode().get_file().get_basename()
+				+ " (%s)" % path.get_extension().to_upper()
+			)
 		)
 		return
 	var success := OpenSave.save_pxo_file(path, false, project_to_save)
