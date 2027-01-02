@@ -273,12 +273,13 @@ size_flags_horizontal = 3
 caret_blink = true
 caret_blink_interval = 0.5
 
-[node name="FileFormat" type="OptionButton" parent="VBoxContainer/VSplitContainer/VBoxContainer/FilePath" unique_id=844726557 groups=["NotAndroid"]]
+[node name="FileFormat" type="OptionButton" parent="VBoxContainer/VSplitContainer/VBoxContainer/FilePath" unique_id=844726557]
 unique_name_in_owner = true
 visible = false
 custom_minimum_size = Vector2(130, 0)
 layout_mode = 2
 mouse_default_cursor_shape = 2
+fit_to_longest_item = false
 
 [node name="PathButton" type="Button" parent="VBoxContainer/VSplitContainer/VBoxContainer/FilePath" unique_id=1878336224 groups=["NotHTML5"]]
 layout_mode = 2

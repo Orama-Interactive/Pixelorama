@@ -88,6 +88,7 @@ func _ready() -> void:
 		if OS.get_name() == "Android":
 			path_dialog_popup.file_mode = FileDialog.FILE_MODE_OPEN_DIR
 			directory_path_label.visible = true
+			file_format_options.show()
 		elif OS.get_name() == "Web":
 			file_format_options.show()
 	# TODO: Remove the loop when https://github.com/godotengine/godot/issues/92848 gets fixed.
@@ -269,10 +270,6 @@ func _set_file_format_selector_suitable_file_formats(formats: Array[Export.FileF
 			export_profile.directory_path, export_profile.file_name, formats[0]
 		)
 	file_format_options.selected = file_format_options.get_item_index(export_profile.file_format)
-	if OS.get_name() == "Android":
-		var file_ext_str := "*" + Export.file_format_string(export_profile.file_format)
-		var file_format_description := Export.file_format_description(export_profile.file_format)
-		path_dialog_popup.add_filter(file_ext_str, file_format_description)
 
 
 func create_frame_tag_list() -> void:
