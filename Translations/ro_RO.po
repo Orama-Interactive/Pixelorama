@@ -10,7 +10,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Language-Team: Romanian\n"
 "Language: ro_RO\n"
-"PO-Revision-Date: 2026-12-20 15:43\n"
+"PO-Revision-Date: 2026-12-23 12:45\n"
 
 msgid "OK"
 msgstr "OK"
@@ -3500,6 +3500,10 @@ msgstr "Trunchiază imaginile exportate până la porțiunea lor vizibilă, cons
 #. Found in the export dialog. It is an option that only appears in the spritesheet tab, and it allows users to export each layer as a separate file, if "split layers" is enabled.
 msgid "Layers as separate files"
 msgstr "Straturi ca fișiere separate"
+
+#. Found in the export dialog. It is an option that only appears in the spritesheet tab, and it allows users to export each animation tag as a separate file.
+msgid "Tags as separate files"
+msgstr "Etichete ca fișiere separate"
 
 msgid "Close"
 msgstr "Închide"

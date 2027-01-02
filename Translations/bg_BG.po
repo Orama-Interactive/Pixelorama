@@ -10,211 +10,212 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Language-Team: Bulgarian\n"
 "Language: bg_BG\n"
-"PO-Revision-Date: 2026-12-20 13:32\n"
+"PO-Revision-Date: 2026-12-27 14:14\n"
 
 msgid "OK"
-msgstr ""
+msgstr "Напред"
 
 msgid "Cancel"
-msgstr ""
+msgstr "Отказ"
 
 msgid "Open"
-msgstr ""
+msgstr "Отваряне"
 
 msgid "Save"
-msgstr ""
+msgstr "Запазване"
 
 msgid "Please Confirm..."
-msgstr ""
+msgstr "Моля потвърди..."
 
 msgid "File Name:"
-msgstr ""
+msgstr "Име на файла:"
 
 msgid "Project name:"
-msgstr ""
+msgstr "Име на проекта:"
 
 msgid "Canvas Size"
-msgstr ""
+msgstr "Размер на платното"
 
 msgid "Frame Size"
-msgstr ""
+msgstr "Размер на кадъра"
 
 msgid "Size:"
-msgstr ""
+msgstr "Размер:"
 
 msgid "Width:"
-msgstr ""
+msgstr "Ширина:"
 
 msgid "Height:"
-msgstr ""
+msgstr "Височина:"
 
 msgid "Center"
-msgstr ""
+msgstr "Център"
 
 msgid "Main Menu"
-msgstr ""
+msgstr "Главно Меню"
 
 msgid "File"
-msgstr ""
+msgstr "Файл"
 
 msgid "Edit"
-msgstr ""
+msgstr "Редактиране"
 
 msgid "Select"
-msgstr ""
+msgstr "Селекция"
 
 msgid "View"
-msgstr ""
+msgstr "Изглед"
 
 msgid "Window"
-msgstr ""
+msgstr "Прозорец"
 
 msgid "Image"
-msgstr ""
+msgstr "Изображение"
 
 #. Noun, refers to a Pixelorama project.
 msgid "Project"
-msgstr ""
+msgstr "Проект"
 
 msgid "Effects"
-msgstr ""
+msgstr "Ефекти"
 
 msgid "Help"
-msgstr ""
+msgstr "Помощ"
 
 msgid "New"
-msgstr ""
+msgstr "Нов"
 
 msgid "New..."
-msgstr ""
+msgstr "Нов..."
 
 msgid "Open..."
-msgstr ""
+msgstr "Отвори..."
 
 msgid "Save..."
-msgstr ""
+msgstr "Запази..."
 
 msgid "Save as..."
-msgstr ""
+msgstr "Запази като..."
 
 #. Checkbox found in the Save project dialog. If enabled, the final blended images are being stored also in the pxo, for each frame.
 msgid "Include blended images"
-msgstr ""
+msgstr "Включи комбинираните изображения"
 
 #. Hint tooltip of the "Include blended images" checkbox found in the Save project dialog.
 msgid "If enabled, the final blended images are also being stored in the pxo, for each frame.\n"
 "This makes the pxo file larger and is useful for importing by third-party software\n"
 "or CLI exporting. Loading pxo files in Pixelorama does not need this option to be enabled."
-msgstr ""
+msgstr "Ако опцията е включена, финалните комбинирани от всички слоеве изображения за всеки кадър също се запазват в pxo файла.\n"
+"Това прави pxo файла по-голям и е полезно при импортиране в друг софтуер или експортиране чрез CLI. Зареждането на pxo файлове в Pixelorama не изисква тази опция."
 
 msgid "Import"
-msgstr ""
+msgstr "Импорт"
 
 msgid "Export"
-msgstr ""
+msgstr "Експорт"
 
 msgid "Overwrite"
-msgstr ""
+msgstr "Презаписване"
 
 msgid "Export..."
-msgstr ""
+msgstr "Експортиране..."
 
 msgid "Export as..."
-msgstr ""
+msgstr "Експортиране като..."
 
 msgid "Export PNG..."
-msgstr ""
+msgstr "Експортиране на PNG..."
 
 msgid "Export PNG as..."
-msgstr ""
+msgstr "Експортиране на PNG като..."
 
 msgid "Quit"
-msgstr ""
+msgstr "Изход"
 
 msgid "Undo"
-msgstr ""
+msgstr "Стъпка назад"
 
 msgid "Redo"
-msgstr ""
+msgstr "Съпка напред"
 
 #. An option found under the Edit menu. Brings up a dialog which contains the undo history, allowing users to quickly jump between undo steps.
 msgid "Undo History"
-msgstr ""
+msgstr "История на връщанията"
 
 #. Refers to the initial state of the undo/redo stack, which is basically an empty canvas on a new project, or the state of a loaded project at the time it was loaded, before any changes applied to it.
 msgid "Initial state"
-msgstr ""
+msgstr "Първоначално положение"
 
 msgid "Copy"
-msgstr ""
+msgstr "Копиране"
 
 msgid "Cut"
-msgstr ""
+msgstr "Изрязване"
 
 msgid "Paste"
-msgstr ""
+msgstr "Поставяне"
 
 msgid "Paste in Place"
-msgstr ""
+msgstr "Поставяне на място"
 
 #. Found under the Edit menu. When selected, the image from the clipboard, if it exists, gets pasted into Pixelorama.
 msgid "Paste from Clipboard"
-msgstr ""
+msgstr "Поставяне от клипборда"
 
 msgid "Delete"
-msgstr ""
+msgstr "Изтриване"
 
 msgid "Delete Permanently"
-msgstr ""
+msgstr "Перманентно изтриване"
 
 #. Found when requesting to delete a palette or an extension. Refers to when you move something to recycle bin.
 msgid "Move to Trash"
-msgstr ""
+msgstr "Преместване в кошчето"
 
 msgid "New Brush"
-msgstr ""
+msgstr "Нова четка"
 
 msgid "Scale Image"
-msgstr ""
+msgstr "Оразмери изображението"
 
 msgid "Pixels"
-msgstr ""
+msgstr "Пиксели"
 
 msgid "Percentage"
-msgstr ""
+msgstr "Проценти"
 
 #. Found in the create new image dialog. Allows users to change the color mode of the new project, such as RGBA or indexed mode.
 msgid "Color mode:"
-msgstr ""
+msgstr "Цветови режим:"
 
 #. Found in the image menu. A submenu that allows users to change the color mode of the project, such as RGBA or indexed mode.
 msgid "Color Mode"
-msgstr ""
+msgstr "Цветови режим"
 
 #. Found in the image menu, under the "Color Mode" submenu. Refers to the indexed color mode. See this wikipedia page for more information: https://en.wikipedia.org/wiki/Indexed_color
 msgid "Indexed"
-msgstr ""
+msgstr "Индексиран"
 
 #. Found in the image menu. Sets the size of the project to be the same as the size of the active selection.
 msgid "Crop to Selection"
-msgstr ""
+msgstr "Изрежи до селекцията"
 
 #. Found in the image menu. Automatically trims out all the transparent pixels, making the image smaller.
 msgid "Crop to Content"
-msgstr ""
+msgstr "Изрежи до съдържанието"
 
 msgid "Resize Canvas"
-msgstr ""
+msgstr "Оразмери платното"
 
 msgid "Offset & Scale Image"
-msgstr ""
+msgstr "Отместване & оразмеряване на изображението"
 
 #. Refers to the "Offset & Scale" layer effect.
 msgid "Offset & Scale"
-msgstr ""
+msgstr "Отместване & оразмеряване"
 
 msgid "Offset:"
-msgstr ""
+msgstr "Отместване"
 
 #. Found in the Offset Image dialog. It's a checkbox that, if enabled, wraps around the image if pixels go out of canvas bounds.
 msgid "Wrap around:"
@@ -222,10 +223,10 @@ msgstr ""
 
 #. Found in the menu that appears when you right click a frame button. Center is a verb, it is used to place the content of the frame to the center of the canvas.
 msgid "Center Frames"
-msgstr ""
+msgstr "Центриране на кадри"
 
 msgid "Rotate Image"
-msgstr ""
+msgstr "Завъртане на изображението"
 
 msgid "Pivot x:"
 msgstr ""
@@ -3419,6 +3420,10 @@ msgstr ""
 
 #. Found in the export dialog. It is an option that only appears in the spritesheet tab, and it allows users to export each layer as a separate file, if "split layers" is enabled.
 msgid "Layers as separate files"
+msgstr ""
+
+#. Found in the export dialog. It is an option that only appears in the spritesheet tab, and it allows users to export each animation tag as a separate file.
+msgid "Tags as separate files"
 msgstr ""
 
 msgid "Close"
