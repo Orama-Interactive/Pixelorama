@@ -630,11 +630,40 @@ func show_save_dialog(project := Global.current_project) -> void:
 		var save_include_blended = save_sprite_html5.get_node("%IncludeBlended")
 		save_include_blended.button_pressed = project.include_blended_images
 	else:
-		save_sprite_dialog.current_file = project.name + ".pxo"
+		if OS.get_name() != "Android":  # This part is not yet for Android, but it may be in future.
+			# Remaking it is necessary in case a custom format is loaded/unloaded since last save
+			save_sprite_dialog.clear_filters()
+			var ffmpeg_installed := Export.is_ffmpeg_installed()
+			var needs_update := true
+			for i in Global.export_dialog.image_exports:
+				if i == Export.FileFormat.EXR:
+					if OS.get_name() == "Android" or OS.get_name() == "Web":
+						continue
+				if project.save_override_format == i:
+					needs_update = false
+				if not ffmpeg_installed:
+					if i in Export.ffmpeg_formats:
+						continue
+				if OS.get_name() != "Android":
+					save_sprite_dialog.add_filter(
+						"*" + Export.file_format_string(i), Export.file_format_description(i)
+					)
+			if needs_update:
+				project.save_override_format = Global.export_dialog.image_exports[0]
+
+		if project.save_is_export:
+			if project.save_path:
+				save_sprite_dialog.current_dir = project.save_path.get_base_dir()
+			save_sprite_dialog.current_file = project.name + Export.file_format_string(
+				project.save_override_format
+			)
+		else:
+			save_sprite_dialog.current_file = project.name + ".pxo"
 		if save_sprite_dialog.option_count > 0:
 			save_sprite_dialog.set_option_default(0, project.include_blended_images)
 		save_sprite_dialog.popup_centered_clamped()
 		save_file_dialog_opened.emit(true)
+
 
 
 func _on_SaveSprite_file_selected(path: String) -> void:
@@ -642,6 +671,13 @@ func _on_SaveSprite_file_selected(path: String) -> void:
 		Global.current_project.include_blended_images = save_sprite_dialog.get_selected_options()[
 			save_sprite_dialog.get_option_name(0)
 		]
+	Global.current_project.save_is_export = false
+	if save_sprite_dialog.current_file.get_extension().to_lower() != "pxo":
+		# Update export profile if the save mode is anything other than ".pxo"
+		Global.current_project.save_override_format = Export.get_file_format_from_extension(
+			save_sprite_dialog.current_file.get_extension()
+		)
+		Global.current_project.save_is_export = true
 	save_project(path)
 	save_file_dialog_opened.emit(false)
 
@@ -660,11 +696,37 @@ func _on_save_sprite_html_5_confirmed() -> void:
 
 
 func save_project(path: String, project_to_save := Global.current_project) -> void:
+	var export_profile := project_to_save.export_profile
 	if is_quitting_on_save:
 		project_to_save = changed_projects_on_quit[0]
 	if OS.get_name() == "Web":
 		var file_name := project_to_save.name + ".pxo"
 		path = "user://".path_join(file_name)
+	elif not is_quitting_on_save and project_to_save.save_is_export:
+		# Overriding save system with export system
+		project_to_save.save_path = path
+		path = (
+			path.get_basename()
+			+ Export.file_format_string(project_to_save.save_override_format)
+		)
+		# NOTE: Currently, only on the portable version.
+		var old_tab := export_profile.current_tab
+		var old_e_dir_path := export_profile.directory_path
+		var old_e_file_path := export_profile.file_name
+		export_profile.directory_path = path.get_base_dir()
+		export_profile.file_name = path.get_file().get_basename()
+		export_profile.current_tab = Export.ExportTab.IMAGE
+		export_profile.file_format = Export.get_file_format_from_extension(path.get_extension())
+		Export.cache_blended_frames(project_to_save)
+		Export.process_data(project_to_save)
+		Export.export_processed_images(false, Global.export_dialog, project_to_save)
+		export_profile.current_tab = old_tab
+		export_profile.directory_path = old_e_dir_path
+		export_profile.file_name = old_e_file_path
+		Global.top_menu_container.file_menu.set_item_text(
+			Global.FileMenu.SAVE, tr("Save") + " %s" % path.uri_decode().get_file()
+		)
+		return
 	var success := OpenSave.save_pxo_file(path, false, project_to_save)
 	if success:
 		open_sprite_dialog.current_dir = path.get_base_dir()

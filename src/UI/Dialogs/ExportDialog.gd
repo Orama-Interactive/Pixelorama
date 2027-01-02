@@ -36,6 +36,7 @@ var _is_initializing_export_settings := false
 
 @onready var tabs: TabBar = $VBoxContainer/TabBar
 @onready var checker: ColorRect = $"%TransparentChecker"
+@onready var preview_panel: Panel = %PreviewPanel
 @onready var previews: GridContainer = $"%Previews"
 
 @onready var spritesheet_orientation: OptionButton = $"%Orientation"
