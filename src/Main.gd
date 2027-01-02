@@ -630,17 +630,40 @@ func show_save_dialog(project := Global.current_project) -> void:
 		var save_include_blended = save_sprite_html5.get_node("%IncludeBlended")
 		save_include_blended.button_pressed = project.include_blended_images
 	else:
-		save_sprite_dialog.clear_filters()
-		save_sprite_dialog.add_filter("*.pxo", "Pixelorama Project")
-		for filter in Global.export_dialog.image_exports:
-			save_sprite_dialog.add_filter(
-				"*" + Export.file_format_string(filter), Export.file_format_description(filter)
+		if OS.get_name() != "Android":  # This part is not yet for Android, but it may be in future.
+			# Remaking it is necessary in case a custom format is loaded/unloaded since last save
+			save_sprite_dialog.clear_filters()
+			var ffmpeg_installed := Export.is_ffmpeg_installed()
+			var needs_update := true
+			for i in Global.export_dialog.image_exports:
+				if i == Export.FileFormat.EXR:
+					if OS.get_name() == "Android" or OS.get_name() == "Web":
+						continue
+				if project.save_override_format == i:
+					needs_update = false
+				if not ffmpeg_installed:
+					if i in Export.ffmpeg_formats:
+						continue
+				if OS.get_name() != "Android":
+					save_sprite_dialog.add_filter(
+						"*" + Export.file_format_string(i), Export.file_format_description(i)
+					)
+			if needs_update:
+				project.save_override_format = Global.export_dialog.image_exports[0]
+
+		if project.save_is_export:
+			if project.save_path:
+				save_sprite_dialog.current_dir = project.save_path.get_base_dir()
+			save_sprite_dialog.current_file = project.name + Export.file_format_string(
+				project.save_override_format
 			)
-		save_sprite_dialog.current_file = project.name + ".pxo"
+		else:
+			save_sprite_dialog.current_file = project.name + ".pxo"
 		if save_sprite_dialog.option_count > 0:
 			save_sprite_dialog.set_option_default(0, project.include_blended_images)
 		save_sprite_dialog.popup_centered_clamped()
 		save_file_dialog_opened.emit(true)
+
 
 
 func _on_SaveSprite_file_selected(path: String) -> void:
@@ -651,7 +674,7 @@ func _on_SaveSprite_file_selected(path: String) -> void:
 	Global.current_project.save_is_export = false
 	if save_sprite_dialog.current_file.get_extension().to_lower() != "pxo":
 		# Update export profile if the save mode is anything other than ".pxo"
-		Global.current_project.export_override_extension = Export.get_file_format_from_extension(
+		Global.current_project.save_override_format = Export.get_file_format_from_extension(
 			save_sprite_dialog.current_file.get_extension()
 		)
 		Global.current_project.save_is_export = true
@@ -684,7 +707,7 @@ func save_project(path: String, project_to_save := Global.current_project) -> vo
 		project_to_save.save_path = path
 		path = (
 			path.get_basename()
-			+ Export.file_format_string(project_to_save.export_override_extension)
+			+ Export.file_format_string(project_to_save.save_override_format)
 		)
 		# NOTE: Currently, only on the portable version.
 		var old_tab := export_profile.current_tab

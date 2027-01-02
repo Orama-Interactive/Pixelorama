@@ -243,7 +243,7 @@ func _update_file_menu_buttons(project: Project) -> void:
 		# NOTE: export_profile.file_name does not have an extension so get_basename() isn't used.
 		var extension_string := ".pxo"
 		if project.save_is_export:
-			extension_string = Export.file_format_string(project.export_override_extension)
+			extension_string = Export.file_format_string(project.save_override_format)
 		file_menu.set_item_text(
 			Global.FileMenu.SAVE,
 			tr("Save") + " %s" % export_profile.file_name + extension_string
