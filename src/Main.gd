@@ -701,12 +701,7 @@ func save_project(path: String, project_to_save := Global.current_project) -> vo
 		export_profile.directory_path = old_e_dir_path
 		export_profile.file_name = old_e_file_path
 		Global.top_menu_container.file_menu.set_item_text(
-			Global.FileMenu.SAVE,
-			(
-				tr("Save")
-				+ " %s" % path.uri_decode().get_file().get_basename()
-				+ " (%s)" % path.get_extension().to_upper()
-			)
+			Global.FileMenu.SAVE, tr("Save") + " %s" % path.uri_decode().get_file()
 		)
 		return
 	var success := OpenSave.save_pxo_file(path, false, project_to_save)

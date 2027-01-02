@@ -407,8 +407,7 @@ func open_pxo_file(path: String, is_backup := false, replace_empty := true) -> v
 		Global.config_cache.save(Global.CONFIG_PATH)
 		new_project.was_exported = false
 		Global.top_menu_container.file_menu.set_item_text(
-			Global.FileMenu.SAVE,
-			tr("Save") + " %s" % path.uri_decode().get_file().get_basename() + " (PXO)"
+			Global.FileMenu.SAVE, tr("Save") + " %s" % path.uri_decode().get_file()
 		)
 		Global.top_menu_container.file_menu.set_item_text(Global.FileMenu.EXPORT, tr("Export"))
 
@@ -649,8 +648,7 @@ func save_pxo_file(path: String, autosave: bool, project := Global.current_proje
 		if project.export_profile.directory_path.is_empty():
 			project.export_profile.directory_path = path.get_base_dir()
 		Global.top_menu_container.file_menu.set_item_text(
-			Global.FileMenu.SAVE,
-			tr("Save") + " %s" % path.uri_decode().get_file().get_basename() + " (PXO)"
+			Global.FileMenu.SAVE, tr("Save") + " %s" % path.uri_decode().get_file()
 		)
 		project_saved.emit()
 		SteamManager.set_achievement("ACH_SAVE")
